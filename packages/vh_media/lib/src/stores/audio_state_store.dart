@@ -37,7 +37,7 @@ class AudioSessionSnapshot {
 }
 
 /// The `audio_state` store: written periodically and on every item
-/// change, and read at startup to revive the mini player without
+/// change, and read at startup to bring back the player card without
 /// autoplaying.
 class AudioStateStore {
   AudioStateStore({required this.store, required this.mutex});

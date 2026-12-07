@@ -6,12 +6,14 @@ import 'package:vh_core/vh_core.dart';
 import 'package:vh_ui/vh_ui.dart';
 
 import '../../di.dart';
+import '../downloads_library/library_providers.dart';
 import '../pc/pc_destination.dart';
 import '../pc/pc_link_state.dart';
 import '../pc/pc_outbox.dart';
 import '../pc/pc_pairing_store.dart';
 import '../pc/pc_send.dart';
 import 'add_flow.dart';
+import 'library_copy.dart';
 
 /// The quality name as the user sees it: what was **actually applied**
 /// rather than what was chosen.
@@ -45,27 +47,33 @@ String qualityLabel(VhLocalizations l10n, Quality quality) => switch (quality) {
 /// immediately without asking, so the setting looked to have no effect.
 /// Gating inside the function makes forgetting it impossible.
 ///
-/// [explicit] is for an unambiguous deliberate action, the "download now"
-/// button in the clipboard bar with "choose options" beside it, and that
-/// works whatever the setting says.
+/// **A clip the library already has is not downloaded a second time
+/// without a word**: the sheet opens instead, saying so, with Play first
+/// and Download again beside it. The sheet rather than a snack bar,
+/// because a snack bar carries a single action and is gone in seconds,
+/// while both choices are needed, and every caller already falls back to
+/// the sheet. Only this phone's library is asked; a link going to the
+/// computer goes there as before.
 ///
 /// Returns `false` when it cannot proceed (setting off, a playlist, no
-/// engine yet), and the caller takes over with the sheet.
+/// engine yet, a clip already here), and the caller takes over with the
+/// sheet.
 bool startQuickDownload(
   BuildContext context,
   WidgetRef ref,
   String url, {
   bool announce = true,
-  bool explicit = false,
 }) {
   if (PlaylistDetector.isPlaylist(url)) return false;
-  if (!explicit && !ref.read(settingsProvider).quickDownload) return false;
+  if (!ref.read(settingsProvider).quickDownload) return false;
   if (wantsPc(ref)) {
     unawaited(_quickToPc(context, ref, url));
     return true;
   }
   final engine = ref.read(downloadEngineProvider);
   if (engine == null) return false;
+  final library = ref.read(localMediaProvider).valueOrNull ?? const [];
+  if (libraryCopyOf(library, url) != null) return false;
 
   final l10n = context.vhl;
   final messenger = ScaffoldMessenger.of(context);
@@ -86,6 +94,15 @@ bool startQuickDownload(
     },
   );
   return true;
+}
+
+/// What every route that hands over a single link does with it: downloads
+/// it at once when [startQuickDownload] takes it, otherwise opens the sheet
+/// on it. Returns whether it downloaded at once.
+bool downloadOrAsk(BuildContext context, WidgetRef ref, String url) {
+  if (startQuickDownload(context, ref, url)) return true;
+  openAddSheet(context, ref, initialUrl: url);
+  return false;
 }
 
 /// **The last link went to the computer, so this one does too** (asked

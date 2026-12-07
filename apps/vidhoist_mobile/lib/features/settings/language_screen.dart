@@ -50,7 +50,7 @@ class LanguageScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.language)),
       body: VhReadableWidth(
         child: ListView(
-          padding: const EdgeInsets.only(bottom: VhSpace.xxl),
+          padding: EdgeInsets.only(bottom: vhBarClearance(context)),
           children: [
             tile(
               title: l10n.languageSystem,

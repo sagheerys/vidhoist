@@ -13,11 +13,14 @@ import '../player/playback_providers.dart';
 import '../player/sidecar_subtitles.dart';
 import 'audio_transcript.dart';
 
-/// The full audio screen (`/audio`): the content comes from vh_media, and
-/// the thumbnails and clip details from the app layer, since vh_media does
-/// not know the library indexes.
+/// The full audio screen: the content comes from vh_media, and the
+/// thumbnails and clip details from the app layer, since vh_media does not
+/// know the library indexes. On a phone it lives in the player [sheet]; on
+/// a tablet it is the `/audio` page.
 class AudioScreen extends ConsumerWidget {
-  const AudioScreen({super.key});
+  const AudioScreen({super.key, this.sheet});
+
+  final VhPlayerSheetController? sheet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,6 +49,7 @@ class AudioScreen extends ConsumerWidget {
       handler: handler,
       artwork: artworkBuilderFor(ref),
       cover: coverBuilderFor(ref),
+      sheet: sheet,
       // **No source chip**: "playing from your
       // device" carries no information here, because everything in the
       // library is on the device.

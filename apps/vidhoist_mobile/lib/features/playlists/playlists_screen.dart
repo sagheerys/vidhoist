@@ -38,11 +38,11 @@ class PlaylistsScreen extends ConsumerWidget {
       ),
       body: VhReadableWidth(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             VhSpace.pagePad,
             0,
             VhSpace.pagePad,
-            140,
+            vhFabClearance(context),
           ),
           children: [
             VhSectionHeader(title: l10n.smartPlaylists),

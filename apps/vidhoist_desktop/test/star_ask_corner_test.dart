@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vh_core/vh_core.dart';
 import 'package:vh_media/library.dart';
 import 'package:vh_ui/vh_ui.dart';
+import 'package:vidhoist_desktop/features/library/library_page.dart';
 import 'package:vidhoist_desktop/features/star/star_ask_corner.dart';
 
 import 'desktop_matrix.dart';
@@ -87,6 +90,40 @@ void main() {
     expect(await StarAsk(h.store).isDue(), isFalse);
     await finish(tester, h, 25);
     expect(find.byType(VhStarAsk), findsNothing);
+  });
+
+  testWidgets('**the guard**: "Don\'t show this again" ends it for good', (
+    tester,
+  ) async {
+    final (h, opened) = await open(tester);
+    await finish(tester, h, 3);
+    await tester.tap(find.text(l.starAskNever));
+    await tester.pumpAndSettle();
+    expect(find.byType(VhStarAsk), findsNothing);
+    expect(opened, isEmpty);
+    await finish(tester, h, 25);
+    expect(find.byType(VhStarAsk), findsNothing);
+    expect(await StarAsk(h.store).isDue(), isFalse);
+  });
+
+  testWidgets('**the guard**: never under a dialog; the next download '
+      'finished with the library in front asks', (tester) async {
+    final (h, _) = await open(tester);
+    unawaited(
+      showDialog<void>(
+        context: tester.element(find.byType(LibraryPage)),
+        builder: (_) => const AlertDialog(content: Text('a dialog')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await finish(tester, h, 3);
+    expect(find.byType(VhStarAsk), findsNothing);
+    expect(await StarAsk(h.store).isDue(), isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('a dialog'), findsNothing);
+    await finish(tester, h, 1);
+    expect(find.byType(VhStarAsk), findsOneWidget);
   });
 
   testWidgets('ideas and problems open GitHub\'s forms', (tester) async {

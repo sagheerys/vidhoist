@@ -7,6 +7,7 @@ import 'package:vh_core/vh_core.dart';
 import 'package:vh_ui/vh_ui.dart';
 
 import '../../di.dart';
+import '../audio/audio_route.dart';
 import '../shared/open_web_link.dart';
 
 /// When a star may be asked for, kept in the same store as the settings.
@@ -73,7 +74,9 @@ class _StarAskPromptState extends ConsumerState<StarAskPrompt> {
     if (_open || !mounted) return;
     final ask = ref.read(starAskProvider);
     if (!await ask.isDue() || !mounted) return;
-    if (VhRouteDepth.depth.value != 0) return;
+    // The phone's player is a layer of the shell, not a route, so the
+    // depth alone misses it: open, it covers the library just the same.
+    if (VhRouteDepth.depth.value != 0 || playerSheet.isOpen) return;
     final here = GoRouter.of(context).routerDelegate.currentConfiguration;
     if (here.uri.path != '/') return;
     await ask.shown();

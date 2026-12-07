@@ -24,6 +24,24 @@ final clipboardPortProvider = Provider<ClipboardPort>(
   (ref) => const NoClipboard(),
 );
 
+/// **The link waiting on the clipboard**, which the add button offers to
+/// paste: the one the latest copy holds, while the user has "Offer links I
+/// copy" on. Null when the latest copy holds no link worth adding, once
+/// the add dialog has opened on it, and always while the setting is off,
+/// when the clipboard is not watched and so nothing is known to be on it.
+final copiedLinkProvider = StateProvider<String?>((ref) => null);
+
+/// Called as the add dialog opens on [text]: a copied link the add button
+/// was offering as "paste" is in the dialog from here on, whichever door
+/// brought it, so the button goes back to a plus rather than offer what
+/// was just taken.
+void takeCopiedLink(ProviderContainer container, String text) {
+  final copied = container.read(copiedLinkProvider.notifier);
+  if (copied.state case final link? when text.contains(link)) {
+    copied.state = null;
+  }
+}
+
 /// The link worth offering in a copy: the first one from a site the app
 /// knows, unless it was offered already or the library has it. Anything
 /// that is not such a link is passed over without being kept: a copied

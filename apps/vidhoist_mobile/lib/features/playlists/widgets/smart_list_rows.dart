@@ -40,6 +40,7 @@ class SmartListRows extends StatelessWidget {
                       switch (list.kind) {
                         SmartListKind.favorites => VhIcons.favorite,
                         SmartListKind.latest => VhIcons.clock,
+                        SmartListKind.notFinished => VhIcons.playback,
                       },
                       size: 20,
                       color: p.ink2,
@@ -53,6 +54,7 @@ class SmartListRows extends StatelessWidget {
                             switch (list.kind) {
                               SmartListKind.favorites => l10n.favorites,
                               SmartListKind.latest => l10n.latestAdditions,
+                              SmartListKind.notFinished => l10n.notFinished,
                             },
                             style: text.bodyMedium!.copyWith(
                               fontWeight: FontWeight.w700,

@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/vh_theme.dart';
 import '../tokens/tokens.dart';
 import 'vh_motion.dart';
 import 'vh_polish.dart';
+import 'vh_adaptive.dart' show VhAdaptiveScaffold;
 
 import '../icons/vh_icon_data.dart';
 import '../icons/vh_icons.dart';
@@ -12,14 +15,107 @@ import '../icons/vh_icons.dart';
 /// floating button, so that row can be scrolled clear of the button and
 /// still be tapped.
 ///
-/// The button stands its margin above the system's navigation inset and is
-/// at most Material's 56 high, so the list ends a margin above its top.
-double vhFabClearance(BuildContext context) =>
-    _fabHeight +
-    2 * kFloatingActionButtonMargin +
-    MediaQuery.paddingOf(context).bottom;
+/// The button stands its margin above the bottom padding and is at most
+/// Material's 56 high, so the list ends a margin above its top. On a phone
+/// the bottom padding is the floating bar's whole height, the system's
+/// inset included ([VhAdaptiveScaffold.dock]), so this grows by the
+/// player's row while something plays and shrinks back when it stops.
+///
+/// Beside the tablet's rail the button stands beside the floating player
+/// card, at its height, so the list keeps clear of the card's band and a
+/// margin: the same room whether anything plays or not, so the last row
+/// never jumps when playback starts.
+double vhFabClearance(BuildContext context) {
+  final inset = MediaQuery.paddingOf(context).bottom;
+  if (VhAdaptiveScaffold.hasRail(context)) {
+    return VhDock.lift + VhDock.bar + VhDock.side + inset;
+  }
+  return VhDock.add + 2 * kFloatingActionButtonMargin + inset;
+}
 
-const double _fabHeight = 56;
+/// The room under the last row on a screen with no floating button, such
+/// as Settings: a margin above the floating bar, or above the system's
+/// inset where there is none.
+double vhBarClearance(BuildContext context) =>
+    VhSpace.xl + MediaQuery.paddingOf(context).bottom;
+
+/// **Where a screen's own floating button stands inside the phone's
+/// shell**: the end corner, [VhDock.addGap] above the floating bar, as the
+/// shell's add button stands. [clearance] is the screen's bottom padding,
+/// `MediaQuery.paddingOf(context).bottom`, which inside the shell is the
+/// bar's whole height and grows with the player card.
+///
+/// Scaffold's own corner leaves the bottom padding out when it places the
+/// button (it keeps only the system's inset), so a button on a screen
+/// under the shell stood behind the bar. Never lower than that corner,
+/// which still rises over a snack bar.
+class VhAboveBarFabLocation extends FloatingActionButtonLocation {
+  const VhAboveBarFabLocation(this.clearance);
+
+  final double clearance;
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
+    final corner = FloatingActionButtonLocation.endFloat.getOffset(
+      scaffoldGeometry,
+    );
+    final above =
+        scaffoldGeometry.scaffoldSize.height -
+        clearance -
+        VhDock.addGap -
+        scaffoldGeometry.floatingActionButtonSize.height;
+    return Offset(corner.dx, above < corner.dy ? above : corner.dy);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is VhAboveBarFabLocation && other.clearance == clearance;
+
+  @override
+  int get hashCode => clearance.hashCode;
+}
+
+/// **Where a floating button stands beside the tablet's rail**: the
+/// content's end corner, centred on the band the floating player card
+/// takes, so it stands beside the card rather than above it and does not
+/// move when playback starts or stops. [shift] moves it past a pane
+/// standing at the end edge, so it stays on the content's own corner.
+///
+/// Its lower edge is what stays put: the add button grows upward when its
+/// clipboard bubble rises over it. Over a snack bar it rises with
+/// Scaffold's own corner.
+class VhBesideCardFabLocation extends FloatingActionButtonLocation {
+  const VhBesideCardFabLocation([this.shift = 0]);
+
+  final double shift;
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
+    final corner = FloatingActionButtonLocation.endFloat.getOffset(
+      scaffoldGeometry,
+    );
+    final rtl = scaffoldGeometry.textDirection == TextDirection.rtl;
+    // Above the keyboard when it is up, else above the system's own strip,
+    // as Scaffold's corner reckons both.
+    final content = scaffoldGeometry.contentBottom;
+    final below = scaffoldGeometry.scaffoldSize.height - content;
+    final strip = math.max(0.0, scaffoldGeometry.minViewPadding.bottom - below);
+    final bottom =
+        content - strip - VhDock.lift - (VhDock.bar - VhDock.add) / 2;
+    var top = bottom - scaffoldGeometry.floatingActionButtonSize.height;
+    if (scaffoldGeometry.snackBarSize.height > 0 && corner.dy < top) {
+      top = corner.dy;
+    }
+    return Offset(corner.dx + (rtl ? shift : -shift), top);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is VhBesideCardFabLocation && other.shift == shift;
+
+  @override
+  int get hashCode => shift.hashCode;
+}
 
 /// The approved "add link" button: a rounded rectangular FAB in the accent
 /// colour with a translucent icon box. Its label and icon change when a

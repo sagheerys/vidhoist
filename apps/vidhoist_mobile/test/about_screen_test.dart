@@ -69,7 +69,10 @@ void main() {
   ) async {
     await open(tester);
 
-    expect(find.text(vhLtrRun('sagheerys/vidhoist')), findsOneWidget);
+    expect(
+      find.text(vhLtrRun('github.com/sagheerys/vidhoist')),
+      findsOneWidget,
+    );
     expect(find.text(vhLtrRun('vidhoist/issues')), findsOneWidget);
     expect(
       find.textContaining(
@@ -86,12 +89,10 @@ void main() {
   testWidgets('**the guard**: in Arabic a link sits under its title, on '
       'the side of its title, not against the far edge', (tester) async {
     await open(tester);
+    final ar = lookupVhLocalizations(const Locale('ar'));
     for (final (title, link) in [
-      ('X', 'x.com/Sagheer700'),
-      (
-        lookupVhLocalizations(const Locale('ar')).sourceCode,
-        'sagheerys/vidhoist',
-      ),
+      ('Telegram', 't.me/vidhoist'),
+      (ar.aboutOpenSource, 'github.com/sagheerys/vidhoist'),
     ]) {
       final row = find.ancestor(
         of: find.text(vhLtrRun(link)),
@@ -107,12 +108,12 @@ void main() {
 
   testWidgets('each link row has an icon that says what it is', (tester) async {
     await open(tester);
-    VhIconData iconOf(String link) => tester
+    VhIconData iconOf(String under) => tester
         .widget<VhIcon>(
           find
               .descendant(
                 of: find.ancestor(
-                  of: find.text(vhLtrRun(link)),
+                  of: find.text(under),
                   matching: find.byType(ListTile),
                 ),
                 matching: find.byType(VhIcon),
@@ -120,11 +121,39 @@ void main() {
               .first,
         )
         .icon;
-    // An envelope stood for X, and a folder for the source code.
-    expect(iconOf('x.com/Sagheer700'), VhIcons.at);
-    expect(iconOf('t.me/vidhoist'), VhIcons.send);
-    expect(iconOf('github.com/sagheerys'), VhIcons.person);
-    expect(iconOf('sagheerys/vidhoist'), VhIcons.code);
+    // Code for the project, a paper plane for its channel, a bug for its
+    // issues, and two bubbles for its discussions.
+    expect(iconOf(vhLtrRun('github.com/sagheerys/vidhoist')), VhIcons.code);
+    expect(iconOf(vhLtrRun('t.me/vidhoist')), VhIcons.send);
+    expect(iconOf(vhLtrRun('vidhoist/issues')), VhIcons.bug);
+    final l10n = tester.element(find.byType(AboutScreen)).vhl;
+    expect(iconOf(l10n.aboutDiscussHint), VhIcons.discuss);
+  });
+
+  testWidgets("**the guard**: the page links to the project's places and "
+      "nothing else, and the copyright is the project's", (tester) async {
+    await open(tester);
+    final l10n = tester.element(find.byType(AboutScreen)).vhl;
+    expect(find.textContaining('x.com'), findsNothing);
+    expect(find.text(vhLtrRun('github.com/sagheerys')), findsNothing);
+    expect(find.text(l10n.aboutProject), findsOneWidget);
+    expect(find.text(l10n.aboutDiscuss), findsOneWidget);
+    expect(find.text('Telegram'), findsOneWidget);
+    for (final locale in VhLocalizations.supportedLocales) {
+      final words = lookupVhLocalizations(locale).copyright;
+      expect(words, contains('VidHoist'), reason: '$locale');
+      expect(words, startsWith('© 2026 '), reason: '$locale');
+    }
+    // Exact in the two languages the page is checked in, so no other
+    // name can stand beside the project's.
+    expect(
+      lookupVhLocalizations(const Locale('en')).copyright,
+      '© 2026 VidHoist authors',
+    );
+    expect(
+      lookupVhLocalizations(const Locale('ar')).copyright,
+      '© 2026 مطوّرو VidHoist',
+    );
   });
 
   testWidgets("the app's own icon, not a generic symbol", (tester) async {

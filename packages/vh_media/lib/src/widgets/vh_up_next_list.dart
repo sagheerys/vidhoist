@@ -9,7 +9,7 @@ import 'media_time.dart';
 /// **Returns `null` when there is no cover**, never an empty `SizedBox`:
 /// the fallback, an audio or film icon, is drawn on nothing, and returning
 /// an empty widget killed that fallback and left a blank square in the
-/// audio player and the mini player (device check 2026-09-05).
+/// audio player and on the player card.
 typedef VhArtworkBuilder = Widget? Function(
   BuildContext context,
   PlaylistItem item,

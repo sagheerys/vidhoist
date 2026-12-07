@@ -27,11 +27,11 @@ class SettingsHub extends ConsumerWidget {
         child: Scaffold(
           appBar: AppBar(title: Text(context.vhl.settings)),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               VhSpace.md,
               0,
               VhSpace.md,
-              VhSpace.xl,
+              vhBarClearance(context),
             ),
             children: [
               const UpdatePendingRow(),

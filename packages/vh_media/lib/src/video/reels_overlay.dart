@@ -84,6 +84,11 @@ class VhReelsRail extends StatelessWidget {
   final VoidCallback? onToggleFavorite;
   final List<VhPlayerAction> actions;
 
+  /// The room the column takes from the screen's start edge, its margin
+  /// included: what the title and the subtitles keep clear of while it
+  /// shows.
+  static const double clearance = 74;
+
   @override
   Widget build(BuildContext context) {
     final p = VhThemeX.of(context).palette;

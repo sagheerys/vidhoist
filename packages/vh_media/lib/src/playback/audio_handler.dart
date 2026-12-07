@@ -26,7 +26,7 @@ part 'audio_handler_recovery.dart';
 /// headers, and the position is shared between the two.
 ///
 /// **Trap:** [stop] clears `mediaItem`, `queue` and the saved state
-/// together, or a ghost mini player survives the stop.
+/// together, or a ghost player card survives the stop.
 class VhAudioHandler extends BaseAudioHandler with SeekHandler {
   VhAudioHandler({
     required this.player,
@@ -125,7 +125,7 @@ class VhAudioHandler extends BaseAudioHandler with SeekHandler {
   /// similar guard, and this player had none despite having the most entry
   /// points: two quick taps on two songs could leave A playing while the
   /// notification showed B, with `persist()` writing B's position under A's
-  /// key. Worse, dismissing the mini player (stop) during a pending load
+  /// key. Worse, dismissing the player card (stop) during a pending load
   /// **brought it back alive and playing**.
   int _generation = 0;
 
@@ -212,8 +212,8 @@ class VhAudioHandler extends BaseAudioHandler with SeekHandler {
   }
 
   /// Revives the saved session after the app restarts, **without
-  /// autoplaying**. The mini player appears so the user can continue with a
-  /// tap.
+  /// autoplaying**. The floating player card appears so the user can
+  /// continue with a tap.
   Future<bool> restoreSession() async {
     final generation = ++_generation;
     final snapshot = await stateStore.read();
@@ -323,7 +323,7 @@ class VhAudioHandler extends BaseAudioHandler with SeekHandler {
     _broadcast();
   }
 
-  /// **Trap**: stopping clears everything that keeps the mini player
+  /// **Trap**: stopping clears everything that keeps the player card
   /// visible.
   @override
   Future<void> stop() => _stop(forgetSession: true);
@@ -332,7 +332,7 @@ class VhAudioHandler extends BaseAudioHandler with SeekHandler {
   /// gives the phone its resources back, and must not also throw away the
   /// list someone paused and meant to come back to.
   Future<void> _stop({required bool forgetSession}) async {
-    _generation++; // a pending load does not revive the mini player after it closes
+    _generation++; // a pending load does not revive the player card after it closes
     _pausedStopTimer?.cancel();
     _pausedStopTimer = null;
     await savePosition();

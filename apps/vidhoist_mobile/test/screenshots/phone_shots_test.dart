@@ -103,8 +103,18 @@ void main() {
               onOpen: () {},
               onCollapse: () {},
             ),
-      floatingActionButton: VhFab(
+      // The phone's floating bar and the round button, as the shell draws
+      // them; a tablet has its rail and the same round button.
+      dock: VhFloatingBar(
+        items: shellNavItems(context.vhl, shellTabs(paired: false)),
+        selectedIndex: 0,
+        onSelected: (_) {},
+      ),
+      railDock: const VhRailPlayer(),
+      floatingActionButton: VhAddButton(
         label: context.vhl.addLinkFab,
+        pasteLabel: context.vhl.clipboardLinkReady,
+        bubbleTitle: context.vhl.clipboardFound,
         onPressed: () {},
       ),
     ),

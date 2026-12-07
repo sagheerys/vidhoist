@@ -22,7 +22,7 @@ import 'manage_tags_dialog.dart';
 
 enum _ListChoice { pin, rename, delete }
 
-/// The lists: the three that make themselves, the saved ones (pinned
+/// The lists: the ones that make themselves, the saved ones (pinned
 /// first, then the one played last), and the tags with their counts.
 class ListsPage extends ConsumerWidget {
   const ListsPage({super.key});
@@ -143,6 +143,7 @@ class ListsPage extends ConsumerWidget {
                   title: switch (list.kind) {
                     SmartListKind.favorites => l.favorites,
                     SmartListKind.latest => l.latestAdditions,
+                    SmartListKind.notFinished => l.notFinished,
                   },
                   subtitle: vhMetaLine([
                     l.queueItemsCount(list.items.length),
@@ -151,6 +152,7 @@ class ListsPage extends ConsumerWidget {
                   icon: switch (list.kind) {
                     SmartListKind.favorites => VhIcons.favorite,
                     SmartListKind.latest => VhIcons.library,
+                    SmartListKind.notFinished => VhIcons.playback,
                   },
                   covers: [for (final i in list.items.take(4)) i.thumbnail],
                   // The phone plays a smart list at a tap; it has no page.

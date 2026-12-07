@@ -97,8 +97,15 @@ void main() {
                   selectedIndex: 0,
                   onSelected: (_) {},
                   body: const LibraryScreen(),
-                  floatingActionButton: VhFab(
+                  dock: VhFloatingBar(
+                    items: shellNavItems(context.vhl, shellTabs(paired: false)),
+                    selectedIndex: 0,
+                    onSelected: (_) {},
+                  ),
+                  floatingActionButton: VhAddButton(
                     label: context.vhl.addLinkFab,
+                    pasteLabel: context.vhl.clipboardLinkReady,
+                    bubbleTitle: context.vhl.clipboardFound,
                     onPressed: () {},
                   ),
                 ),

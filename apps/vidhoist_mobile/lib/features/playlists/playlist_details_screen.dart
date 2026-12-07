@@ -210,11 +210,11 @@ class _ReorderableItems extends ConsumerWidget {
     bool isPlaying,
   ) {
     return ReorderableListView.builder(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         VhSpace.pagePad,
         0,
         VhSpace.pagePad,
-        140,
+        vhFabClearance(context),
       ),
       itemCount: items.length,
       onReorderItem: (oldIndex, newIndex) async {

@@ -34,6 +34,7 @@ class VhAudioScreen extends StatelessWidget {
     this.isFavorite,
     this.onFavorite,
     this.peek,
+    this.sheet,
   });
 
   final VhAudioHandler handler;
@@ -77,6 +78,11 @@ class VhAudioScreen extends StatelessWidget {
   /// size, where the button comes back.
   final Widget? Function(PlaylistItem item)? peek;
 
+  /// The phone's player sheet this screen lives in, which it closes
+  /// rather than a page, and by whose progress its parts come in from the
+  /// bottom up as it opens; null for a page of its own.
+  final VhPlayerSheetController? sheet;
+
   /// The height a phone needs before [peek] shows, in logical points: the
   /// Galaxy S22 (823) and taller.
   static const peekMinHeight = 780.0;
@@ -84,56 +90,89 @@ class VhAudioScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => StreamBuilder<MediaItem?>(
     stream: handler.mediaItem,
+    // What plays is known at once: waiting a frame for the stream drew the
+    // empty screen first, and a cover flying in found no cover to land on.
+    initialData: handler.mediaItem.value,
     builder: (context, snapshot) {
       final media = snapshot.data;
       final item = handler.currentItem;
       if (media == null || item == null) {
         return const _EmptyPlayer();
       }
-      // **Dragging down returns it to the mini player** (requested
-      // 2026-09-04): the screen rose out of it like a sheet, so it is
-      // natural to drag it back. The scrubber and the buttons are
-      // unaffected, since the gesture is vertical.
-      //
-      // **The whole Scaffold moves, not its content**: moving the content
-      // alone left the screen background in place, showing a dark void
-      // above it, whereas what is wanted is the cover and the mini player
-      // showing behind it like a sheet being dragged away. That is why its
-      // route is non-opaque in the router.
       final size = MediaQuery.sizeOf(context);
       final tablet = size.shortestSide >= VhBreakpoint.tabletSide;
       final sideways = size.width > size.height;
-      return VhDragToDismiss(
-        child: Scaffold(
-          body: SafeArea(
-            child: !tablet
-                ? sideways
-                      ? _sideways(context, item, media)
-                      : _player(context, item, media)
-                // **A tablet keeps the queue and the transcript in view**
-                // (2026-10-10): beside the player when held sideways,
-                // under it when upright, instead of a sheet over it.
-                : sideways
-                ? Row(
-                    children: [
-                      Expanded(child: _player(context, item, media)),
-                      VerticalDivider(
-                        width: 1,
-                        color: VhThemeX.of(context).palette.line,
+      final screen = Scaffold(
+        // In the sheet, the sheet draws the ground as it takes over from
+        // the card's surface.
+        backgroundColor: sheet == null ? null : Colors.transparent,
+        body: SafeArea(
+          child: !tablet
+              ? sideways
+                    ? _sideways(context, item, media)
+                    : _player(context, item, media)
+              // **A tablet keeps the queue and the transcript in view**:
+              // beside the player when held sideways, under it when
+              // upright, instead of a sheet over it.
+              : sideways
+              ? Row(
+                  children: [
+                    Expanded(child: _player(context, item, media)),
+                    VerticalDivider(
+                      width: 1,
+                      color: VhThemeX.of(context).palette.line,
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(VhSpace.xl),
+                        child: _tabs(),
                       ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(VhSpace.xl),
-                          child: _tabs(),
-                        ),
-                      ),
-                    ],
-                  )
-                : _player(context, item, media, below: _tabs()),
-          ),
+                    ),
+                  ],
+                )
+              : _player(context, item, media, below: _tabs()),
         ),
       );
+      // In the sheet, the sheet follows the finger. On a page of its own
+      // (a tablet), **dragging down closes it**: the page rose like a
+      // sheet, so it is natural to drag it back. The scrubber and the
+      // buttons are unaffected, since the gesture is vertical. **The whole
+      // Scaffold moves, not its content**: moving the content alone left
+      // the screen background in place, showing a dark void above it,
+      // whereas what is wanted is the screen behind showing through, like
+      // a sheet being dragged away. That is why the page is non-opaque.
+      return sheet == null ? VhDragToDismiss(child: screen) : screen;
     },
+  );
+
+  /// One part of the player coming in over its [slice] of the sheet's way.
+  Widget _part(VhSheetSlice slice, Widget child, {bool rise = true}) =>
+      VhSheetSection(
+        progress: sheet?.progress,
+        slice: slice,
+        rise: rise,
+        child: child,
+      );
+
+  /// The big cover. In the sheet it fades its frame and glow in without
+  /// moving, since a copy of the picture flies onto exactly this place.
+  Widget _cover(PlaylistItem item, double size) => _part(
+    VhSheetSlice.frame,
+    rise: false,
+    VhBreathingGlow(
+      playing: handler.playingNotifier,
+      size: size,
+      child: VhTiltedArtwork(
+        key: sheet?.coverKey,
+        item: item,
+        artwork: cover ?? artwork,
+        size: size,
+        flight: sheet?.progress,
+        // The glow behind is the light; a deep shadow under the plate as
+        // well read as two.
+        shadow: false,
+      ),
+    ),
   );
 
   Widget _tabs() => VhNowPlayingTabs(
@@ -163,7 +202,7 @@ class VhAudioScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: VhSpace.xl),
         child: Column(
           children: [
-            _Header(handler: handler, onDetails: onDetails),
+            _part(VhSheetSlice.top, _header()),
             // The cover takes what the rest leaves, up to its usual size: at
             // Android's largest text on a small phone the fixed-size cover
             // pushed the controls past the bottom. The spare room stays two
@@ -179,48 +218,37 @@ class VhAudioScreen extends StatelessWidget {
                   if (size < _smallestArt) return const SizedBox();
                   return Align(
                     alignment: const Alignment(0, 1 / 3),
-                    child: VhBreathingGlow(
-                      playing: handler.playingNotifier,
-                      size: size,
-                      child: VhTiltedArtwork(
-                        item: item,
-                        artwork: cover ?? artwork,
-                        size: size,
-                        // The glow behind is the light; a deep shadow under
-                        // the plate as well read as two.
-                        shadow: false,
-                      ),
-                    ),
+                    child: _cover(item, size),
                   );
                 },
               ),
             ),
-            VhAudioTitles(
-              item: item,
-              media: media,
-              playlistName: playlistName,
-              index: handler.currentIndex,
-              total: handler.items.length,
-              showSourceChip: showSourceChip,
-              favorite: isFavorite?.call(item) ?? false,
-              onFavorite: onFavorite == null ? null : () => onFavorite!(item),
-            ),
+            _part(VhSheetSlice.info, _titles(item, media)),
             const SizedBox(height: VhSpace.xl),
-            VhAudioSlider(handler: handler, media: media),
+            _part(
+              VhSheetSlice.seek,
+              VhAudioSlider(handler: handler, media: media),
+            ),
             const SizedBox(height: VhSpace.md),
-            VhPlayerControlsRow(handler: handler),
+            _part(
+              VhSheetSlice.transport,
+              VhPlayerControlsRow(handler: handler),
+            ),
             const SizedBox(height: VhSpace.lg),
-            VhAudioSubControls(
-              handler: handler,
-              onQueue: _onTablet(context) ? null : () => _openQueue(context),
-              extra: _onTablet(context) || shownPeek != null
-                  ? null
-                  : extra?.call(item),
+            _part(
+              VhSheetSlice.utility,
+              VhAudioSubControls(
+                handler: handler,
+                onQueue: _onTablet(context) ? null : () => _openQueue(context),
+                extra: _onTablet(context) || shownPeek != null
+                    ? null
+                    : extra?.call(item),
+              ),
             ),
             const SizedBox(height: VhSpace.lg),
             if (below != null) Expanded(flex: 4, child: below),
             if (shownPeek != null) ...[
-              shownPeek,
+              _part(VhSheetSlice.peek, shownPeek),
               const SizedBox(height: VhSpace.lg),
             ],
           ],
@@ -239,7 +267,7 @@ class VhAudioScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: VhSpace.xl),
         child: Column(
           children: [
-            _Header(handler: handler, onDetails: onDetails),
+            _part(VhSheetSlice.top, _header()),
             Expanded(
               child: Row(
                 children: [
@@ -250,18 +278,7 @@ class VhAudioScreen extends StatelessWidget {
                             math.min(box.maxWidth, box.maxHeight) -
                             VhSpace.lg * 2;
                         if (size < _smallestArt) return const SizedBox();
-                        return Center(
-                          child: VhBreathingGlow(
-                            playing: handler.playingNotifier,
-                            size: size,
-                            child: VhTiltedArtwork(
-                              item: item,
-                              artwork: cover ?? artwork,
-                              size: size,
-                              shadow: false,
-                            ),
-                          ),
-                        );
+                        return Center(child: _cover(item, size));
                       },
                     ),
                   ),
@@ -274,26 +291,24 @@ class VhAudioScreen extends StatelessWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              VhAudioTitles(
-                                item: item,
-                                media: media,
-                                playlistName: playlistName,
-                                index: handler.currentIndex,
-                                total: handler.items.length,
-                                showSourceChip: showSourceChip,
-                                favorite: isFavorite?.call(item) ?? false,
-                                onFavorite: onFavorite == null
-                                    ? null
-                                    : () => onFavorite!(item),
-                              ),
+                              _part(VhSheetSlice.info, _titles(item, media)),
                               const SizedBox(height: VhSpace.md),
-                              VhAudioSlider(handler: handler, media: media),
-                              VhPlayerControlsRow(handler: handler),
+                              _part(
+                                VhSheetSlice.seek,
+                                VhAudioSlider(handler: handler, media: media),
+                              ),
+                              _part(
+                                VhSheetSlice.transport,
+                                VhPlayerControlsRow(handler: handler),
+                              ),
                               const SizedBox(height: VhSpace.sm),
-                              VhAudioSubControls(
-                                handler: handler,
-                                onQueue: () => _openQueue(context),
-                                extra: extra?.call(item),
+                              _part(
+                                VhSheetSlice.utility,
+                                VhAudioSubControls(
+                                  handler: handler,
+                                  onQueue: () => _openQueue(context),
+                                  extra: extra?.call(item),
+                                ),
                               ),
                               const SizedBox(height: VhSpace.sm),
                             ],
@@ -308,6 +323,33 @@ class VhAudioScreen extends StatelessWidget {
           ],
         ),
       );
+
+  Widget _header() =>
+      _Header(handler: handler, onDetails: onDetails, onClose: sheet?.close);
+
+  Widget _titles(PlaylistItem item, MediaItem media) {
+    final sheet = this.sheet;
+    final titles = VhAudioTitles(
+      item: item,
+      media: media,
+      playlistName: playlistName,
+      index: handler.currentIndex,
+      total: handler.items.length,
+      showSourceChip: showSourceChip,
+      favorite: isFavorite?.call(item) ?? false,
+      onFavorite: onFavorite == null ? null : () => onFavorite!(item),
+      marquee: sheet != null,
+    );
+    if (sheet == null) return titles;
+    // A long title keeps still while the sheet moves, and scrolls once the
+    // player is open and at rest.
+    return ValueListenableBuilder<double>(
+      valueListenable: sheet.position,
+      child: titles,
+      builder: (context, r, titles) =>
+          VhMarqueeHold(held: r != 1, child: titles!),
+    );
+  }
 
   static bool _onTablet(BuildContext context) =>
       MediaQuery.sizeOf(context).shortestSide >= VhBreakpoint.tabletSide;
@@ -352,10 +394,13 @@ class _EmptyPlayer extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.handler, this.onDetails});
+  const _Header({required this.handler, this.onDetails, this.onClose});
 
   final VhAudioHandler handler;
   final VoidCallback? onDetails;
+
+  /// Folds the sheet the screen lives in; null pops the screen's page.
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
@@ -364,7 +409,7 @@ class _Header extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
+          onPressed: onClose ?? () => Navigator.of(context).maybePop(),
           tooltip: l10n.dismiss,
           icon: VhIcon(VhIcons.chevronDown, color: p.ink2),
         ),

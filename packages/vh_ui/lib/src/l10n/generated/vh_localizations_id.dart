@@ -20,6 +20,18 @@ class VhLocalizationsId extends VhLocalizations {
       'Aplikasi ringan dan cepat yang mengunduh video dan audio dari banyak situs dengan yt-dlp. Dilengkapi pemutar dan playlist sendiri.';
 
   @override
+  String get aboutDiscuss => 'Pertanyaan dan ide';
+
+  @override
+  String get aboutDiscussHint => 'Di diskusi proyek di GitHub';
+
+  @override
+  String get aboutOpenSource => 'Proyek sumber terbuka';
+
+  @override
+  String get aboutProject => 'Proyek';
+
+  @override
   String get accountSignIn => 'Masuk';
 
   @override
@@ -354,9 +366,6 @@ class VhLocalizationsId extends VhLocalizations {
   String get chooseFolder => 'Pilih folder';
 
   @override
-  String get chooseOptions => 'Opsi';
-
-  @override
   String get clear => 'Hapus';
 
   @override
@@ -466,7 +475,7 @@ class VhLocalizationsId extends VhLocalizations {
   String get copiedToClipboard => 'Disalin ke papan klip';
 
   @override
-  String get copyright => '© 2026 Yasir Sagheer';
+  String get copyright => '© 2026 Para pembuat VidHoist';
 
   @override
   String get couldNotLoadPlaylist =>
@@ -1708,12 +1717,6 @@ class VhLocalizationsId extends VhLocalizations {
   String get details => 'Detail';
 
   @override
-  String get developer => 'Pengembang';
-
-  @override
-  String get developerName => 'Yasir Sagheer';
-
-  @override
   String get diagnosticLogs => 'Log diagnostik';
 
   @override
@@ -1731,10 +1734,24 @@ class VhLocalizationsId extends VhLocalizations {
   String get dismiss => 'Tutup';
 
   @override
+  String get dockShowPlayer => 'Tampilkan pemutar';
+
+  @override
+  String get dockStopHint =>
+      'Tarik kartu ke bawah untuk menghentikan pemutaran';
+
+  @override
+  String get dockStopHintSpoken =>
+      'Untuk menghentikan pemutaran, pilih “Tutup pemutar” dari tindakan kartu pemutar.';
+
+  @override
   String get done => 'Selesai';
 
   @override
   String get download => 'Unduh';
+
+  @override
+  String get downloadAgain => 'Unduh lagi';
 
   @override
   String get downloadComplete => 'Unduhan selesai';
@@ -1750,9 +1767,6 @@ class VhLocalizationsId extends VhLocalizations {
 
   @override
   String get downloadFailedTitle => 'Unduhan gagal';
-
-  @override
-  String get downloadNow => 'Unduh';
 
   @override
   String get downloadStarted => 'Unduhan dimulai…';
@@ -2088,6 +2102,146 @@ class VhLocalizationsId extends VhLocalizations {
       'Video baru dari saluran yang Anda ikuti, terunduh dengan sendirinya';
 
   @override
+  String get mobileDiscoverAccountsLine =>
+      'Masuk di halaman situs itu sendiri untuk mengunduh apa yang hanya ditampilkannya kepada anggota. Sesi masuk tetap di ponsel ini.';
+
+  @override
+  String get mobileDiscoverAsAudioLine =>
+      'Video berlanjut sebagai suara saja, dari saat yang sama.';
+
+  @override
+  String get mobileDiscoverBackupLine =>
+      'Tujuh salinan bertanggal dari playlist, saluran, dan pengaturan Anda, disimpan di sebelah unduhan. Salinan juga bisa dipulihkan di komputer.';
+
+  @override
+  String get mobileDiscoverBatch => 'Seluruh playlist';
+
+  @override
+  String get mobileDiscoverBatchLine =>
+      'Tautannya terbuka sebagai daftar, dan Anda mencentang klip yang diinginkan.';
+
+  @override
+  String get mobileDiscoverCare => 'Perawatan dan privasi';
+
+  @override
+  String get mobileDiscoverChannelsLine =>
+      'Ikuti saluran dan video barunya terunduh dengan sendirinya. Ponsel bisa memeriksa saat aplikasi ditutup dan memberi tahu yang baru.';
+
+  @override
+  String get mobileDiscoverChooseLine =>
+      'Tahan satu klip, lalu ketuk yang lain, untuk menambahkannya ke playlist, membagikannya, atau menghapusnya bersama.';
+
+  @override
+  String get mobileDiscoverCompatLine =>
+      'Untuk ponsel yang menampilkan gambar rusak: aplikasi meminta format yang bisa diputar semua ponsel dari situs.';
+
+  @override
+  String get mobileDiscoverEngineLine =>
+      'yt-dlp ada di dalam aplikasi dan memperbarui dirinya sendiri. Perbaikan mengembalikan salinan bersih saat unduhan gagal di semua situs.';
+
+  @override
+  String get mobileDiscoverHint =>
+      'Semua yang bisa dilakukan aplikasi, satu baris untuk tiap fitur.';
+
+  @override
+  String get mobileDiscoverKinds => 'Video, audio, dan shorts';
+
+  @override
+  String get mobileDiscoverKindsLine =>
+      'Tiap jenis sendiri-sendiri atau semuanya bersama, dalam urutan yang Anda pilih.';
+
+  @override
+  String get mobileDiscoverLanguagesLine =>
+      'Dua belas bahasa, serta satu tampilan untuk siang dan satu untuk malam.';
+
+  @override
+  String get mobileDiscoverLogsLine =>
+      'Apa yang terjadi di aplikasi, untuk dibaca atau dibagikan. Tautan, jalur, dan data masuk dihapus lebih dulu.';
+
+  @override
+  String get mobileDiscoverMusic => 'Mendengarkan di latar belakang';
+
+  @override
+  String get mobileDiscoverMusicLine =>
+      'Suara terus berjalan saat layar mati, dengan kontrolnya di notifikasi dan di layar kunci.';
+
+  @override
+  String get mobileDiscoverPc => 'Unduh di komputer';
+
+  @override
+  String get mobileDiscoverPcAway => 'Saat komputer tidak ada';
+
+  @override
+  String get mobileDiscoverPcAwayLine =>
+      'Tautan menunggu di ponsel, lalu terkirim sendiri saat komputer kembali.';
+
+  @override
+  String get mobileDiscoverPcLibraryLine =>
+      'Di tab Komputer, setelah dipasangkan: putar klip komputer di sini beserta transkripnya, atau salin satu ke ponsel.';
+
+  @override
+  String get mobileDiscoverPcLine =>
+      'Pasangkan sekali dengan VidHoist di Windows lewat kode QR, lalu kirim tautan ke sana dan lihat unduhannya berjalan di sana.';
+
+  @override
+  String get mobileDiscoverPipLine =>
+      'Keluar dari aplikasi saat video diputar, dan video tetap tampil di sudut layar.';
+
+  @override
+  String get mobileDiscoverPlayerLine =>
+      'Buka klip di pemutar lain di ponsel, dari detailnya.';
+
+  @override
+  String get mobileDiscoverPlaylistsLine =>
+      'Daftar Anda sendiri, dan dua yang terisi sendiri: favorit dan tambahan terbaru.';
+
+  @override
+  String get mobileDiscoverPrivate => 'Privat sejak awal';
+
+  @override
+  String get mobileDiscoverPrivateLine =>
+      'Tanpa akun, tanpa iklan, tanpa pelacakan. Aplikasi hanya berhubungan dengan situs tempat Anda mengunduh, dengan GitHub untuk pembaruan, dan dengan komputer Anda sendiri.';
+
+  @override
+  String get mobileDiscoverQuickLine =>
+      'Tautan yang Anda bagikan atau tempel langsung dimulai dengan kualitas biasa Anda, tanpa lembar opsi.';
+
+  @override
+  String get mobileDiscoverShare => 'Bagikan tautan ke VidHoist';
+
+  @override
+  String get mobileDiscoverShareLine =>
+      'Dari YouTube, TikTok, atau aplikasi apa pun: Bagikan, lalu VidHoist. Beberapa tautan yang dibagikan sekaligus ditawarkan bersama.';
+
+  @override
+  String get mobileDiscoverShortsLine =>
+      'Klip pendek tegak memenuhi layar. Usap ke atas untuk yang berikutnya, dan ketuk dua kali untuk menjadikannya favorit.';
+
+  @override
+  String get mobileDiscoverStorageLine =>
+      'Penyimpanan ponsel atau kartu memori, sesuai pilihan Anda.';
+
+  @override
+  String get mobileDiscoverSubtitleFilesLine =>
+      'Dalam bahasa yang Anda pilih, disimpan di sebelah tiap klip untuk pemutar dan transkrip.';
+
+  @override
+  String get mobileDiscoverSubtitlesLine =>
+      'Di atas gambar, kata yang diucapkan disorot, dengan ukuran dan latar yang Anda pilih.';
+
+  @override
+  String get mobileDiscoverTranscriptLine =>
+      'Semua yang diucapkan dalam klip, baris yang sedang diucapkan disorot. Ketuk baris untuk memutar dari situ, atau cari di dalamnya.';
+
+  @override
+  String get mobileDiscoverUpdatesLine =>
+      'Aplikasi memeriksa versi baru dan menawarkan untuk memasangnya langsung.';
+
+  @override
+  String get mobileDiscoverWifiLine =>
+      'Tidak ada yang memakai data seluler: unduhan menunggu Wi-Fi, lalu berlanjut sendiri.';
+
+  @override
   String get mobileEngineIpv4 => 'Hubungkan lewat IPv4';
 
   @override
@@ -2206,10 +2360,19 @@ class VhLocalizationsId extends VhLocalizations {
   String get navMyDownloads => 'Unduhan saya';
 
   @override
+  String get navMyDownloadsShort => 'Unduhan saya';
+
+  @override
   String get navPlaylists => 'Playlist';
 
   @override
+  String get navPlaylistsShort => 'Playlist';
+
+  @override
   String get navSettings => 'Pengaturan';
+
+  @override
+  String get navSettingsShort => 'Setelan';
 
   @override
   String get needsAttention => 'Perlu perhatian Anda';
@@ -2301,6 +2464,9 @@ class VhLocalizationsId extends VhLocalizations {
   @override
   String get notAffiliated =>
       'Tidak berafiliasi dengan yt-dlp atau situs mana pun, dan tidak didukung oleh mereka.';
+
+  @override
+  String get notFinished => 'Belum selesai';
 
   @override
   String get nothingHereYet => 'Belum ada apa-apa di sini';
@@ -3201,9 +3367,6 @@ class VhLocalizationsId extends VhLocalizations {
 
   @override
   String get source => 'Sumber';
-
-  @override
-  String get sourceCode => 'Kode sumber';
 
   @override
   String get starAskBody =>

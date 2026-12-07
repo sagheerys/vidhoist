@@ -8,6 +8,7 @@ import 'package:vh_media/vh_media.dart' show ClipFields;
 import 'package:vh_ui/vh_ui.dart';
 
 import '../../data/choices_data.dart';
+import '../../data/copied_links.dart';
 import '../../data/downloads_data.dart';
 import '../../data/library_data.dart';
 import '../../shell/shell_metrics.dart';
@@ -22,8 +23,13 @@ import '../../shell/desktop_dialog.dart';
 
 /// Opens the add dialog with [text] in its field: a link, or a text that
 /// holds several, from the clipboard, a drop or the button.
-Future<void> openAddDialog(BuildContext context, {String text = ''}) =>
-    showDesktopDialog<void>(context: context, builder: (_) => _AddDialog(text));
+Future<void> openAddDialog(BuildContext context, {String text = ''}) {
+  takeCopiedLink(ProviderScope.containerOf(context, listen: false), text);
+  return showDesktopDialog<void>(
+    context: context,
+    builder: (_) => _AddDialog(text),
+  );
+}
 
 class _AddDialog extends ConsumerStatefulWidget {
   const _AddDialog(this.text);

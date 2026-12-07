@@ -122,15 +122,16 @@ extension _VhSessionFlow on VhSessionPlayer {
     final source = resolver.resolve(item);
     if (source == null) return _onError(autoPlay: autoPlay);
     _broadcast();
-    // A restored session continues exactly; a saved position only for
-    // something long. With the length unknown the position is taken, and
-    // dropped after loading if the item turns out short.
+    // A restored session continues exactly; a saved position only for an
+    // item at least [VhSessionPlayer.shortestResumed] long, and never for a
+    // short, which loops from the top. With the length unknown the position
+    // is taken, and dropped after loading if the item turns out too short.
     final saved = startAt == null
         ? await positions.positionOf(item.canonicalUrl)
         : null;
     final known = item.duration;
-    final keepSaved =
-        known == null || known >= VhSessionPlayer.resumeMinimumLength;
+    final shortest = VhSessionPlayer.shortestResumed(isAudio: item.isAudio);
+    final keepSaved = !item.isShortForm && (known == null || known >= shortest);
     final resume = startAt ?? (keepSaved ? saved : null) ?? Duration.zero;
     if (_isStale(generation)) return;
     try {
@@ -142,7 +143,7 @@ extension _VhSessionFlow on VhSessionPlayer {
           saved != null &&
           startAt == null &&
           duration != null &&
-          duration < VhSessionPlayer.resumeMinimumLength) {
+          duration < shortest) {
         await port.seek(Duration.zero);
         if (_isStale(generation)) return;
       }

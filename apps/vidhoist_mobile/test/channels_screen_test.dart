@@ -304,7 +304,7 @@ void main() {
     final listEnd =
         tester.getRect(find.byType(ListView)).bottom -
         list.padding!.resolve(TextDirection.ltr).bottom;
-    final fab = tester.getRect(find.byType(FloatingActionButton));
+    final fab = tester.getRect(find.byKey(ChannelsScreen.followKey));
     expect(listEnd, lessThanOrEqualTo(fab.top));
   });
 

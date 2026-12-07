@@ -8,7 +8,7 @@ import 'package:vidhoist_mobile/di.dart';
 import 'package:vidhoist_mobile/features/home/handled_links.dart';
 import 'package:vidhoist_mobile/features/home/reception.dart';
 
-/// The clipboard bar used to keep offering a link that
+/// The clipboard's link used to be offered again although it
 /// had already been downloaded, on every return to the app and after a
 /// restart, and an older clipboard read could overwrite a newer one.
 void main() {
@@ -128,7 +128,7 @@ void main() {
       addTearDown(engine.dispose);
     });
 
-    test('folds the clipboard bar away when it offers that link', () async {
+    test('stops offering the clipboard link once it is downloaded', () async {
       await readClipboard(container, copied);
       expect(container.read(clipboardUrlProvider), copied);
 

@@ -164,6 +164,19 @@ void main() {
     );
   });
 
+  testWidgets('**the guard**: About links to the project: its repository, '
+      'discussions and issues, and nothing else', (tester) async {
+    await open(tester, to: '/settings/about');
+    Finder inAbout(Finder what) =>
+        find.descendant(of: find.byType(AboutPane), matching: what);
+    expect(inAbout(find.text('sagheerys/vidhoist')), findsOneWidget);
+    expect(inAbout(find.text('vidhoist/discussions')), findsOneWidget);
+    expect(inAbout(find.text('vidhoist/issues')), findsOneWidget);
+    expect(inAbout(find.textContaining('x.com')), findsNothing);
+    expect(inAbout(find.text('github.com/sagheerys')), findsNothing);
+    expect(inAbout(find.textContaining('VidHoist authors')), findsOneWidget);
+  });
+
   group("what's new", () {
     testWidgets('About shows the version and its notes on request', (
       tester,

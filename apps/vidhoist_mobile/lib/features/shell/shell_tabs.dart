@@ -21,7 +21,9 @@ List<int> shellTabs({required bool paired}) => [
 
 /// [pcRunning] is the downloads running on the computer, counted on its
 /// tab; [updatePending] puts a dot on Settings until the update offered is
-/// installed or skipped.
+/// installed or skipped. The short names are for the phone's floating bar,
+/// whose capsule has room for fewer letters than a tablet's rail; where the
+/// full name fits in every state, the short one is the same words.
 List<VhNavItem> shellNavItems(
   VhLocalizations l10n,
   List<int> tabs, {
@@ -30,16 +32,19 @@ List<VhNavItem> shellNavItems(
 }) => [
   for (final branch in tabs)
     switch (branch) {
-      // Each tab an outline, filled where you are.
+      // Each tab an outline, filled where you are: the same shape both
+      // ways, so choosing a tab fills its icon in.
       ShellBranch.library => VhNavItem(
-        icon: VhIcons.downloadOutline,
+        icon: VhIcons.downloadHollow,
         selectedIcon: VhIcons.download,
         label: l10n.navMyDownloads,
+        shortLabel: l10n.navMyDownloadsShort,
       ),
       ShellBranch.playlists => VhNavItem(
         icon: VhIcons.queue,
         selectedIcon: VhIcons.queueFill,
         label: l10n.navPlaylists,
+        shortLabel: l10n.navPlaylistsShort,
       ),
       ShellBranch.pc => VhNavItem(
         icon: VhIcons.monitor,
@@ -51,6 +56,7 @@ List<VhNavItem> shellNavItems(
         icon: VhIcons.settings,
         selectedIcon: VhIcons.settingsFill,
         label: l10n.navSettings,
+        shortLabel: l10n.navSettingsShort,
         dot: updatePending == null
             ? null
             : l10n.updateVersionAvailable(updatePending),

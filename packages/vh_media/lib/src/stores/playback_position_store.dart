@@ -1,4 +1,10 @@
+import 'dart:async';
+
 import 'package:vh_core/vh_core.dart';
+
+/// One clip's saved place and when it was last written (null for a
+/// position saved by an app that passes no clock).
+typedef ResumePoint = ({Duration position, DateTime? stamp});
 
 /// Resume positions, keyed `playback_pos_<canonicalUrl>`. The same
 /// key for the stream and the local copy, so resuming is shared between
@@ -29,6 +35,16 @@ class PlaybackPositionStore {
   /// the beginning next time.
   static const Duration endThreshold = Duration(seconds: 10);
 
+  /// **Fires after any position is written or cleared, by any instance.**
+  /// The players and the screens each build their own store over the same
+  /// keys, so a list built from the positions cannot hear the player's
+  /// writes through its own instance. It is static because what changed is
+  /// the shared keys, not one object.
+  static final StreamController<void> _changes =
+      StreamController<void>.broadcast();
+
+  static Stream<void> get changes => _changes.stream;
+
   String keyOf(String canonicalUrl) => '$prefix$canonicalUrl';
 
   String stampKeyOf(String canonicalUrl) => '$stampPrefix$canonicalUrl';
@@ -45,6 +61,20 @@ class PlaybackPositionStore {
     final now = clock?.call();
     if (now == null) return;
     await store.setInt(stampKeyOf(canonicalUrl), now.millisecondsSinceEpoch);
+  }
+
+  /// Every saved position with its stamp, by item key, in one pass over
+  /// the keys: for a list built from all of them at once.
+  Future<Map<String, ResumePoint>> readAll() async {
+    final points = <String, ResumePoint>{};
+    for (final key in await store.keys()) {
+      if (!key.startsWith(prefix)) continue;
+      final url = key.substring(prefix.length);
+      final position = await positionOf(url);
+      if (position == null) continue;
+      points[url] = (position: position, stamp: await stampOf(url));
+    }
+    return points;
   }
 
   Future<Duration?> positionOf(String canonicalUrl) async {
@@ -72,21 +102,28 @@ class PlaybackPositionStore {
       await store.setInt(keyOf(canonicalUrl), position.inMilliseconds);
       await _stamp(canonicalUrl);
     });
+    _changes.add(null);
   }
 
-  Future<void> clear(String canonicalUrl) => mutex.run(() async {
-    await store.remove(keyOf(canonicalUrl));
-    await _stamp(canonicalUrl);
-  });
+  Future<void> clear(String canonicalUrl) async {
+    await mutex.run(() async {
+      await store.remove(keyOf(canonicalUrl));
+      await _stamp(canonicalUrl);
+    });
+    _changes.add(null);
+  }
 
   /// Clears every position, called from "clear data" and from restoring a
   /// backup.
-  Future<void> clearAll() => mutex.run(() async {
-    final keys = await store.keys();
-    for (final key in keys.where(
-      (k) => k.startsWith(prefix) || k.startsWith(stampPrefix),
-    )) {
-      await store.remove(key);
-    }
-  });
+  Future<void> clearAll() async {
+    await mutex.run(() async {
+      final keys = await store.keys();
+      for (final key in keys.where(
+        (k) => k.startsWith(prefix) || k.startsWith(stampPrefix),
+      )) {
+        await store.remove(key);
+      }
+    });
+    _changes.add(null);
+  }
 }

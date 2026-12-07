@@ -9,7 +9,7 @@ import '../player/playback_providers.dart';
 
 /// The pinned smart playlists. There is no "offline" one, since
 /// everything is local.
-enum SmartListKind { favorites, latest }
+enum SmartListKind { favorites, latest, notFinished }
 
 class SmartList {
   const SmartList({required this.kind, required this.items});
@@ -36,9 +36,28 @@ List<SavedPlaylist> sortPlaylists(List<SavedPlaylist> input) {
   return all;
 }
 
-/// The two smart playlists derived from the library items: pure logic.
-List<SmartList> buildSmartLists(List<LocalItem> items) {
+/// The smart playlists derived from the library items and the saved
+/// resume [points]: pure logic.
+///
+/// "Not finished" is left out while it is empty, where the other two always
+/// show: an empty row the app fills only by playing would be noise.
+List<SmartList> buildSmartLists(
+  List<LocalItem> items, {
+  Map<String, ResumePoint> points = const {},
+}) {
   final byNewest = [...items]..sort((a, b) => b.modified.compareTo(a.modified));
+  final unfinished = notFinishedOf<LocalItem>(
+    // A short has no resume point: the players never save one for it, so a
+    // stale one written before that rule must not make it look unfinished.
+    byNewest.where((item) => !item.isShortForm),
+    points,
+    keyOf: (item) => item.key,
+    lengthOf: (item) => item.duration,
+    // The video player resumes any clip; the audio player only long ones
+    // (songs start from the top), so a short song is not offered.
+    shortestResumed: (item) =>
+        item.isAudio ? VhAudioHandler.resumeMinimumLength : Duration.zero,
+  );
   return [
     SmartList(
       kind: SmartListKind.favorites,
@@ -51,6 +70,8 @@ List<SmartList> buildSmartLists(List<LocalItem> items) {
       kind: SmartListKind.latest,
       items: byNewest.take(latestSmartListSize).toList(),
     ),
+    if (unfinished.isNotEmpty)
+      SmartList(kind: SmartListKind.notFinished, items: unfinished),
   ];
 }
 
@@ -60,9 +81,22 @@ final playlistsProvider = FutureProvider<List<SavedPlaylist>>((ref) async {
   return sortPlaylists(await ref.watch(playlistsStoreProvider).readAll());
 });
 
+/// Every saved resume position, read again whenever any player writes or
+/// clears one, so "Not finished" follows playback as it happens. A deleted
+/// clip leaves through the library instead, which every delete refreshes.
+final resumePointsProvider = FutureProvider<Map<String, ResumePoint>>((ref) {
+  final changes = PlaybackPositionStore.changes.listen(
+    (_) => ref.invalidateSelf(),
+  );
+  ref.onDispose(changes.cancel);
+  return ref.watch(playbackPositionsProvider).readAll();
+});
+
 final smartListsProvider = Provider<List<SmartList>>(
-  (ref) =>
-      buildSmartLists(ref.watch(localMediaProvider).valueOrNull ?? const []),
+  (ref) => buildSmartLists(
+    ref.watch(localMediaProvider).valueOrNull ?? const [],
+    points: ref.watch(resumePointsProvider).valueOrNull ?? const {},
+  ),
 );
 
 /// A saved playlist's items after they are matched to the library,

@@ -129,7 +129,7 @@ class _VhReelsPlayerState extends State<VhReelsPlayer> {
   /// and **`mounted` stayed true forever on a dead screen**. The pending
   /// load then passed every `mounted` guard, played a clip and handed it to
   /// a field nobody would ever dispose: audio running behind the app with
-  /// no mini player and no way to stop it.
+  /// no player card and no way to stop it.
   bool _disposed = false;
 
   @override
@@ -296,6 +296,9 @@ class _VhReelsPlayerState extends State<VhReelsPlayer> {
                   lift:
                       MediaQuery.paddingOf(context).bottom +
                       (_chrome ? 168 : 72),
+                  // Lowered once the buttons fade, the sentence is below
+                  // the side column and takes the whole width again.
+                  clearStart: _chrome ? VhReelsRail.clearance : 0,
                 ),
             if (_endReached)
               VhReelsEndCard(

@@ -20,6 +20,18 @@ class VhLocalizationsTr extends VhLocalizations {
       'Birçok siteden yt-dlp ile video ve ses indiren hafif ve hızlı bir uygulama. Kendi oynatıcısı ve oynatma listeleri vardır.';
 
   @override
+  String get aboutDiscuss => 'Sorular ve fikirler';
+
+  @override
+  String get aboutDiscussHint => 'Projenin GitHub\'daki tartışmalarında';
+
+  @override
+  String get aboutOpenSource => 'Açık kaynaklı proje';
+
+  @override
+  String get aboutProject => 'Proje';
+
+  @override
   String get accountSignIn => 'Oturum aç';
 
   @override
@@ -353,9 +365,6 @@ class VhLocalizationsTr extends VhLocalizations {
   String get chooseFolder => 'Klasör seç';
 
   @override
-  String get chooseOptions => 'Seçenekler';
-
-  @override
   String get clear => 'Temizle';
 
   @override
@@ -465,7 +474,7 @@ class VhLocalizationsTr extends VhLocalizations {
   String get copiedToClipboard => 'Panoya kopyalandı';
 
   @override
-  String get copyright => '© 2026 Yasir Sagheer';
+  String get copyright => '© 2026 VidHoist geliştiricileri';
 
   @override
   String get couldNotLoadPlaylist =>
@@ -1709,12 +1718,6 @@ class VhLocalizationsTr extends VhLocalizations {
   String get details => 'Ayrıntılar';
 
   @override
-  String get developer => 'Geliştirici';
-
-  @override
-  String get developerName => 'Yasir Sagheer';
-
-  @override
   String get diagnosticLogs => 'Tanılama günlükleri';
 
   @override
@@ -1732,10 +1735,23 @@ class VhLocalizationsTr extends VhLocalizations {
   String get dismiss => 'Kapat';
 
   @override
+  String get dockShowPlayer => 'Oynatıcıyı göster';
+
+  @override
+  String get dockStopHint => 'Oynatmayı durdurmak için kartı aşağı çekin';
+
+  @override
+  String get dockStopHintSpoken =>
+      'Oynatmayı durdurmak için oynatıcı kartının eylemlerinden “Oynatıcıyı kapat” seçeneğini seçin.';
+
+  @override
   String get done => 'Bitti';
 
   @override
   String get download => 'İndir';
+
+  @override
+  String get downloadAgain => 'Yeniden indir';
 
   @override
   String get downloadComplete => 'İndirme tamamlandı';
@@ -1751,9 +1767,6 @@ class VhLocalizationsTr extends VhLocalizations {
 
   @override
   String get downloadFailedTitle => 'İndirme başarısız';
-
-  @override
-  String get downloadNow => 'İndir';
 
   @override
   String get downloadStarted => 'İndirme başladı…';
@@ -2088,6 +2101,146 @@ class VhLocalizationsTr extends VhLocalizations {
       'Takip ettiğiniz kanallardan yeni videolar, kendiliğinden indirilir';
 
   @override
+  String get mobileDiscoverAccountsLine =>
+      'Bir sitenin yalnızca üyelerine gösterdiklerini indirmek için sitenin kendi sayfasında oturum açın. Oturum bu telefonda kalır.';
+
+  @override
+  String get mobileDiscoverAsAudioLine =>
+      'Bir video, aynı andan itibaren yalnızca ses olarak devam eder.';
+
+  @override
+  String get mobileDiscoverBackupLine =>
+      'Oynatma listelerinizin, kanallarınızın ve ayarlarınızın tarihli yedi kopyası, indirilenlerin yanında saklanır. Bir kopya bilgisayarda da geri yüklenir.';
+
+  @override
+  String get mobileDiscoverBatch => 'Bütün bir oynatma listesi';
+
+  @override
+  String get mobileDiscoverBatchLine =>
+      'Bağlantısı bir liste olarak açılır, istediğiniz klipleri işaretlersiniz.';
+
+  @override
+  String get mobileDiscoverCare => 'Bakım ve gizlilik';
+
+  @override
+  String get mobileDiscoverChannelsLine =>
+      'Bir kanalı takip edin, yeni videoları kendiliğinden indirilsin. Telefon, uygulama kapalıyken de kontrol edip yenilerini size bildirebilir.';
+
+  @override
+  String get mobileDiscoverChooseLine =>
+      'Bir klibi basılı tutun, sonra diğerlerine dokunun; hepsini birlikte bir oynatma listesine ekleyin, paylaşın veya silin.';
+
+  @override
+  String get mobileDiscoverCompatLine =>
+      'Görüntüyü bozuk gösteren bir telefon için: sitelerden her telefonun oynattığı biçimi ister.';
+
+  @override
+  String get mobileDiscoverEngineLine =>
+      'yt-dlp uygulamanın içindedir ve kendini günceller. İndirmeler her sitede başarısız olduğunda onarım temiz bir kopyayı geri koyar.';
+
+  @override
+  String get mobileDiscoverHint =>
+      'Uygulamanın yapabildiği her şey, her özellik için bir satır.';
+
+  @override
+  String get mobileDiscoverKinds => 'Video, ses ve Shorts';
+
+  @override
+  String get mobileDiscoverKindsLine =>
+      'Her tür tek başına veya hepsi birlikte, seçtiğiniz sırayla.';
+
+  @override
+  String get mobileDiscoverLanguagesLine =>
+      'On iki dil; bir görünüm gündüz, bir görünüm gece için.';
+
+  @override
+  String get mobileDiscoverLogsLine =>
+      'Uygulamada olanlar, okumak veya paylaşmak için. Önce bağlantılar, yollar ve oturum bilgileri çıkarılır.';
+
+  @override
+  String get mobileDiscoverMusic => 'Arka planda dinleme';
+
+  @override
+  String get mobileDiscoverMusicLine =>
+      'Ses, ekran kapalıyken de sürer; denetimleri bildirimde ve kilit ekranındadır.';
+
+  @override
+  String get mobileDiscoverPc => 'Bilgisayarda indirin';
+
+  @override
+  String get mobileDiscoverPcAway => 'Bilgisayar yokken';
+
+  @override
+  String get mobileDiscoverPcAwayLine =>
+      'Bağlantılar telefonda bekler, bilgisayar dönünce kendiliğinden gider.';
+
+  @override
+  String get mobileDiscoverPcLibraryLine =>
+      'Eşledikten sonra Bilgisayar sekmesinde: bilgisayardaki klipleri transkriptleriyle burada oynatın veya birini telefona kopyalayın.';
+
+  @override
+  String get mobileDiscoverPcLine =>
+      'Windows\'taki VidHoist ile QR koduyla bir kez eşleyin, sonra ona bir bağlantı gönderin ve orada indirilmesini izleyin.';
+
+  @override
+  String get mobileDiscoverPipLine =>
+      'Bir video oynarken uygulamadan çıkın, ekranın bir köşesinde kalsın.';
+
+  @override
+  String get mobileDiscoverPlayerLine =>
+      'Bir klibi, ayrıntılarından telefondaki başka bir oynatıcıda açın.';
+
+  @override
+  String get mobileDiscoverPlaylistsLine =>
+      'Kendi listeleriniz ve kendiliğinden dolan iki liste: favoriler ve son eklenenler.';
+
+  @override
+  String get mobileDiscoverPrivate => 'Baştan gizli';
+
+  @override
+  String get mobileDiscoverPrivateLine =>
+      'Hesap yok, reklam yok, izleme yok. Uygulama yalnızca indirdiğiniz sitelerle, güncellemeler için GitHub ile ve kendi bilgisayarınızla konuşur.';
+
+  @override
+  String get mobileDiscoverQuickLine =>
+      'Paylaştığınız veya yapıştırdığınız bağlantı, seçenek sayfası olmadan her zamanki kalitenizde hemen başlar.';
+
+  @override
+  String get mobileDiscoverShare => 'VidHoist ile bir bağlantı paylaşın';
+
+  @override
+  String get mobileDiscoverShareLine =>
+      'YouTube, TikTok veya herhangi bir uygulamadan: Paylaş, ardından VidHoist. Aynı anda paylaşılan birkaç bağlantı birlikte sunulur.';
+
+  @override
+  String get mobileDiscoverShortsLine =>
+      'Kısa dikey klipler ekranı doldurur. Sonraki için yukarı kaydırın, favorilere eklemek için iki kez dokunun.';
+
+  @override
+  String get mobileDiscoverStorageLine =>
+      'Telefon belleği veya bir hafıza kartı, nasıl isterseniz.';
+
+  @override
+  String get mobileDiscoverSubtitleFilesLine =>
+      'Seçtiğiniz dillerde, oynatıcı ve transkript için her klibin yanına kaydedilir.';
+
+  @override
+  String get mobileDiscoverSubtitlesLine =>
+      'Görüntünün üzerinde, söylenen kelime vurgulu, seçtiğiniz boyutta ve arka planda.';
+
+  @override
+  String get mobileDiscoverTranscriptLine =>
+      'Bir klipte söylenen her şey, söylenmekte olan satır vurgulu. Oradan oynatmak için bir satıra dokunun veya içinde arayın.';
+
+  @override
+  String get mobileDiscoverUpdatesLine =>
+      'Uygulama yeni bir sürüm olup olmadığına bakar ve yerinde yüklemeyi önerir.';
+
+  @override
+  String get mobileDiscoverWifiLine =>
+      'Mobil veri harcanmaz: indirme Wi-Fi\'yi bekler, sonra kendiliğinden devam eder.';
+
+  @override
   String get mobileEngineIpv4 => 'IPv4 üzerinden bağlan';
 
   @override
@@ -2207,10 +2360,19 @@ class VhLocalizationsTr extends VhLocalizations {
   String get navMyDownloads => 'İndirdiklerim';
 
   @override
+  String get navMyDownloadsShort => 'İndirdiklerim';
+
+  @override
   String get navPlaylists => 'Oynatma listeleri';
 
   @override
+  String get navPlaylistsShort => 'Listeler';
+
+  @override
   String get navSettings => 'Ayarlar';
+
+  @override
+  String get navSettingsShort => 'Ayarlar';
 
   @override
   String get needsAttention => 'İlgilenmeniz gerekiyor';
@@ -2302,6 +2464,9 @@ class VhLocalizationsTr extends VhLocalizations {
   @override
   String get notAffiliated =>
       'yt-dlp ya da herhangi bir siteyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.';
+
+  @override
+  String get notFinished => 'Yarım kalanlar';
 
   @override
   String get nothingHereYet => 'Burada henüz bir şey yok';
@@ -3205,9 +3370,6 @@ class VhLocalizationsTr extends VhLocalizations {
 
   @override
   String get source => 'Kaynak';
-
-  @override
-  String get sourceCode => 'Kaynak kodu';
 
   @override
   String get starAskBody =>

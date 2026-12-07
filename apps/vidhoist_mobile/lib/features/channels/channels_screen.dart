@@ -14,6 +14,9 @@ import 'follow_sheet.dart';
 class ChannelsScreen extends ConsumerStatefulWidget {
   const ChannelsScreen({super.key});
 
+  /// The round "Follow a channel" button.
+  static const followKey = ValueKey('channels-follow');
+
   @override
   ConsumerState<ChannelsScreen> createState() => _ChannelsScreenState();
 }
@@ -35,6 +38,7 @@ class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.vhl;
+    final phone = !VhAdaptiveScaffold.hasRail(context);
     final asked = ref.watch(channelsProvider);
     final subs = asked.valueOrNull;
     final Widget body;
@@ -64,8 +68,9 @@ class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
     } else {
       body = VhReadableWidth(
         child: ListView(
-          // Clear of "Follow a channel" and the navigation buttons under
-          // it, which would otherwise sit on the last card.
+          // Clear of "Follow a channel" and the floating bar under it
+          // (the system's buttons where there is no bar), which would
+          // otherwise sit on the last card.
           padding: EdgeInsets.only(
             top: VhSpace.xs,
             bottom: vhFabClearance(context),
@@ -91,14 +96,31 @@ class _ChannelsScreenState extends ConsumerState<ChannelsScreen> {
             ),
         ],
       ),
+      // Beside the tablet's rail it stands where the add button does,
+      // beside the player card's place.
+      floatingActionButtonLocation: phone
+          ? VhAboveBarFabLocation(MediaQuery.paddingOf(context).bottom)
+          : const VhBesideCardFabLocation(),
+      // The button rides with the bar as the player card grows and
+      // shrinks, which moves it every frame; Scaffold's default animator
+      // would shrink and regrow it for each step.
+      floatingActionButtonAnimator: phone
+          ? FloatingActionButtonAnimator.noAnimation
+          : null,
       floatingActionButton: (subs?.isNotEmpty ?? false)
-          ? FloatingActionButton.extended(
-              onPressed: () => unawaited(showFollowSheet(context)),
-              icon: const VhIcon(VhIcons.plus),
-              label: Text(l10n.followChannel),
-            )
+          ? _followButton()
           : null,
       body: body,
     );
   }
+
+  /// The round button the add button is, with the channel's own glyph so
+  /// the two are never taken for each other, on a phone and a tablet alike.
+  Widget _followButton() => VhAddButton(
+    key: ChannelsScreen.followKey,
+    label: context.vhl.followChannel,
+    icon: VhIcons.subscriptionsAdd,
+    iconSize: 24,
+    onPressed: () => unawaited(showFollowSheet(context)),
+  );
 }

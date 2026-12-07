@@ -111,6 +111,7 @@ class VhCaptionsLayer extends StatefulWidget {
     this.clock,
     required this.captions,
     required this.lift,
+    this.clearStart = 0,
     this.clearCenter = false,
     this.tapToSwitch = false,
   });
@@ -123,6 +124,12 @@ class VhCaptionsLayer extends StatefulWidget {
 
   /// The room kept free at the bottom, for the controls when they show.
   final double lift;
+
+  /// The room kept free at the start edge, for a column of buttons beside
+  /// the picture: the shorts' side buttons stand as high as the sentence
+  /// does while they show, and a sentence across the whole width ran
+  /// under them.
+  final double clearStart;
 
   /// The play button sits in the middle while the controls show: the
   /// sentence keeps below it, in fewer lines, or waits for the controls to
@@ -267,10 +274,10 @@ class _VhCaptionsLayerState extends State<VhCaptionsLayer>
           return AnimatedPadding(
             duration: VhMotion.fast,
             curve: VhMotion.ease,
-            padding: EdgeInsets.only(
+            padding: EdgeInsetsDirectional.only(
               bottom: widget.lift,
-              left: VhSpace.lg,
-              right: VhSpace.lg,
+              start: VhSpace.lg + widget.clearStart,
+              end: VhSpace.lg,
             ),
             child: Align(
               alignment: Alignment.bottomCenter,

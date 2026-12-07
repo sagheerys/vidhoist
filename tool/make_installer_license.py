@@ -2,7 +2,7 @@
 
 Each language gets a short preface in its own words (the terms in plain
 language, the privacy line, where the third-party licenses are, who makes
-the app), then the GNU GPL v3 itself, in English, which is the text that
+the project), then the GNU GPL v3 itself, in English, which is the text that
 binds. RTF rather than text so the Arabic preface reads right to left while
 the license under it reads left to right.
 
@@ -16,7 +16,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'apps' / 'vidhoist_desktop' / 'windows' / 'installer'
 
-DEVELOPER = {'en': 'Yasir Sagheer', 'ar': 'ياسر صغير'}
 PAGE = 'https://github.com/sagheerys/vidhoist'
 SOURCE = 'https://github.com/sagheerys/vidhoist'
 
@@ -31,9 +30,8 @@ def licenses_path(lang: str) -> str:
 PREFACE = {
     'en': [
         ('h', 'Terms of use and license'),
-        ('p', 'VidHoist is free, open-source software by '
-              f'{DEVELOPER["en"]}. It downloads video and audio with yt-dlp, '
-              'on this computer.'),
+        ('p', 'VidHoist is free, open-source software. It downloads video '
+              'and audio with yt-dlp, on this computer.'),
         ('b', 'License: the GNU General Public License, version 3, below. '
               'You may use, copy, change and share the program under its '
               'terms.'),
@@ -48,14 +46,14 @@ PREFACE = {
               'comes from.'),
         ('b', 'Third-party libraries and their licenses: in the app, under '
               'Settings › About › Open-source licenses.'),
-        ('p', f'Developer: {DEVELOPER["en"]}'),
+        ('p', 'Made by the VidHoist authors.'),
         ('l', f'Project page: {PAGE}'),
         ('l', f'Source and issues: {SOURCE}'),
     ],
     'ar': [
         ('h', 'شروط الاستخدام والرخصة'),
-        ('p', 'VidHoist برنامج حرّ مفتوح المصدر من '
-              f'{DEVELOPER["ar"]}، ينزّل الفيديو والصوت بـyt-dlp على هذا الكمبيوتر.'),
+        ('p', 'VidHoist برنامج حرّ مفتوح المصدر، ينزّل الفيديو والصوت '
+              'بـyt-dlp على هذا الكمبيوتر.'),
         ('b', 'الرخصة: رخصة جنو العمومية العامة، الإصدار الثالث (GNU GPL v3)، '
               'ونصها أدناه. لك أن تستعمل البرنامج وتنسخه وتعدّله وتنشره '
               'بشروطها، والنص الإنجليزي هو المعتمد.'),
@@ -68,15 +66,14 @@ PREFACE = {
               'وشروط المواقع التي يأتي منها.'),
         ('b', 'مكتبات الطرف الثالث ورخصها: في البرنامج نفسه، من الإعدادات '
               '› عن التطبيق › تراخيص البرمجيات مفتوحة المصدر.'),
-        ('p', f'المطوّر: {DEVELOPER["ar"]}'),
+        ('p', 'صنعه مطوّرو VidHoist.'),
         ('l', f'صفحة المشروع: {PAGE}'),
         ('l', f'المصدر والبلاغات: {SOURCE}'),
     ],
     'es': [
         ('h', 'Condiciones de uso y licencia'),
-        ('p', 'VidHoist es software libre y de código abierto de '
-              f'{DEVELOPER["en"]}. Descarga vídeo y audio con yt-dlp en este '
-              'equipo.'),
+        ('p', 'VidHoist es software libre y de código abierto. Descarga '
+              'vídeo y audio con yt-dlp en este equipo.'),
         ('b', 'Licencia: la Licencia Pública General de GNU, versión 3, que '
               'figura a continuación. Puedes usar, copiar, modificar y '
               'compartir el programa según sus términos; el texto en inglés '
@@ -92,15 +89,14 @@ PREFACE = {
               'sitios de los que procede.'),
         ('b', 'Bibliotecas de terceros y sus licencias: en la aplicación, en '
               f'{licenses_path("es")}.'),
-        ('p', f'Desarrollador: {DEVELOPER["en"]}'),
+        ('p', 'Hecho por los autores de VidHoist.'),
         ('l', f'Página del proyecto: {PAGE}'),
         ('l', f'Código fuente e incidencias: {SOURCE}'),
     ],
     'pt': [
         ('h', 'Termos de uso e licença'),
-        ('p', 'O VidHoist é um software livre e de código aberto de '
-              f'{DEVELOPER["en"]}. Ele baixa vídeo e áudio com o yt-dlp neste '
-              'computador.'),
+        ('p', 'O VidHoist é um software livre e de código aberto. Ele '
+              'baixa vídeo e áudio com o yt-dlp neste computador.'),
         ('b', 'Licença: a Licença Pública Geral GNU, versão 3, reproduzida '
               'abaixo. Você pode usar, copiar, modificar e compartilhar o '
               'programa nos termos dela; o texto em inglês é o que vale.'),
@@ -114,15 +110,15 @@ PREFACE = {
               'os direitos dos donos e os termos dos sites de onde vem.'),
         ('b', 'Bibliotecas de terceiros e suas licenças: no aplicativo, em '
               f'{licenses_path("pt")}.'),
-        ('p', f'Desenvolvedor: {DEVELOPER["en"]}'),
+        ('p', 'Feito pelos autores do VidHoist.'),
         ('l', f'Página do projeto: {PAGE}'),
         ('l', f'Código-fonte e problemas: {SOURCE}'),
     ],
     'fr': [
         ('h', 'Conditions d’utilisation et licence'),
-        ('p', 'VidHoist est un logiciel libre et open source de '
-              f'{DEVELOPER["en"]}. Il télécharge des vidéos et de l’audio avec '
-              'yt-dlp, sur cet ordinateur.'),
+        ('p', 'VidHoist est un logiciel libre et open source. Il '
+              'télécharge des vidéos et de l’audio avec yt-dlp, sur cet '
+              'ordinateur.'),
         ('b', 'Licence : la Licence publique générale GNU, version 3, '
               'ci-dessous. Vous pouvez utiliser, copier, modifier et partager '
               'le programme selon ses termes ; seul le texte anglais fait foi.'),
@@ -138,15 +134,14 @@ PREFACE = {
               'conditions des sites d’où il provient.'),
         ('b', 'Bibliothèques tierces et leurs licences : dans l’application, '
               f'sous {licenses_path("fr")}.'),
-        ('p', f'Développeur : {DEVELOPER["en"]}'),
+        ('p', 'Réalisé par les auteurs de VidHoist.'),
         ('l', f'Page du projet : {PAGE}'),
         ('l', f'Code source et signalements : {SOURCE}'),
     ],
     'de': [
         ('h', 'Nutzungsbedingungen und Lizenz'),
-        ('p', 'VidHoist ist freie Open-Source-Software von '
-              f'{DEVELOPER["en"]}. Es lädt Videos und Audio mit yt-dlp auf '
-              'diesen Computer herunter.'),
+        ('p', 'VidHoist ist freie Open-Source-Software. Es lädt Videos '
+              'und Audio mit yt-dlp auf diesen Computer herunter.'),
         ('b', 'Lizenz: die GNU General Public License, Version 3, unten. Du '
               'darfst das Programm nach ihren Bedingungen nutzen, kopieren, '
               'ändern und weitergeben; maßgeblich ist der englische Text.'),
@@ -163,15 +158,14 @@ PREFACE = {
               'Seiten zu achten, von denen es stammt.'),
         ('b', 'Bibliotheken von Drittanbietern und ihre Lizenzen: in der App '
               f'unter {licenses_path("de")}.'),
-        ('p', f'Entwickler: {DEVELOPER["en"]}'),
+        ('p', 'Entwickelt von den VidHoist-Autoren.'),
         ('l', f'Projektseite: {PAGE}'),
         ('l', f'Quellcode und Fehlermeldungen: {SOURCE}'),
     ],
     'tr': [
         ('h', 'Kullanım koşulları ve lisans'),
-        ('p', f'VidHoist, {DEVELOPER["en"]} tarafından geliştirilen özgür ve '
-              'açık kaynaklı bir yazılımdır. Bu bilgisayarda yt-dlp ile video '
-              've ses indirir.'),
+        ('p', 'VidHoist özgür ve açık kaynaklı bir yazılımdır. Bu '
+              'bilgisayarda yt-dlp ile video ve ses indirir.'),
         ('b', 'Lisans: aşağıdaki GNU Genel Kamu Lisansı, sürüm 3. Programı bu '
               'lisansın koşullarına göre kullanabilir, kopyalayabilir, '
               'değiştirebilir ve paylaşabilirsiniz; geçerli olan İngilizce '
@@ -186,15 +180,15 @@ PREFACE = {
               'geldiği sitelerin koşullarına uymaktan siz sorumlusunuz.'),
         ('b', 'Üçüncü taraf kitaplıklar ve lisansları: uygulamada, '
               f'{licenses_path("tr")} bölümünde.'),
-        ('p', f'Geliştirici: {DEVELOPER["en"]}'),
+        ('p', 'VidHoist geliştiricileri tarafından yapılmıştır.'),
         ('l', f'Proje sayfası: {PAGE}'),
         ('l', f'Kaynak kod ve sorun bildirimleri: {SOURCE}'),
     ],
     'ru': [
         ('h', 'Условия использования и лицензия'),
-        ('p', 'VidHoist — свободная программа с открытым исходным кодом от '
-              f'{DEVELOPER["en"]}. Она скачивает видео и аудио на этот '
-              'компьютер с помощью yt-dlp.'),
+        ('p', 'VidHoist — свободная программа с открытым исходным кодом. '
+              'Она скачивает видео и аудио на этот компьютер с помощью '
+              'yt-dlp.'),
         ('b', 'Лицензия: Стандартная общественная лицензия GNU, версия 3, '
               'приведённая ниже. Вы можете использовать, копировать, изменять '
               'и распространять программу на её условиях; юридическую силу '
@@ -211,7 +205,7 @@ PREFACE = {
               'берётся.'),
         ('b', 'Сторонние библиотеки и их лицензии: в приложении, в разделе '
               f'{licenses_path("ru")}.'),
-        ('p', f'Разработчик: {DEVELOPER["en"]}'),
+        ('p', 'Создано авторами VidHoist.'),
         ('l', f'Страница проекта: {PAGE}'),
         ('l', f'Исходный код и сообщения об ошибках: {SOURCE}'),
     ],

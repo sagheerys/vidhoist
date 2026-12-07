@@ -20,6 +20,18 @@ class VhLocalizationsEn extends VhLocalizations {
       'A light, fast app that downloads video and audio from many sites with yt-dlp. It has its own player and playlists.';
 
   @override
+  String get aboutDiscuss => 'Questions and ideas';
+
+  @override
+  String get aboutDiscussHint => 'In the project\'s discussions on GitHub';
+
+  @override
+  String get aboutOpenSource => 'Open-source project';
+
+  @override
+  String get aboutProject => 'Project';
+
+  @override
   String get accountSignIn => 'Sign in';
 
   @override
@@ -352,9 +364,6 @@ class VhLocalizationsEn extends VhLocalizations {
   String get chooseFolder => 'Choose a folder';
 
   @override
-  String get chooseOptions => 'Options';
-
-  @override
   String get clear => 'Clear';
 
   @override
@@ -464,7 +473,7 @@ class VhLocalizationsEn extends VhLocalizations {
   String get copiedToClipboard => 'Copied to clipboard';
 
   @override
-  String get copyright => '© 2026 Yasir Sagheer';
+  String get copyright => '© 2026 VidHoist authors';
 
   @override
   String get couldNotLoadPlaylist =>
@@ -1705,12 +1714,6 @@ class VhLocalizationsEn extends VhLocalizations {
   String get details => 'Details';
 
   @override
-  String get developer => 'Developer';
-
-  @override
-  String get developerName => 'Yasir Sagheer';
-
-  @override
   String get diagnosticLogs => 'Diagnostic logs';
 
   @override
@@ -1728,10 +1731,23 @@ class VhLocalizationsEn extends VhLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
+  String get dockShowPlayer => 'Show the player';
+
+  @override
+  String get dockStopHint => 'Pull the card down to stop playing';
+
+  @override
+  String get dockStopHintSpoken =>
+      'To stop playing, choose Close player from the player card\'s actions.';
+
+  @override
   String get done => 'Done';
 
   @override
   String get download => 'Download';
+
+  @override
+  String get downloadAgain => 'Download again';
 
   @override
   String get downloadComplete => 'Download complete';
@@ -1747,9 +1763,6 @@ class VhLocalizationsEn extends VhLocalizations {
 
   @override
   String get downloadFailedTitle => 'Download failed';
-
-  @override
-  String get downloadNow => 'Download';
 
   @override
   String get downloadStarted => 'Download started…';
@@ -2083,6 +2096,145 @@ class VhLocalizationsEn extends VhLocalizations {
       'New videos from channels you follow, downloaded by themselves';
 
   @override
+  String get mobileDiscoverAccountsLine =>
+      'Sign in on a site\'s own page to download what it shows only to its members. The sign-in stays on this phone.';
+
+  @override
+  String get mobileDiscoverAsAudioLine =>
+      'A video goes on as sound alone, from the same moment.';
+
+  @override
+  String get mobileDiscoverBackupLine =>
+      'Seven dated copies of your playlists, channels and settings, kept beside the downloads. A copy restores on the computer too.';
+
+  @override
+  String get mobileDiscoverBatch => 'A whole playlist';
+
+  @override
+  String get mobileDiscoverBatchLine =>
+      'Its link opens as a list, and you tick the clips you want.';
+
+  @override
+  String get mobileDiscoverCare => 'Upkeep and privacy';
+
+  @override
+  String get mobileDiscoverChannelsLine =>
+      'Follow a channel and its new videos download by themselves. The phone can check while the app is closed and tell you what is new.';
+
+  @override
+  String get mobileDiscoverChooseLine =>
+      'Hold a clip, then tap others, to add them to a playlist, share them or delete them together.';
+
+  @override
+  String get mobileDiscoverCompatLine =>
+      'For a phone that shows a garbled picture: it asks sites for the format every phone plays.';
+
+  @override
+  String get mobileDiscoverEngineLine =>
+      'yt-dlp lives inside the app and updates itself. Repair puts back a clean copy when downloads fail on every site.';
+
+  @override
+  String get mobileDiscoverHint => 'Everything the app can do, a line each.';
+
+  @override
+  String get mobileDiscoverKinds => 'Video, audio and shorts';
+
+  @override
+  String get mobileDiscoverKindsLine =>
+      'Each kind on its own or all together, in the order you choose.';
+
+  @override
+  String get mobileDiscoverLanguagesLine =>
+      'Twelve languages, and a look for the day and one for the night.';
+
+  @override
+  String get mobileDiscoverLogsLine =>
+      'What happened in the app, to read or to share. Links, paths and sign-ins are removed first.';
+
+  @override
+  String get mobileDiscoverMusic => 'Listening in the background';
+
+  @override
+  String get mobileDiscoverMusicLine =>
+      'The sound goes on with the screen off, with its controls in the notification and on the lock screen.';
+
+  @override
+  String get mobileDiscoverPc => 'Download on the computer';
+
+  @override
+  String get mobileDiscoverPcAway => 'While the computer is away';
+
+  @override
+  String get mobileDiscoverPcAwayLine =>
+      'Links wait on the phone, then go by themselves when it is back.';
+
+  @override
+  String get mobileDiscoverPcLibraryLine =>
+      'On the Computer tab, once paired: play the computer\'s clips here with their transcripts, or copy one to the phone.';
+
+  @override
+  String get mobileDiscoverPcLine =>
+      'Pair once with VidHoist on Windows by QR code, then send it a link and watch it download there.';
+
+  @override
+  String get mobileDiscoverPipLine =>
+      'Leave the app while a video plays, and it stays in a corner of the screen.';
+
+  @override
+  String get mobileDiscoverPlayerLine =>
+      'Open a clip in another player on the phone, from its details.';
+
+  @override
+  String get mobileDiscoverPlaylistsLine =>
+      'Your own lists, and two that fill themselves: favorites and the latest additions.';
+
+  @override
+  String get mobileDiscoverPrivate => 'Private by design';
+
+  @override
+  String get mobileDiscoverPrivateLine =>
+      'No account, no ads, no tracking. The app talks only to the sites you download from, to GitHub for updates, and to your own computer.';
+
+  @override
+  String get mobileDiscoverQuickLine =>
+      'A link you share or paste starts at once at your usual quality, with no sheet of options.';
+
+  @override
+  String get mobileDiscoverShare => 'Share a link to VidHoist';
+
+  @override
+  String get mobileDiscoverShareLine =>
+      'From YouTube, TikTok or any app: Share, then VidHoist. Several links shared at once are offered together.';
+
+  @override
+  String get mobileDiscoverShortsLine =>
+      'Short upright clips fill the screen. Swipe up for the next one, and tap twice to make one a favorite.';
+
+  @override
+  String get mobileDiscoverStorageLine =>
+      'The phone\'s storage or a memory card, as you choose.';
+
+  @override
+  String get mobileDiscoverSubtitleFilesLine =>
+      'In the languages you choose, saved beside each clip for the player and the transcript.';
+
+  @override
+  String get mobileDiscoverSubtitlesLine =>
+      'Over the picture, the spoken word lit up, at the size and on the background you choose.';
+
+  @override
+  String get mobileDiscoverTranscriptLine =>
+      'Everything said in a clip, the line being said lit up. Tap a line to play from there, or search in it.';
+
+  @override
+  String get mobileDiscoverUpdatesLine =>
+      'The app checks for a new version and offers to install it in place.';
+
+  @override
+  String get mobileDiscoverWifiLine =>
+      'Nothing uses mobile data: a download waits for Wi-Fi, then goes on by itself.';
+
+  @override
   String get mobileEngineIpv4 => 'Connect over IPv4';
 
   @override
@@ -2202,10 +2354,19 @@ class VhLocalizationsEn extends VhLocalizations {
   String get navMyDownloads => 'My downloads';
 
   @override
+  String get navMyDownloadsShort => 'My downloads';
+
+  @override
   String get navPlaylists => 'Playlists';
 
   @override
+  String get navPlaylistsShort => 'Playlists';
+
+  @override
   String get navSettings => 'Settings';
+
+  @override
+  String get navSettingsShort => 'Settings';
 
   @override
   String get needsAttention => 'Needs your attention';
@@ -2296,6 +2457,9 @@ class VhLocalizationsEn extends VhLocalizations {
   @override
   String get notAffiliated =>
       'Not affiliated with yt-dlp or with any site, and not endorsed by them.';
+
+  @override
+  String get notFinished => 'Not finished';
 
   @override
   String get nothingHereYet => 'Nothing here yet';
@@ -3198,9 +3362,6 @@ class VhLocalizationsEn extends VhLocalizations {
 
   @override
   String get source => 'Source';
-
-  @override
-  String get sourceCode => 'Source code';
 
   @override
   String get starAskBody =>

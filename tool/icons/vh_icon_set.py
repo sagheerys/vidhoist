@@ -47,6 +47,50 @@ def _gear_solid(teeth, r_out, r_in, half_out, half_in, hole):
             f'M{12 + hole} 12a{hole} {hole} 0 1 1-{2 * hole} 0a{hole} {hole} 0 1 1 {2 * hole} 0z"/>')
 
 
+def _hollow(points, corner):
+    """A filled glyph's outline at the set's stroke: the polygon of its sharp
+    corners, moved inward by half the stroke, so the stroke's outer edge
+    lies on the filled shape's edge. Its outward corners are rounded so that
+    the outer edge keeps the filled shape's [corner] radius; inward corners
+    stay sharp, as they are in the fill. Choosing the outline and then the
+    fill then reads as one shape filling in, with nothing moving."""
+    half = 0.8
+    n = len(points)
+
+    def unit(ax, ay, bx, by):
+        length = math.hypot(bx - ax, by - ay)
+        return (bx - ax) / length, (by - ay) / length
+
+    # Each edge pushed inward (the polygon runs clockwise on screen, so the
+    # inside is on the right of every edge).
+    lines = []
+    for i in range(n):
+        (ax, ay), (bx, by) = points[i], points[(i + 1) % n]
+        dx, dy = unit(ax, ay, bx, by)
+        lines.append((ax - dy * half, ay + dx * half, dx, dy))
+
+    def meet(l1, l2):
+        x1, y1, dx1, dy1 = l1
+        x2, y2, dx2, dy2 = l2
+        t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / (dx1 * dy2 - dy1 * dx2)
+        return x1 + dx1 * t, y1 + dy1 * t
+
+    d = []
+    r = corner - half
+    for i in range(n):
+        before, after = lines[i - 1], lines[i]
+        vx, vy = meet(before, after)
+        cross = before[2] * after[3] - before[3] * after[2]
+        if cross <= 0:
+            d.append(f"L{vx:.2f} {vy:.2f}")
+            continue
+        turn = math.acos(max(-1.0, min(1.0, before[2] * after[2] + before[3] * after[3])))
+        cut = r * math.tan(turn / 2)
+        d.append(f"L{vx - before[2] * cut:.2f} {vy - before[3] * cut:.2f}")
+        d.append(f"A{r:.2f} {r:.2f} 0 0 1 {vx + after[2] * cut:.2f} {vy + after[3] * cut:.2f}")
+    return "M" + "".join(d)[1:] + "z"
+
+
 def _knob():
     """A volume knob: open scale at the bottom, an ember pointer from the centre."""
     dots = "".join(
@@ -156,11 +200,24 @@ ICONS = {
     "cookie": '<path d="M19.8 12.6a7.9 7.9 0 1 1-8.4-8.4 2.7 2.7 0 0 0 3.2 3.2 2.7 2.7 0 0 0 3 3 2.6 2.6 0 0 0 2.2 2.2z"/>'
               '<circle class="f" cx="9" cy="10" r="1"/><circle class="e" cx="14.6" cy="14.6" r="1.1"/><circle class="f" cx="9.4" cy="15.4" r="1"/>',
     "subscriptions": '<path d="M5 4.8a14.2 14.2 0 0 1 14.2 14.2"/><path d="M5 10.4a8.6 8.6 0 0 1 8.6 8.6"/><circle class="e" cx="6.2" cy="17.8" r="1.6"/>',
+    # Following a channel: the waves with a plus where their dot was, all in
+    # the ink, since an accent dot vanishes on the accent button. Drawn to
+    # fill its box, so on a round button it weighs as much as the plain
+    # plus of the add button, which it must never be taken for.
+    "subscriptions_add": '<path d="M8.2 3a12.8 12.8 0 0 1 12.8 12.8"/><path d="M8.2 8.6a7.2 7.2 0 0 1 7.2 7.2"/>'
+                         '<path d="M6.6 13.2v9.4"/><path d="M1.9 17.9h9.4"/>',
     "playback": '<circle cx="12" cy="12" r="8.4"/><path d="M10.2 9v6l4.8-3z"/>',
     "monitor": '<rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/><path d="M12 16v4"/>',
     # The places' chosen faces: each outline filled, so the place you are in
     # reads at a glance (the phone's bar and rail, the Windows sidebar).
     "download_outline": '<path d="M12 4v10.5"/><path d="M7.5 10l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
+    # The library's tab before it is chosen: the filled download's own block
+    # arrow, hollow, with its base as a line on the same centre. The thin
+    # arrow above is another shape, so choosing the tab swapped one icon for
+    # another where the other tabs fill in. The arrow's sharp corners are
+    # those of the fill before its 1-unit rounding.
+    "download_hollow": f'<path d="{_hollow([(9, 3), (15, 3), (15, 9), (19, 9), (12, 16), (5, 9), (9, 9)], 1)}"/>'
+                       '<path d="M5.8 19h12.4"/>',
     "queue_fill": '<g stroke-width="2.2"><path d="M17 17V4h4"/><path d="M13 5H3"/><path d="M3 9h10"/>'
                   '<path d="M9 13H3"/></g><circle class="f" cx="14" cy="17" r="3.6"/>',
     "monitor_fill": '<rect class="f" x="2.8" y="3.8" width="18.4" height="12.9" rx="2.4"/>'
@@ -212,10 +269,10 @@ ICONS = {
     "clock": '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/>',
     "code": '<path d="M8.6 7.4L4 12l4.6 4.6"/><path d="M15.4 7.4L20 12l-4.6 4.6"/><path d="M13.2 5.8l-2.4 12.4"/>',
     "mail": '<rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2.4"/><path d="M4.4 7.2l7.6 5.6 7.6-5.6"/>',
-    # A person: who made the app, on its About page.
-    "person": '<circle cx="12" cy="8.4" r="3.6"/><path d="M5.2 19.8a6.8 6.8 0 0 1 13.6 0"/>',
-    # A handle on a social site, which an envelope did not say.
-    "at": '<circle cx="12" cy="12" r="3.3"/><path d="M15.3 9v4.4a2.3 2.3 0 0 0 4.6 0V12a7.9 7.9 0 1 0-3.2 6.4"/>',
+    # Two speech bubbles: the project's discussions, where questions and
+    # ideas go, on the About page.
+    "discuss": '<path d="M4.6 5h9.8a2 2 0 0 1 2 2v5.2a2 2 0 0 1-2 2H9.2L5.6 17v-2.8h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>'
+               '<path d="M18.4 9.6h1a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.6V21l-3.2-2.8h-3.4a2 2 0 0 1-1.6-.8"/>',
     # A paper plane: the channel where the project's news is sent.
     "send": '<path d="M20.4 3.6L3.6 10.2l6.8 3.4 3.4 6.8z"/><path d="M10.4 13.6l4.4-4.4"/>',
     "bug": '<rect x="7.4" y="7.8" width="9.2" height="11.6" rx="4.6"/><path d="M12 11.4v8"/><path d="M9.4 5.2l1.2 2.2"/>'

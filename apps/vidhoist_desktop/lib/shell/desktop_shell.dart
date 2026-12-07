@@ -9,6 +9,7 @@ import 'package:vh_ui/vh_ui.dart';
 
 import '../data/backup_data.dart';
 import '../data/channels_data.dart';
+import '../data/copied_links.dart';
 import '../data/covers/covers_data.dart';
 import '../data/shapes/shapes_data.dart';
 import '../data/library_data.dart';
@@ -272,10 +273,13 @@ class _DesktopShellState extends ConsumerState<DesktopShell> {
       ? unawaited(importFromPhone(context, ref, text))
       : _openAdd(text);
 
-  /// The button offers what the clipboard holds, as the phone's does.
+  /// The button offers what the clipboard holds, as the phone's does: read
+  /// at the click, so a copy of several links brings them all, and failing
+  /// that the copied link the button was showing as "paste".
   Future<void> _addFromButton() async {
+    final waiting = ref.read(copiedLinkProvider);
     final text = await clipboardLinks();
-    if (mounted) _openAdd(text);
+    if (mounted) _openAdd(text.isEmpty ? waiting ?? '' : text);
   }
 
   void _pickTab(PanelTab tab) => setState(() => _tab = tab);

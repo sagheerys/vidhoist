@@ -6,14 +6,14 @@ import 'package:vh_core/vh_core.dart';
 import '../../di.dart';
 import 'reception.dart';
 
-/// The links already sent for download, by any route: the clipboard bar,
-/// the add sheet, a share, a playlist, a retry.
+/// The links already sent for download, by any route: the add button's
+/// paste, the add sheet, a share, a playlist, a retry.
 ///
 /// The clipboard keeps a link long after it was downloaded, so without
-/// this the bar offered the same link again on every return to the app,
-/// and again after a restart. Kept on disk for that reason, newest first,
-/// capped at [limit] because the clipboard only ever holds one link and
-/// anything older than a few dozen downloads is no longer on it.
+/// this the add button offered the same link again on every return to the
+/// app, and again after a restart. Kept on disk for that reason, newest
+/// first, capped at [limit] because the clipboard only ever holds one link
+/// and anything older than a few dozen downloads is no longer on it.
 class HandledLinks {
   HandledLinks({required this.store, required this.mutex});
 
@@ -68,9 +68,9 @@ final handledLinksProvider = Provider(
   ),
 );
 
-/// Records every link [engine] is given, and folds the clipboard bar away
-/// when it is offering that link. Called by the provider that builds the
-/// engine, so it lives and dies with it.
+/// Records every link [engine] is given, and turns the add button back
+/// from paste when it is offering that link. Called by the provider that
+/// builds the engine, so it lives and dies with it.
 void noteSubmittedLinks(Ref ref, LocalDownloadEngine engine) {
   final handled = ref.read(handledLinksProvider);
   final seen = <String>{};

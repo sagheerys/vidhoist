@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vh_core/vh_core.dart';
-import 'package:vh_media/vh_media.dart';
 import 'package:vh_ui/vh_ui.dart';
 
 import '../../di.dart';
+import '../audio/audio_route.dart';
 import '../downloads_library/cover_keeping.dart';
 import '../downloads_library/item_reveal.dart';
 import '../downloads_library/library_enricher.dart';
@@ -20,11 +20,11 @@ import '../downloads_library/pending_recovery.dart';
 import '../downloads_library/local_item.dart' show MediaTypeFilter;
 import '../home/add_flow.dart';
 import '../home/app_shortcuts.dart';
+import '../home/library_copy.dart';
 import '../home/quick_download.dart';
 import '../home/download_watcher.dart';
 import '../home/network_gate.dart';
 import '../home/reception.dart';
-import '../player/playback_providers.dart';
 import '../channels/channels_state.dart';
 import '../settings/restore_prompt.dart';
 import '../transcripts/said_index.dart';
@@ -34,6 +34,7 @@ import '../update/whats_new_prompt.dart';
 import 'keyboard_trace.dart';
 import 'share_landing.dart';
 import 'shared_links.dart';
+import 'shell_frame.dart';
 import 'shell_tabs.dart';
 
 /// The shell: three bottom destinations plus the floating layer holding
@@ -77,7 +78,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
     if (ref.read(updateControllerProvider).phase != UpdatePhase.available) {
       return;
     }
-    if (VhRouteDepth.depth.value != 0) return;
+    if (VhRouteDepth.depth.value != 0 || playerSheet.isOpen) return;
     _updatePrompted = true;
     unawaited(ref.read(loggerProvider).log('update sheet shown', tag: 'ui'));
     showUpdateSheet(context);
@@ -177,10 +178,8 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
         if (!mounted) return;
         if (url == null) {
           openAddSheet(context, ref);
-        } else if (startQuickDownload(context, ref, url)) {
+        } else if (downloadOrAsk(context, ref, url)) {
           ref.read(clipboardUrlProvider.notifier).state = null;
-        } else {
-          openAddSheet(context, ref, initialUrl: url);
         }
       case AppShortcut.shorts:
         widget.navigationShell.goBranch(0);
@@ -239,13 +238,18 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
       // "Quick download" makes the default quality an effective setting: a
       // shared link downloads immediately with no sheet, and the snack bar
       // offers an undo. The gate lives inside `startQuickDownload` itself,
-      // so it is not repeated here.
-      if (startQuickDownload(context, ref, urls.first)) {
+      // so it is not repeated here. A share often starts the app, so a
+      // download at once waits for the library's first scan: a clip already
+      // there opens the sheet saying so instead of downloading twice. The
+      // sheet itself is not held up; it notices the clip when the scan ends.
+      if (ref.read(settingsProvider).quickDownload) {
+        await libraryScanned(ref);
+        if (!mounted) return note('share dropped: the screen is gone');
+      }
+      if (downloadOrAsk(context, ref, urls.first)) {
         return note('share downloaded at once');
       }
-      note('share to the add sheet');
-      openAddSheet(context, ref, initialUrl: urls.first);
-      return;
+      return note('share to the add sheet');
     }
     await submitSharedLinks(context, ref, urls, capped: capped, note: note);
   }
@@ -254,37 +258,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
   static bool _isPurePlaylistLink(String url) =>
       PlaylistDetector.isPlaylist(url) && UrlKit.youtubeVideoId(url) == null;
 
-  /// A link waiting in the clipboard is acted on directly when the button
-  /// is pressed.
-  void _onFabPressed() {
-    final clipboardUrl = ref.read(clipboardUrlProvider);
-    if (clipboardUrl != null) {
-      if (startQuickDownload(context, ref, clipboardUrl)) {
-        ref.read(clipboardUrlProvider.notifier).state = null;
-        return;
-      }
-      openAddSheet(context, ref, initialUrl: clipboardUrl);
-      return;
-    }
-    openAddSheet(context, ref);
-  }
-
-  /// The clipboard bar: **it folds away and does not return** for the same
-  /// link during this session.
-  String? _dismissedClipboardUrl;
-
-  /// The player panel folded away by hand, for this run. The mini player
-  /// stands in for it until it is unfolded.
-  bool _panelFolded = false;
-
-  void _dismissClipboard() =>
-      setState(() => _dismissedClipboardUrl = ref.read(clipboardUrlProvider));
-
   @override
   Widget build(BuildContext context) {
-    final l10n = context.vhl;
     final branch = widget.navigationShell.currentIndex;
-    final clipboardUrl = ref.watch(clipboardUrlProvider);
     final tabs = shellTabs(paired: ref.watch(pcPairingProvider) != null);
     if (!tabs.contains(branch)) {
       // Unpaired while on the computer's tab: back to the library.
@@ -293,21 +269,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
       );
     }
 
-    // **The button is always mounted, never `null`**: its appearing
-    // animation looked strange. Swapping the
-    // floating action button slot wakes `Scaffold`'s default animator,
-    // which
-    // rotates **on appearance only**, in the words of the Flutter source.
-    // `noAnimation` below silences it, and `visible` hides it with our own
-    // fade.
     ref.watch(downloadWatcherProvider);
-    // **The button is always mounted, never `null`**: its appearing
-    // animation looked strange. Swapping the
-    // floating action button slot wakes `Scaffold`'s default animator,
-    // which
-    // rotates **on appearance only**, in the words of the Flutter source.
-    // `noAnimation` below silences it, and `visible` hides it with our own
-    // fade.
     ref.watch(autoRetryProvider);
     ref.watch(batchDropWatcherProvider);
     // "Wi-Fi only": losing Wi-Fi pauses a download, and its return resumes
@@ -325,104 +287,16 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
     // A tap on a "download complete" notification brings the library to
     // the front, wherever the user was; the library then finds the item.
     ref.listen<ItemReveal?>(itemRevealProvider, (_, next) {
-      if (next != null) openLibraryForReveal(GoRouter.of(context));
+      if (next == null) return;
+      // The player folds too: it would stand over the clip being shown.
+      playerSheet.close();
+      openLibraryForReveal(GoRouter.of(context));
     });
 
-    final handler = ref.watch(audioHandlerProvider);
-    final roomForPanel = VhAdaptiveScaffold.hasEndPane(context);
-    return StreamBuilder(
-      stream: handler.mediaItem,
-      builder: (context, playing) {
-        // **The player panel** takes the mini player's place beside the
-        // content on a tablet held sideways; settings has neither.
-        final panel =
-            branch != ShellBranch.settings &&
-            playing.data != null &&
-            !_panelFolded &&
-            roomForPanel;
-        return VhAdaptiveScaffold(
-          endPane: panel
-              ? VhNowPlayingPanel(
-                  handler: handler,
-                  artwork: artworkBuilderFor(ref),
-                  cover: coverBuilderFor(ref),
-                  showSourceChip: false,
-                  onOpen: () => GoRouter.of(context).push('/audio'),
-                  onCollapse: () => setState(() => _panelFolded = true),
-                )
-              : null,
-          items: shellNavItems(
-            l10n,
-            tabs,
-            pcRunning: ref.watch(pcRunningProvider),
-            updatePending: ref.watch(updatePendingProvider),
-          ),
-          selectedIndex: tabs.contains(branch) ? tabs.indexOf(branch) : 0,
-          onSelected: (i) => widget.navigationShell.goBranch(tabs[i]),
-          body: widget.navigationShell,
-          floatingActionButtonAnimator:
-              FloatingActionButtonAnimator.noAnimation,
-          floatingActionButton: VhHiddenUnderRoutes(
-            // It hides under any sheet or dialog: it used to cover the "about
-            // this clip" link and crowd the bottom sheets' actions.
-            visible: branch != ShellBranch.settings,
-            child: VhFab(
-              label: clipboardUrl == null
-                  ? l10n.addLinkFab
-                  : l10n.clipboardLinkReady,
-              highlighted: clipboardUrl != null,
-              onPressed: _onFabPressed,
-            ),
-          ),
-          // The mini player is a permanent bar **above** the bottom bar, inside
-          // the same slot so Scaffold accounts for its height and lifts the add
-          // button over it.
-          bottomAccessories: [
-            // **The clipboard bar**: changing the floating button's label
-            // alone was a faint signal, the link itself was never visible,
-            // and there was no way to open the options instead of downloading
-            // immediately. The bar shows the link and offers both actions.
-            if (branch != 2 &&
-                clipboardUrl != null &&
-                clipboardUrl != _dismissedClipboardUrl)
-              VhClipboardBanner(
-                url: clipboardUrl,
-                title: l10n.clipboardFound,
-                downloadLabel: l10n.downloadNow,
-                optionsLabel: l10n.chooseOptions,
-                onDownload: () {
-                  // An explicit button labelled "download now" with "choose
-                  // options" beside it; it does not pass through the
-                  // setting's gate.
-                  if (startQuickDownload(
-                    context,
-                    ref,
-                    clipboardUrl,
-                    explicit: true,
-                  )) {
-                    ref.read(clipboardUrlProvider.notifier).state = null;
-                  } else {
-                    openAddSheet(context, ref, initialUrl: clipboardUrl);
-                  }
-                },
-                onOptions: () =>
-                    openAddSheet(context, ref, initialUrl: clipboardUrl),
-                onDismiss: _dismissClipboard,
-              ),
-            VhMiniPlayer(
-              hidden: branch == 2 || panel,
-              handler: handler,
-              // A square thumbnail, so the wide YouTube picture: the
-              // letterboxed one shows its black bands.
-              artwork: coverBuilderFor(ref),
-              onOpen: () => GoRouter.of(context).push('/audio'),
-              onExpand: roomForPanel
-                  ? () => setState(() => _panelFolded = false)
-                  : null,
-            ),
-          ],
-        );
-      },
+    return ShellFrame(
+      branch: branch,
+      onBranch: widget.navigationShell.goBranch,
+      child: widget.navigationShell,
     );
   }
 }

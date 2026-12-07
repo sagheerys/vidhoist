@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:vh_ui/vh_ui.dart';
 
@@ -20,6 +21,7 @@ class VhTiltedArtwork extends StatelessWidget {
     this.artwork,
     this.size = 296,
     this.shadow = true,
+    this.flight,
   });
 
   final PlaylistItem item;
@@ -31,12 +33,29 @@ class VhTiltedArtwork extends StatelessWidget {
   /// a light that glows and a plate that floats, where one is enough.
   final bool shadow;
 
-  static const double _tilt = -1.5 * math.pi / 180;
+  /// The phone player sheet's progress, when a copy of the picture flies
+  /// here from the floating card: the plate shows only once the copy has
+  /// landed on it, so the two are never seen at once.
+  final ValueListenable<double>? flight;
+
+  /// The plate's turn, in radians, and its corners, which the flying copy
+  /// takes on as it lands.
+  static const double tilt = -1.5 * math.pi / 180;
+  static const double plateRadius = 24;
   static const double _frameTilt = 1 * math.pi / 180;
 
   @override
   Widget build(BuildContext context) {
     final p = VhThemeX.of(context).palette;
+    final picture =
+        artwork?.call(context, item) ??
+        Center(
+          child: VhIcon(
+            item.isAudio ? VhIcons.music : VhIcons.video,
+            size: size * 0.22,
+            color: p.ink3,
+          ),
+        );
     return SizedBox(
       width: size,
       height: size,
@@ -44,35 +63,29 @@ class VhTiltedArtwork extends StatelessWidget {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          Transform.rotate(
-            angle: _tilt,
-            child: Container(
-              width: size,
-              height: size,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: p.cardAlt,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: shadow
-                    ? [
-                        BoxShadow(
-                          color: p.accentDeep.withValues(alpha: 0.4),
-                          blurRadius: 60,
-                          offset: const Offset(0, 30),
-                          spreadRadius: -18,
-                        ),
-                      ]
-                    : null,
+          _landed(
+            Transform.rotate(
+              angle: tilt,
+              child: Container(
+                width: size,
+                height: size,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: p.cardAlt,
+                  borderRadius: BorderRadius.circular(plateRadius),
+                  boxShadow: shadow
+                      ? [
+                          BoxShadow(
+                            color: p.accentDeep.withValues(alpha: 0.4),
+                            blurRadius: 60,
+                            offset: const Offset(0, 30),
+                            spreadRadius: -18,
+                          ),
+                        ]
+                      : null,
+                ),
+                child: picture,
               ),
-              child:
-                  artwork?.call(context, item) ??
-                  Center(
-                    child: VhIcon(
-                      item.isAudio ? VhIcons.music : VhIcons.video,
-                      size: size * 0.22,
-                      color: p.ink3,
-                    ),
-                  ),
             ),
           ),
           Positioned(
@@ -94,6 +107,17 @@ class VhTiltedArtwork extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _landed(Widget plate) {
+    final flight = this.flight;
+    if (flight == null) return plate;
+    return ValueListenableBuilder<double>(
+      valueListenable: flight,
+      child: plate,
+      builder: (context, p, plate) =>
+          Opacity(opacity: p >= VhMotion.sheetHandoff ? 1 : 0, child: plate),
     );
   }
 }

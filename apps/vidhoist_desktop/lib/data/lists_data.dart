@@ -56,7 +56,7 @@ final tagCountsProvider = FutureProvider<Map<String, int>>((ref) async {
 });
 
 /// The lists made by themselves, with nothing to maintain.
-enum SmartListKind { favorites, latest }
+enum SmartListKind { favorites, latest, notFinished }
 
 class SmartList {
   const SmartList({required this.kind, required this.items});
@@ -70,12 +70,32 @@ const latestSmartListSize = 30;
 
 /// The smart lists of [items], newest first, as on the phone; not its
 /// "offline" one, since on a computer every clip is a file.
-List<SmartList> buildSmartLists(List<LibraryItem> items) {
+///
+/// "Not finished" comes from the saved resume [points] and is left out
+/// while empty, where the other two always show: an empty card the app
+/// fills only by playing would be noise.
+List<SmartList> buildSmartLists(
+  List<LibraryItem> items, {
+  Map<String, ResumePoint> points = const {},
+}) {
   final newest = [...items]
     ..sort(
       (a, b) =>
           (b.timestamp ?? DateTime(0)).compareTo(a.timestamp ?? DateTime(0)),
     );
+  final unfinished = notFinishedOf<LibraryItem>(
+    // A short loops from the top in its lane and the player never resumes
+    // it, so a place saved while it played in a mixed list must not make it
+    // look unfinished.
+    newest.where((item) => !item.isShortForm),
+    points,
+    keyOf: (item) => item.canonicalUrl,
+    lengthOf: (item) => item.duration,
+    // The player's own threshold per kind: a video resumes at any length, a
+    // short song starts from the top, so offering that would start it over.
+    shortestResumed: (item) =>
+        VhSessionPlayer.shortestResumed(isAudio: item.isAudio),
+  );
   return [
     SmartList(
       kind: SmartListKind.favorites,
@@ -88,11 +108,30 @@ List<SmartList> buildSmartLists(List<LibraryItem> items) {
       kind: SmartListKind.latest,
       items: newest.take(latestSmartListSize).toList(),
     ),
+    if (unfinished.isNotEmpty)
+      SmartList(kind: SmartListKind.notFinished, items: unfinished),
   ];
 }
 
+/// Every saved resume position, read again whenever the player writes or
+/// clears one, so "Not finished" follows playback as it happens. A deleted
+/// clip leaves through the library instead, which every delete refreshes.
+final resumePointsProvider = FutureProvider<Map<String, ResumePoint>>((ref) {
+  final changes = PlaybackPositionStore.changes.listen(
+    (_) => ref.invalidateSelf(),
+  );
+  ref.onDispose(changes.cancel);
+  return PlaybackPositionStore(
+    store: ref.watch(keyValueStoreProvider),
+    mutex: ref.watch(prefsMutexProvider),
+  ).readAll();
+});
+
 final smartListsProvider = Provider<List<SmartList>>(
-  (ref) => buildSmartLists(ref.watch(libraryItemsProvider).valueOrNull ?? []),
+  (ref) => buildSmartLists(
+    ref.watch(libraryItemsProvider).valueOrNull ?? [],
+    points: ref.watch(resumePointsProvider).valueOrNull ?? const {},
+  ),
 );
 
 /// One saved list matched to the library, **with what is no longer

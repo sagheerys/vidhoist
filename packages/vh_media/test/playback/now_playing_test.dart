@@ -274,35 +274,6 @@ void main() {
       expect(find.text('words of a'), findsOneWidget);
     });
   });
-
-  group('the mini player', () {
-    testWidgets('offers the panel back only when asked to', (tester) async {
-      await tester.runAsync(() => handler.playItems([clip('a')]));
-      await pump(
-        tester,
-        const Size(411, 914),
-        Scaffold(
-          bottomNavigationBar: VhMiniPlayer(handler: handler, onOpen: () {}),
-        ),
-      );
-      expect(byVhIcon(VhIcons.fullscreen), findsNothing);
-
-      var expanded = 0;
-      await pump(
-        tester,
-        const Size(1280, 800),
-        Scaffold(
-          bottomNavigationBar: VhMiniPlayer(
-            handler: handler,
-            onOpen: () {},
-            onExpand: () => expanded++,
-          ),
-        ),
-      );
-      await tester.tap(byVhIcon(VhIcons.fullscreen));
-      expect(expanded, 1);
-    });
-  });
 }
 
 VhExtraAction? _extra(PlaylistItem item) =>

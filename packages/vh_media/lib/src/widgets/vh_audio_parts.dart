@@ -21,6 +21,7 @@ class VhAudioTitles extends StatelessWidget {
     this.showSourceChip = true,
     this.favorite = false,
     this.onFavorite,
+    this.marquee = false,
   });
 
   final PlaylistItem item;
@@ -34,6 +35,11 @@ class VhAudioTitles extends StatelessWidget {
   final bool favorite;
   final VoidCallback? onFavorite;
 
+  /// One line that scrolls, pass after pass, when the title is longer than
+  /// it, rather than two lines cut short: the phone's player, where the
+  /// eye rests on the title and two lines would push the cover up.
+  final bool marquee;
+
   @override
   Widget build(BuildContext context) {
     final p = VhThemeX.of(context).palette;
@@ -44,12 +50,15 @@ class VhAudioTitles extends StatelessWidget {
       if (playlistName != null) '«$playlistName»',
       if (total > 1) vhLtrRun(l10n.playlistOf(index + 1, total)),
     ];
-    final title = VhForeignText(
-      media.title,
-      center: true,
-      maxLines: 2,
-      style: text.titleLarge!.copyWith(fontSize: 19),
-    );
+    final style = text.titleLarge!.copyWith(fontSize: 19);
+    final Widget title = marquee
+        ? VhMarquee(
+            media.title,
+            mode: VhMarqueeMode.repeat,
+            center: true,
+            style: style,
+          )
+        : VhForeignText(media.title, center: true, maxLines: 2, style: style);
     return Column(
       children: [
         if (showSourceChip) ...[

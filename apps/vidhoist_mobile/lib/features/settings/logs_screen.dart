@@ -181,11 +181,12 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
                         controller: _scroll,
                         // Room under the last line, so the arrow never
                         // covers it.
-                        padding: const EdgeInsets.fromLTRB(
+                        padding: EdgeInsets.fromLTRB(
                           VhSpace.pagePad,
                           0,
                           VhSpace.pagePad,
-                          VhJumpToEnd.reserve,
+                          VhJumpToEnd.reserve +
+                              MediaQuery.paddingOf(context).bottom,
                         ),
                         itemCount: visible.length,
                         itemBuilder: (context, index) => Padding(

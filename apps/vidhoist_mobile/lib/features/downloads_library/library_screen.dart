@@ -310,7 +310,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           _ => const <Widget>[],
         },
         const SaidResultsSliver(),
-        const SliverToBoxAdapter(child: SizedBox(height: 140)),
+        SliverToBoxAdapter(child: SizedBox(height: vhFabClearance(context))),
       ],
     );
   }

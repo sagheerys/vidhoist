@@ -8,8 +8,9 @@ import 'package:vh_ui/vh_ui.dart';
 import 'di.dart';
 import 'features/accounts/login_screen.dart';
 import 'features/accounts/login_sites.dart';
-import 'features/audio/audio_screen.dart';
+import 'features/audio/audio_route.dart';
 import 'features/batch/batch_screen.dart';
+import 'features/settings/discover_screen.dart';
 import 'features/settings/language_screen.dart';
 import 'features/downloads_library/library_screen.dart';
 import 'features/engine/welcome_screen.dart';
@@ -88,6 +89,12 @@ final router = GoRouter(
                   path: 'language',
                   builder: (_, _) => const LanguageScreen(),
                 ),
+                // Every feature in a line each, pushed over About so that
+                // leaving it lands back there.
+                GoRoute(
+                  path: 'discover',
+                  builder: (_, _) => const DiscoverScreen(),
+                ),
                 // A site's sign-in page, pushed over Settings › Accounts
                 // so that leaving it lands back on the accounts.
                 GoRoute(
@@ -134,8 +141,8 @@ final router = GoRouter(
           BatchScreen(playlistUrl: (state.extra ?? '').toString()),
     ),
     // Opened over the whole shell, not inside the playlists tab: inside it,
-    // the screen's own add button would sit between the mini player and
-    // the shell's add-link button.
+    // the screen's own add button would crowd the player card and the
+    // shell's add button.
     GoRoute(
       path: '/playlist-add/:id',
       builder: (_, state) =>
@@ -143,23 +150,8 @@ final router = GoRouter(
     ),
     GoRoute(path: '/player', builder: (_, _) => const PlayerScreen()),
     GoRoute(path: '/reels', builder: (_, _) => const ReelsScreen()),
-    // **The audio screen rises out of the mini player like a sheet** and is
-    // dragged down to return to it, rather than the
-    // horizontal slide used for every other route, because the relationship
-    // here is "expanding" rather than "going deeper".
-    GoRoute(
-      path: '/audio',
-      pageBuilder: (_, state) => CustomTransitionPage<void>(
-        key: state.pageKey,
-        child: const AudioScreen(),
-        // **Non-opaque**: what is beneath stays drawn, so dragging it down
-        // shows the cover and the mini player behind it rather than a black
-        // background.
-        opaque: false,
-        transitionDuration: VhMotion.sheetPage,
-        reverseTransitionDuration: VhMotion.leave,
-        transitionsBuilder: vhSheetPageTransition,
-      ),
-    ),
+    // The music player's page on a tablet; on a phone the address opens the
+    // player's sheet (see `audioPage`).
+    GoRoute(path: '/audio', pageBuilder: audioPage),
   ],
 );

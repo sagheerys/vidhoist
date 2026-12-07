@@ -20,6 +20,18 @@ class VhLocalizationsAr extends VhLocalizations {
       'تطبيق خفيف وسريع لتنزيل الفيديو والصوت من مواقع كثيرة بـyt-dlp، وفيه مشغّل مدمج وقوائم تشغيل.';
 
   @override
+  String get aboutDiscuss => 'أسئلة واقتراحات';
+
+  @override
+  String get aboutDiscussHint => 'في نقاشات المشروع على GitHub';
+
+  @override
+  String get aboutOpenSource => 'مشروع مفتوح المصدر';
+
+  @override
+  String get aboutProject => 'المشروع';
+
+  @override
   String get accountSignIn => 'تسجيل الدخول';
 
   @override
@@ -375,9 +387,6 @@ class VhLocalizationsAr extends VhLocalizations {
   String get chooseFolder => 'اختر المجلد';
 
   @override
-  String get chooseOptions => 'خيارات';
-
-  @override
   String get clear => 'مسح';
 
   @override
@@ -486,7 +495,7 @@ class VhLocalizationsAr extends VhLocalizations {
   String get copiedToClipboard => 'نُسِخ إلى الحافظة';
 
   @override
-  String get copyright => '© 2026 ياسر صغير';
+  String get copyright => '© 2026 مطوّرو VidHoist';
 
   @override
   String get couldNotLoadPlaylist =>
@@ -1747,12 +1756,6 @@ class VhLocalizationsAr extends VhLocalizations {
   String get details => 'التفاصيل';
 
   @override
-  String get developer => 'المطور';
-
-  @override
-  String get developerName => 'ياسر صغير';
-
-  @override
   String get diagnosticLogs => 'سجلّات التشخيص';
 
   @override
@@ -1770,10 +1773,23 @@ class VhLocalizationsAr extends VhLocalizations {
   String get dismiss => 'تجاهل';
 
   @override
+  String get dockShowPlayer => 'إظهار المشغل';
+
+  @override
+  String get dockStopHint => 'اسحب البطاقة إلى الأسفل لإيقاف التشغيل';
+
+  @override
+  String get dockStopHintSpoken =>
+      'لإيقاف التشغيل اختر «إغلاق المشغل» من إجراءات بطاقة المشغل.';
+
+  @override
   String get done => 'تم';
 
   @override
   String get download => 'تنزيل';
+
+  @override
+  String get downloadAgain => 'نزّله مرة أخرى';
 
   @override
   String get downloadComplete => 'اكتمل التنزيل';
@@ -1789,9 +1805,6 @@ class VhLocalizationsAr extends VhLocalizations {
 
   @override
   String get downloadFailedTitle => 'فشل التنزيل';
-
-  @override
-  String get downloadNow => 'تنزيل';
 
   @override
   String get downloadStarted => 'بدأ التنزيل…';
@@ -2128,6 +2141,145 @@ class VhLocalizationsAr extends VhLocalizations {
       'مقاطع القنوات التي تتابعها، تُنزَّل تلقائياً';
 
   @override
+  String get mobileDiscoverAccountsLine =>
+      'سجّل الدخول في صفحة الموقع نفسها لتنزّل ما لا يعرضه إلا لأعضائه. ويبقى تسجيل الدخول على هذا الجوال.';
+
+  @override
+  String get mobileDiscoverAsAudioLine =>
+      'يكمل الفيديو صوتاً فقط، من اللحظة نفسها.';
+
+  @override
+  String get mobileDiscoverBackupLine =>
+      'سبع نسخ مؤرَّخة من قوائمك وقنواتك وإعداداتك، تُحفظ بجانب التنزيلات. وتُستعاد النسخة على الكمبيوتر أيضاً.';
+
+  @override
+  String get mobileDiscoverBatch => 'قائمة تشغيل كاملة';
+
+  @override
+  String get mobileDiscoverBatchLine =>
+      'رابطها يفتح قائمة بمقاطعها، فتختار منها ما تريد.';
+
+  @override
+  String get mobileDiscoverCare => 'العناية والخصوصية';
+
+  @override
+  String get mobileDiscoverChannelsLine =>
+      'تابع قناة فتُنزَّل مقاطعها الجديدة وحدها. ويستطيع الجوال أن يفحصها والتطبيق مغلق ويخبرك بالجديد.';
+
+  @override
+  String get mobileDiscoverChooseLine =>
+      'اضغط مطوّلاً على مقطع ثم المس غيره، لتضيفها إلى قائمة أو تشاركها أو تحذفها معاً.';
+
+  @override
+  String get mobileDiscoverCompatLine =>
+      'لجوال يعرض الصورة مشوّهة: يطلب من المواقع الصيغة التي يشغّلها كل جوال.';
+
+  @override
+  String get mobileDiscoverEngineLine =>
+      'yt-dlp داخل التطبيق ويحدّث نفسه. و«أصلح المحرّك» يعيد نسخة نظيفة حين يفشل التنزيل من كل المواقع.';
+
+  @override
+  String get mobileDiscoverHint => 'كل ما يستطيعه التطبيق، سطراً لكل ميزة.';
+
+  @override
+  String get mobileDiscoverKinds => 'فيديو وصوت وقِصار';
+
+  @override
+  String get mobileDiscoverKindsLine =>
+      'كل نوع وحده أو الكل معاً، بالترتيب الذي تختاره.';
+
+  @override
+  String get mobileDiscoverLanguagesLine =>
+      'اثنتا عشرة لغة، ومظهر للنهار وآخر لليل.';
+
+  @override
+  String get mobileDiscoverLogsLine =>
+      'ما جرى في التطبيق، تقرؤه أو تشاركه. وتُحذف منه أولاً الروابط والمسارات وبيانات الدخول.';
+
+  @override
+  String get mobileDiscoverMusic => 'الاستماع في الخلفية';
+
+  @override
+  String get mobileDiscoverMusicLine =>
+      'يستمر الصوت والشاشة مطفأة، وأزرار التحكم في الإشعار وعلى شاشة القفل.';
+
+  @override
+  String get mobileDiscoverPc => 'نزّل على الكمبيوتر';
+
+  @override
+  String get mobileDiscoverPcAway => 'حين يغيب الكمبيوتر';
+
+  @override
+  String get mobileDiscoverPcAwayLine =>
+      'تنتظر الروابط على الجوال، ثم تُرسَل وحدها حين يعود.';
+
+  @override
+  String get mobileDiscoverPcLibraryLine =>
+      'في تبويب «الكمبيوتر» بعد الربط: شغّل مقاطع الكمبيوتر هنا مع نصوصها، أو انسخ أحدها إلى الجوال.';
+
+  @override
+  String get mobileDiscoverPcLine =>
+      'اربط الجوال مرة واحدة بـVidHoist على ويندوز برمز QR، ثم أرسل إليه الرابط وتابع تنزيله هناك.';
+
+  @override
+  String get mobileDiscoverPipLine =>
+      'اخرج من التطبيق والفيديو يعمل، فيبقى في زاوية الشاشة.';
+
+  @override
+  String get mobileDiscoverPlayerLine =>
+      'افتح المقطع في مشغّل آخر على الجوال، من تفاصيله.';
+
+  @override
+  String get mobileDiscoverPlaylistsLine =>
+      'قوائمك أنت، وقائمتان تمتلئان وحدهما: المفضلة وأحدث الإضافات.';
+
+  @override
+  String get mobileDiscoverPrivate => 'خصوصيتك محفوظة';
+
+  @override
+  String get mobileDiscoverPrivateLine =>
+      'لا حساب ولا إعلانات ولا تتبّع. لا يتصل التطبيق إلا بالمواقع التي تنزّل منها، وبـGitHub للتحديثات، وبكمبيوترك أنت.';
+
+  @override
+  String get mobileDiscoverQuickLine =>
+      'الرابط الذي تشاركه أو تلصقه يبدأ تنزيله فوراً بجودتك المعتادة، بلا ورقة خيارات.';
+
+  @override
+  String get mobileDiscoverShare => 'شارك رابطاً إلى VidHoist';
+
+  @override
+  String get mobileDiscoverShareLine =>
+      'من يوتيوب أو تيك توك أو أي تطبيق: زر المشاركة ثم VidHoist. وإن شاركت عدة روابط معاً عُرضت عليك مجتمعة.';
+
+  @override
+  String get mobileDiscoverShortsLine =>
+      'المقاطع القصيرة الطولية تملأ الشاشة. اسحب لأعلى للتالي، والمس مرتين لتضيف المقطع إلى المفضلة.';
+
+  @override
+  String get mobileDiscoverStorageLine =>
+      'ذاكرة الجوال أو بطاقة الذاكرة، كما تختار.';
+
+  @override
+  String get mobileDiscoverSubtitleFilesLine =>
+      'باللغات التي تختارها، تُحفظ بجانب كل مقطع ليعرضها المشغّل ويُقرأ منها النص.';
+
+  @override
+  String get mobileDiscoverSubtitlesLine =>
+      'على الصورة، والكلمة المنطوقة تضيء، بالحجم والخلفية التي تختارها.';
+
+  @override
+  String get mobileDiscoverTranscriptLine =>
+      'كل ما قيل في المقطع، والسطر المنطوق مضيء. اضغط سطراً ليبدأ التشغيل منه، أو ابحث فيه.';
+
+  @override
+  String get mobileDiscoverUpdatesLine =>
+      'يفحص التطبيق وجود إصدار جديد، ويعرض عليك تثبيته في مكانه.';
+
+  @override
+  String get mobileDiscoverWifiLine =>
+      'لا شيء يستهلك بيانات الجوّال: التنزيل ينتظر Wi-Fi ثم يكمل وحده.';
+
+  @override
   String get mobileEngineIpv4 => 'الاتصال عبر IPv4';
 
   @override
@@ -2245,10 +2397,19 @@ class VhLocalizationsAr extends VhLocalizations {
   String get navMyDownloads => 'تنزيلاتي';
 
   @override
+  String get navMyDownloadsShort => 'تنزيلاتي';
+
+  @override
   String get navPlaylists => 'القوائم';
 
   @override
+  String get navPlaylistsShort => 'القوائم';
+
+  @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get navSettingsShort => 'الإعدادات';
 
   @override
   String get needsAttention => 'تحتاج انتباهك';
@@ -2342,6 +2503,9 @@ class VhLocalizationsAr extends VhLocalizations {
   @override
   String get notAffiliated =>
       'لا صلة للتطبيق بمشروع yt-dlp ولا بأي موقع، ولا يحظى بتأييدها.';
+
+  @override
+  String get notFinished => 'لم تُكمَل';
 
   @override
   String get nothingHereYet => 'لا يوجد شيء بعد';
@@ -3258,9 +3422,6 @@ class VhLocalizationsAr extends VhLocalizations {
 
   @override
   String get source => 'المصدر';
-
-  @override
-  String get sourceCode => 'الشيفرة المصدرية';
 
   @override
   String get starAskBody =>

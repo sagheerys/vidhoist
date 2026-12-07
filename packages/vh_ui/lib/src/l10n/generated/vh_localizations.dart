@@ -136,6 +136,30 @@ abstract class VhLocalizations {
   /// **'A light, fast app that downloads video and audio from many sites with yt-dlp. It has its own player and playlists.'**
   String get aboutDescriptionPhone;
 
+  /// No description provided for @aboutDiscuss.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and ideas'**
+  String get aboutDiscuss;
+
+  /// No description provided for @aboutDiscussHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In the project\'s discussions on GitHub'**
+  String get aboutDiscussHint;
+
+  /// No description provided for @aboutOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source project'**
+  String get aboutOpenSource;
+
+  /// No description provided for @aboutProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get aboutProject;
+
   /// No description provided for @accountSignIn.
   ///
   /// In en, this message translates to:
@@ -688,12 +712,6 @@ abstract class VhLocalizations {
   /// **'Choose a folder'**
   String get chooseFolder;
 
-  /// No description provided for @chooseOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Options'**
-  String get chooseOptions;
-
   /// No description provided for @clear.
   ///
   /// In en, this message translates to:
@@ -895,7 +913,7 @@ abstract class VhLocalizations {
   /// No description provided for @copyright.
   ///
   /// In en, this message translates to:
-  /// **'© 2026 Yasir Sagheer'**
+  /// **'© 2026 VidHoist authors'**
   String get copyright;
 
   /// No description provided for @couldNotLoadPlaylist.
@@ -2908,18 +2926,6 @@ abstract class VhLocalizations {
   /// **'Details'**
   String get details;
 
-  /// No description provided for @developer.
-  ///
-  /// In en, this message translates to:
-  /// **'Developer'**
-  String get developer;
-
-  /// No description provided for @developerName.
-  ///
-  /// In en, this message translates to:
-  /// **'Yasir Sagheer'**
-  String get developerName;
-
   /// No description provided for @diagnosticLogs.
   ///
   /// In en, this message translates to:
@@ -2950,6 +2956,24 @@ abstract class VhLocalizations {
   /// **'Dismiss'**
   String get dismiss;
 
+  /// No description provided for @dockShowPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the player'**
+  String get dockShowPlayer;
+
+  /// No description provided for @dockStopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the card down to stop playing'**
+  String get dockStopHint;
+
+  /// No description provided for @dockStopHintSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'To stop playing, choose Close player from the player card\'s actions.'**
+  String get dockStopHintSpoken;
+
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
@@ -2961,6 +2985,12 @@ abstract class VhLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get download;
+
+  /// No description provided for @downloadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Download again'**
+  String get downloadAgain;
 
   /// No description provided for @downloadComplete.
   ///
@@ -2991,12 +3021,6 @@ abstract class VhLocalizations {
   /// In en, this message translates to:
   /// **'Download failed'**
   String get downloadFailedTitle;
-
-  /// No description provided for @downloadNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get downloadNow;
 
   /// No description provided for @downloadStarted.
   ///
@@ -3550,6 +3574,228 @@ abstract class VhLocalizations {
   /// **'New videos from channels you follow, downloaded by themselves'**
   String get mobileChannelsHint;
 
+  /// No description provided for @mobileDiscoverAccountsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in on a site\'s own page to download what it shows only to its members. The sign-in stays on this phone.'**
+  String get mobileDiscoverAccountsLine;
+
+  /// No description provided for @mobileDiscoverAsAudioLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A video goes on as sound alone, from the same moment.'**
+  String get mobileDiscoverAsAudioLine;
+
+  /// No description provided for @mobileDiscoverBackupLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven dated copies of your playlists, channels and settings, kept beside the downloads. A copy restores on the computer too.'**
+  String get mobileDiscoverBackupLine;
+
+  /// No description provided for @mobileDiscoverBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole playlist'**
+  String get mobileDiscoverBatch;
+
+  /// No description provided for @mobileDiscoverBatchLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Its link opens as a list, and you tick the clips you want.'**
+  String get mobileDiscoverBatchLine;
+
+  /// No description provided for @mobileDiscoverCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep and privacy'**
+  String get mobileDiscoverCare;
+
+  /// No description provided for @mobileDiscoverChannelsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a channel and its new videos download by themselves. The phone can check while the app is closed and tell you what is new.'**
+  String get mobileDiscoverChannelsLine;
+
+  /// No description provided for @mobileDiscoverChooseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a clip, then tap others, to add them to a playlist, share them or delete them together.'**
+  String get mobileDiscoverChooseLine;
+
+  /// No description provided for @mobileDiscoverCompatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'For a phone that shows a garbled picture: it asks sites for the format every phone plays.'**
+  String get mobileDiscoverCompatLine;
+
+  /// No description provided for @mobileDiscoverEngineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'yt-dlp lives inside the app and updates itself. Repair puts back a clean copy when downloads fail on every site.'**
+  String get mobileDiscoverEngineLine;
+
+  /// No description provided for @mobileDiscoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything the app can do, a line each.'**
+  String get mobileDiscoverHint;
+
+  /// No description provided for @mobileDiscoverKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Video, audio and shorts'**
+  String get mobileDiscoverKinds;
+
+  /// No description provided for @mobileDiscoverKindsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Each kind on its own or all together, in the order you choose.'**
+  String get mobileDiscoverKindsLine;
+
+  /// No description provided for @mobileDiscoverLanguagesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve languages, and a look for the day and one for the night.'**
+  String get mobileDiscoverLanguagesLine;
+
+  /// No description provided for @mobileDiscoverLogsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened in the app, to read or to share. Links, paths and sign-ins are removed first.'**
+  String get mobileDiscoverLogsLine;
+
+  /// No description provided for @mobileDiscoverMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening in the background'**
+  String get mobileDiscoverMusic;
+
+  /// No description provided for @mobileDiscoverMusicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound goes on with the screen off, with its controls in the notification and on the lock screen.'**
+  String get mobileDiscoverMusicLine;
+
+  /// No description provided for @mobileDiscoverPc.
+  ///
+  /// In en, this message translates to:
+  /// **'Download on the computer'**
+  String get mobileDiscoverPc;
+
+  /// No description provided for @mobileDiscoverPcAway.
+  ///
+  /// In en, this message translates to:
+  /// **'While the computer is away'**
+  String get mobileDiscoverPcAway;
+
+  /// No description provided for @mobileDiscoverPcAwayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Links wait on the phone, then go by themselves when it is back.'**
+  String get mobileDiscoverPcAwayLine;
+
+  /// No description provided for @mobileDiscoverPcLibraryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Computer tab, once paired: play the computer\'s clips here with their transcripts, or copy one to the phone.'**
+  String get mobileDiscoverPcLibraryLine;
+
+  /// No description provided for @mobileDiscoverPcLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair once with VidHoist on Windows by QR code, then send it a link and watch it download there.'**
+  String get mobileDiscoverPcLine;
+
+  /// No description provided for @mobileDiscoverPipLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the app while a video plays, and it stays in a corner of the screen.'**
+  String get mobileDiscoverPipLine;
+
+  /// No description provided for @mobileDiscoverPlayerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a clip in another player on the phone, from its details.'**
+  String get mobileDiscoverPlayerLine;
+
+  /// No description provided for @mobileDiscoverPlaylistsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own lists, and two that fill themselves: favorites and the latest additions.'**
+  String get mobileDiscoverPlaylistsLine;
+
+  /// No description provided for @mobileDiscoverPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design'**
+  String get mobileDiscoverPrivate;
+
+  /// No description provided for @mobileDiscoverPrivateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no ads, no tracking. The app talks only to the sites you download from, to GitHub for updates, and to your own computer.'**
+  String get mobileDiscoverPrivateLine;
+
+  /// No description provided for @mobileDiscoverQuickLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A link you share or paste starts at once at your usual quality, with no sheet of options.'**
+  String get mobileDiscoverQuickLine;
+
+  /// No description provided for @mobileDiscoverShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a link to VidHoist'**
+  String get mobileDiscoverShare;
+
+  /// No description provided for @mobileDiscoverShareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'From YouTube, TikTok or any app: Share, then VidHoist. Several links shared at once are offered together.'**
+  String get mobileDiscoverShareLine;
+
+  /// No description provided for @mobileDiscoverShortsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Short upright clips fill the screen. Swipe up for the next one, and tap twice to make one a favorite.'**
+  String get mobileDiscoverShortsLine;
+
+  /// No description provided for @mobileDiscoverStorageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s storage or a memory card, as you choose.'**
+  String get mobileDiscoverStorageLine;
+
+  /// No description provided for @mobileDiscoverSubtitleFilesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'In the languages you choose, saved beside each clip for the player and the transcript.'**
+  String get mobileDiscoverSubtitleFilesLine;
+
+  /// No description provided for @mobileDiscoverSubtitlesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the picture, the spoken word lit up, at the size and on the background you choose.'**
+  String get mobileDiscoverSubtitlesLine;
+
+  /// No description provided for @mobileDiscoverTranscriptLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything said in a clip, the line being said lit up. Tap a line to play from there, or search in it.'**
+  String get mobileDiscoverTranscriptLine;
+
+  /// No description provided for @mobileDiscoverUpdatesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The app checks for a new version and offers to install it in place.'**
+  String get mobileDiscoverUpdatesLine;
+
+  /// No description provided for @mobileDiscoverWifiLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing uses mobile data: a download waits for Wi-Fi, then goes on by itself.'**
+  String get mobileDiscoverWifiLine;
+
   /// No description provided for @mobileEngineIpv4.
   ///
   /// In en, this message translates to:
@@ -3766,17 +4012,35 @@ abstract class VhLocalizations {
   /// **'My downloads'**
   String get navMyDownloads;
 
+  /// No description provided for @navMyDownloadsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'My downloads'**
+  String get navMyDownloadsShort;
+
   /// No description provided for @navPlaylists.
   ///
   /// In en, this message translates to:
   /// **'Playlists'**
   String get navPlaylists;
 
+  /// No description provided for @navPlaylistsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists'**
+  String get navPlaylistsShort;
+
   /// No description provided for @navSettings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @navSettingsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettingsShort;
 
   /// No description provided for @needsAttention.
   ///
@@ -3933,6 +4197,12 @@ abstract class VhLocalizations {
   /// In en, this message translates to:
   /// **'Not affiliated with yt-dlp or with any site, and not endorsed by them.'**
   String get notAffiliated;
+
+  /// No description provided for @notFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished'**
+  String get notFinished;
 
   /// No description provided for @nothingHereYet.
   ///
@@ -5403,12 +5673,6 @@ abstract class VhLocalizations {
   /// In en, this message translates to:
   /// **'Source'**
   String get source;
-
-  /// No description provided for @sourceCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Source code'**
-  String get sourceCode;
 
   /// No description provided for @starAskBody.
   ///

@@ -119,7 +119,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               )
             : null,
       ),
-      body: WebViewWidget(controller: _web),
+      // A web page cannot be padded from outside, so it ends where the
+      // floating bar begins rather than running under it.
+      body: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        child: WebViewWidget(controller: _web),
+      ),
     );
   }
 }

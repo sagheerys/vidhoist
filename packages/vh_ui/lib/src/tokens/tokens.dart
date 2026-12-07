@@ -1,11 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+export 'dock.dart';
 export 'palette.dart';
 export 'shadows.dart';
 
 /// **Three corners, not nine**: 8 on what is touched
 /// or shown small (a thumbnail, a field, a chip, a button), 16 on what
-/// floats or gathers (a sheet, a dialog, a settings group, the mini player)
+/// floats or gathers (a sheet, a dialog, a settings group, a floating card)
 /// and full pills on round controls; 4 on the small badges. Nine near
 /// values between 6 and 28 read as "everything medium", one of the marks of
 /// a generated screen.
@@ -18,7 +19,6 @@ abstract final class VhRadius {
   static const double thumb = 8;
   static const double chip = 8;
   static const double fab = 16;
-  static const double mini = 16;
   static const double badge = 4;
   static const double pill = 999;
 }
@@ -99,8 +99,9 @@ abstract final class VhMotion {
   // How far an element shrinks while pressed. Glimpsed, not watched.
 
   /// A screen that rises like a sheet from the bottom, such as the audio
-  /// screen opened from the mini player: at a sheet's pace, longer than
-  /// [page] because it travels the full distance. It goes down in [leave].
+  /// page opened from a tablet's player card: at a sheet's pace, longer
+  /// than [page] because it travels the full distance. It goes down in
+  /// [leave].
   static const Duration sheetPage = medium;
 
   /// How far an element shrinks while pressed. Glimpsed, not watched.
@@ -115,6 +116,113 @@ abstract final class VhMotion {
   /// Or a velocity past this, in points per second: a short flick is
   /// enough.
   static const double dismissFlingVelocity = 700;
+
+  // The phone's music player, opening out of the floating card and going
+  // back into it (see `VhPlayerSheet`).
+  //
+  // **A deliberate exception to "glimpsed, not watched".** Everywhere else
+  // motion is short and mostly fade. Here the eye is meant to follow the
+  // card becoming the player and the player going back into the card, so
+  // the player is understood as the card itself, opened, rather than a
+  // page that arrived. A fixed curve of the usual length was 78% of the
+  // way there in the first 120 ms and read as a jump; these springs take
+  // about 210 ms to cover the same share, and a drag hands its speed to
+  // them so letting go never changes pace. They are springs, not
+  // durations, because the sheet may start anywhere: under a finger, from
+  // a stretch, or caught on the way.
+
+  /// A tap on the card: about 36% of the way at 100 ms, 73% at 200, 91% at
+  /// 300 and 97% at 400, with no visible carry past the top. A firmer
+  /// spring, at 80% by 200 ms, still read as quick.
+  static final SpringDescription sheetTapOpen =
+      SpringDescription.withDampingRatio(mass: 1, stiffness: 150, ratio: 0.94);
+
+  /// Let go of a drag toward open: a touch less damped, so a hard flick
+  /// carries the player a little past the top, which the rubber band
+  /// takes up.
+  static final SpringDescription sheetReleaseOpen =
+      SpringDescription.withDampingRatio(mass: 1, stiffness: 150, ratio: 0.9);
+
+  /// Going back into the card: slightly firmer than opening, quick on the
+  /// way out as the rest of the app is, yet still seen.
+  static final SpringDescription sheetClose =
+      SpringDescription.withDampingRatio(mass: 1, stiffness: 220, ratio: 0.92);
+
+  /// No carry at all, and quicker: under reduced motion, letting go of a
+  /// stretch, and settling after the sheet was caught mid-way.
+  static final SpringDescription sheetSettle =
+      SpringDescription.withDampingRatio(mass: 1, stiffness: 380);
+
+  /// How far each part of the player rises as it comes in, in points:
+  /// about three times [slideNudge], enough to be seen as the parts arrive
+  /// one after another from the bottom up.
+  static const double sheetRise = 22;
+
+  /// The share of the screen's height the open player lifts at most when
+  /// pulled further up.
+  static const double sheetStretch = 0.12;
+
+  /// The share of the way after which the panel's corners square off.
+  static const double sheetSquareFrom = 0.94;
+
+  /// The share of the way within which the card's blur gives way to the
+  /// player's opaque ground.
+  static const double sheetHandover = 0.15;
+
+  /// Past this share of the way the flying cover gives way to the real
+  /// one: under two points short on the tallest phone, so nothing snaps.
+  static const double sheetHandoff = 0.999;
+
+  /// Below this the player is not drawn and its tickers rest.
+  static const double sheetShown = 0.01;
+
+  /// A slow release opens the player past this share of the way.
+  static const double sheetOpenPast = 0.72;
+
+  /// A flick up faster than this opens it, in points per second; a flick
+  /// down faster than [sheetCloseFling] closes it.
+  static const double sheetOpenFling = 200;
+  static const double sheetCloseFling = 150;
+
+  /// The card pulled below its place stops playback past this, in points
+  /// of finger travel, or on a flick past [dismissFlingVelocity].
+  static const double sheetStopDistance = 70;
+
+  /// The open player follows a downward drag after this much travel, in
+  /// points: less than the platform's usual 18, so a quick swipe down is
+  /// not taken by a control inside the player first.
+  static const double sheetDragSlop = 10;
+
+  // A title longer than its line scrolls across so all of it can be read
+  // (see `VhMarquee`).
+
+  /// The scrolling speed, in points per second: slow enough to read a word
+  /// as it passes, quick enough that a long title is through in seconds.
+  static const double marqueeSpeed = 34;
+
+  /// The rest before a pass. Where a title is glanced at, such as the
+  /// floating card, it waits for the eye to arrive and then makes one pass;
+  /// where it is looked at, the full player, it rests a little longer at
+  /// the start of every pass, so the beginning can always be read.
+  static const Duration marqueeOncePause = Duration(milliseconds: 1500);
+  static const Duration marqueeRepeatPause = Duration(seconds: 2);
+
+  /// The space between the title's end and its start coming round again,
+  /// in points: wide enough that the two never read as one sentence.
+  static const double marqueeGap = 40;
+
+  /// How wide the soft fade is at an edge where the title runs on unseen,
+  /// in points.
+  static const double marqueeFade = 16;
+
+  /// The floating card's one demonstration of the pull that stops
+  /// playback, in points of finger travel: it sinks about half of that,
+  /// held back as a real pull is, and springs back.
+  static const double hintNudge = 18;
+  static const Duration hintNudgeDown = Duration(milliseconds: 260);
+
+  /// How long the hint over the card stays when nothing is touched.
+  static const Duration hintTime = Duration(seconds: 6);
 }
 
 /// The approved typography: Noto Kufi Arabic for headings (700/500) and

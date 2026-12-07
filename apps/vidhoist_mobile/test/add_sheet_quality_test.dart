@@ -103,6 +103,29 @@ void main() {
       expect(field(tester), long);
     });
 
+    // Seen with TikTok's short links: Start closed the sheet, the link
+    // took seconds to follow, and the download was dropped without a word
+    // because the closed sheet could no longer be asked for its choices.
+    testWidgets('**the guard**: Start pressed before the link is followed '
+        'still downloads it, once the sheet has closed', (tester) async {
+      final hop = Completer<String?>();
+      await open(tester, short, extra: following(hop));
+      await tester.tap(find.text('Up to 360p'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start download'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start download'), findsNothing);
+      expect(engine.qualities, isEmpty);
+
+      hop.complete(long);
+      await tester.pumpAndSettle();
+      expect(engine.qualities, [Quality.q360]);
+      expect(
+        find.text(lookupVhLocalizations(const Locale('en')).downloadStarted),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a link changed meanwhile is left as typed', (tester) async {
       final hop = Completer<String?>();
       await open(tester, short, extra: following(hop));

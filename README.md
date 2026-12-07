@@ -343,7 +343,7 @@ everyone behind them.
 
 ## License
 
-GPL-3.0. Copyright © 2026 Yasir Sagheer. The plugins in `third_party/`
+GPL-3.0. Copyright © 2026 the VidHoist authors. The plugins in `third_party/`
 keep their own licences.
 
 The programs each app carries (FFmpeg, Python, yt-dlp, libmpv and others),

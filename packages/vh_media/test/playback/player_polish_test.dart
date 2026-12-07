@@ -1,18 +1,16 @@
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vh_core/vh_core.dart';
 import 'package:vh_media/vh_media.dart';
 import 'package:vh_media/src/playback/playback_state_mapping.dart';
-import 'package:vh_ui/vh_ui.dart';
 
 import 'fake_player_port.dart';
 
-/// Three small touches from a design review: a next button
-/// on the mini player, a close mark in place of the notification's stop
-/// square, and a second notification line when a clip has no artist.
+/// Small touches from a design review: a close mark in place of the
+/// notification's stop square, and a second notification line when a
+/// clip has no artist.
 void main() {
   late MemoryKeyValueStore store;
   late VhAudioHandler handler;
@@ -208,59 +206,5 @@ void main() {
         expect(handler.mediaItem.value!.album, 'SoundCloud');
       },
     );
-  });
-
-  group('the mini player next button', () {
-    Future<void> show(
-      WidgetTester tester, {
-      Locale locale = const Locale('en'),
-    }) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: vhTheme(VhVariant.desktop, Brightness.light),
-          locale: locale,
-          localizationsDelegates: VhLocalizations.localizationsDelegates,
-          supportedLocales: VhLocalizations.supportedLocales,
-          home: Scaffold(
-            bottomNavigationBar: VhMiniPlayer(handler: handler, onOpen: () {}),
-          ),
-        ),
-      );
-      // The first frame starts the bar's entrance; the second ends it.
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
-    }
-
-    testWidgets('it skips to the next item of a list', (tester) async {
-      await tester.runAsync(() => handler.playItems([clip('a'), clip('b')]));
-      await show(tester);
-      // The skip loads a source, which is real asynchronous work.
-      await tester.runAsync(() async {
-        await tester.tap(find.byTooltip('Next'));
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-      });
-      expect(handler.currentItem!.title, 'b');
-    });
-
-    testWidgets('next sits to the right of play in Arabic too', (tester) async {
-      await tester.runAsync(() => handler.playItems([clip('a'), clip('b')]));
-      await show(tester, locale: const Locale('ar'));
-      final l10n = tester.element(find.byType(VhMiniPlayer)).vhl;
-      final play = tester.getCenter(find.byTooltip(l10n.play));
-      final next = tester.getCenter(find.byTooltip(l10n.next));
-      final close = tester.getCenter(find.byTooltip(l10n.closePlayer));
-      expect(next.dx, greaterThan(play.dx));
-      // The bar itself still reads right to left: close stays at its end.
-      expect(close.dx, lessThan(play.dx));
-    });
-
-    testWidgets('a single clip has nothing to skip to, so no button', (
-      tester,
-    ) async {
-      await tester.runAsync(() => handler.playItems([clip('a')]));
-      await show(tester);
-      expect(find.byTooltip('Next'), findsNothing);
-      expect(find.byTooltip('Close player'), findsOneWidget);
-    });
   });
 }

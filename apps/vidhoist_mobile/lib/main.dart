@@ -79,7 +79,12 @@ Future<void> main() async {
     builder: () => VhAudioHandler(
       player: JustAudioPort(),
       resolver: resolver,
-      positions: PlaybackPositionStore(store: store, mutex: mutex),
+      // Stamped like the video player's (see `playbackPositionsProvider`).
+      positions: PlaybackPositionStore(
+        store: store,
+        mutex: mutex,
+        clock: DateTime.now,
+      ),
       prefs: PlaybackPrefs(store: store, mutex: mutex),
       stateStore: AudioStateStore(store: store, mutex: mutex),
     ),

@@ -68,6 +68,9 @@ class BackupService {
     serverKeepsFilesKey,
     UpdatePrefs.lastSeenVersionKey,
     UpdatePrefs.notesKey,
+    // Which version this install was notified of: restored on another
+    // device, it would keep that device from ever being told.
+    UpdatePrefs.notifiedVersionKey,
   };
 
   /// **Strip credentials embedded in a URL before backing it up.**

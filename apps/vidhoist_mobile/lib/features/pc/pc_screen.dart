@@ -127,7 +127,9 @@ class _PcScreenState extends ConsumerState<PcScreen> {
                   sorts: view.status?.sorts ?? false,
                 ),
                 // Clear of the navigation buttons under the page.
-                const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                SliverToBoxAdapter(
+                  child: SizedBox(height: vhFabClearance(context)),
+                ),
               ],
             ),
           ),

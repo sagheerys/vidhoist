@@ -172,7 +172,7 @@ class ReelsOverlayLayer extends StatelessWidget {
             // middle of the clip title. 64 clears the bar's 48-point touch
             // strip, both above the bottom safe inset, plus breathing room.
             PositionedDirectional(
-              start: 74,
+              start: VhReelsRail.clearance,
               end: VhSpace.lg,
               bottom: 64,
               child: SafeArea(

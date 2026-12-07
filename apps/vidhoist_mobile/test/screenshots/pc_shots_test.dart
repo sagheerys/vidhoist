@@ -85,6 +85,11 @@ void main() {
                 items: shellNavItems(context.vhl, shellTabs(paired: true)),
                 selectedIndex: 2,
                 onSelected: (_) {},
+                dock: VhFloatingBar(
+                  items: shellNavItems(context.vhl, shellTabs(paired: true)),
+                  selectedIndex: 2,
+                  onSelected: (_) {},
+                ),
                 body: const PcScreen(),
               ),
             ),

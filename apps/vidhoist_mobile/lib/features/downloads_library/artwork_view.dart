@@ -71,15 +71,32 @@ Widget? artworkFor(
 Widget? coverArtworkFor(String? value, {String? canonicalUrl}) {
   final wide = youtubeWideCover(value, canonicalUrl);
   if (wide == null) return artworkFor(value);
+  Widget narrow() => Transform.scale(
+    scale: 4 / 3,
+    child: artworkFor(value) ?? const SizedBox.shrink(),
+  );
+  if (_missingWide.contains(wide)) return narrow();
   return CachedNetworkImage(
     imageUrl: wide,
     fit: BoxFit.cover,
-    errorWidget: (_, _, _) => Transform.scale(
-      scale: 4 / 3,
-      child: artworkFor(value) ?? const SizedBox.shrink(),
-    ),
+    errorWidget: (_, _, _) {
+      _missingWide.add(wide);
+      return narrow();
+    },
   );
 }
+
+/// The wide pictures found missing this run: many uploads have none,
+/// music most often. The image cache forgets an address that failed, so
+/// every new view of the cover (the floating card, its round form, the
+/// full player, the flight between them) asked the network again and
+/// stayed blank until the refusal came back. Remembered, the narrow
+/// picture, which the cache does hold, shows at once.
+final _missingWide = <String>{};
+
+/// Forgets [_missingWide], for a test that starts afresh.
+@visibleForTesting
+void forgetMissingCovers() => _missingWide.clear();
 
 /// The decode width in physical pixels for a [width] by [height] box under
 /// `cover`.

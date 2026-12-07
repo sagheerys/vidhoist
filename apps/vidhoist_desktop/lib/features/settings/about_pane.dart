@@ -13,15 +13,13 @@ import 'simple_panes.dart';
 import 'whats_new.dart';
 import '../../shell/folded_text.dart';
 
-/// About: the version, the developer, the code and its licence, what it is
-/// built on, and the disclaimer. GPL-3.0 expects the copyright notice and
+/// About: the version, the project and its licence, what it is built on,
+/// and the disclaimer. GPL-3.0 expects the copyright notice and
 /// the absence of warranty to be found **inside the program**, not in the
 /// repository alone.
 class AboutPane extends ConsumerWidget {
   const AboutPane({super.key});
 
-  static const _github = 'https://github.com/sagheerys';
-  static const _x = 'https://x.com/Sagheer700';
   static const _telegram = 'https://t.me/vidhoist';
   static const _repo = 'https://github.com/sagheerys/vidhoist';
   static const _ytdlp = 'https://github.com/yt-dlp/yt-dlp';
@@ -82,13 +80,18 @@ class AboutPane extends ConsumerWidget {
             onPressed: () => unawaited(showDiscoverDialog(context)),
           ),
         ),
-        heading(l.developer),
-        link(l.developerName, 'github.com/sagheerys', _github),
-        link('X', 'x.com/Sagheer700', _x),
+        // Where to read the code, ask, follow the news and report a
+        // problem: the places a user can act on.
+        heading(l.aboutProject),
+        link(l.aboutOpenSource, 'sagheerys/vidhoist', _repo),
+        link(
+          l.aboutDiscuss,
+          'vidhoist/discussions',
+          '$_repo/discussions',
+          hint: l.aboutDiscussHint,
+        ),
         link('Telegram', 't.me/vidhoist', _telegram),
         link(l.reportBug, 'vidhoist/issues', '$_repo/issues'),
-        heading(l.sourceCode),
-        link(l.sourceCode, 'sagheerys/vidhoist', _repo),
         SettingLine(
           title: l.licenses,
           trailing: VhLinkButton(

@@ -10,21 +10,32 @@ class SidebarAddButton extends StatelessWidget {
     required this.narrow,
     required this.label,
     required this.onTap,
+    this.paste = false,
   });
 
   final bool narrow;
   final String label;
   final VoidCallback? onTap;
 
+  /// A copied link is waiting: the glyph is "paste" instead of the plus,
+  /// as on the phone's button, so the narrow sidebar says it too. The
+  /// caller gives the matching [label].
+  final bool paste;
+
   @override
   Widget build(BuildContext context) {
     final p = VhThemeX.of(context).palette;
     final ink = onTap == null ? p.ink3 : p.onAccent;
-    final plus = VhIcon(VhIcons.plus, size: VhDensity.desktop.icon, color: ink);
+    // The two glyphs trade places rather than jump when a link is copied.
+    final plus = VhIconSwap(
+      icon: paste ? VhIcons.paste : VhIcons.plus,
+      size: VhDensity.desktop.icon,
+      color: ink,
+    );
     return VhShortcutTooltip(
       message: label,
       shortcut: 'Ctrl+V',
-      // Its own name when narrow, where only the plus shows: the tooltip
+      // Its own name when narrow, where only the glyph shows: the tooltip
       // says nothing to a screen reader.
       child: Semantics(
         button: true,

@@ -18,6 +18,7 @@ import 'features/home/network_gate.dart';
 import 'features/settings/auto_backup.dart';
 import 'features/settings/settings_state.dart';
 import 'features/shared/stores.dart';
+import 'features/shell/stop_hint.dart';
 import 'features/storage/phone_volumes.dart';
 
 /// Riverpod injection: a settings change rebuilds the engine
@@ -303,12 +304,16 @@ final backupServiceProvider = Provider(
     variant: 'phone',
     // When this install last updated its engine: restored on a new phone
     // it would skip the update the shipped yt-dlp needs.
-    // Which card downloads go to: another phone's card has another id.
+    // Which storage volume (SD card) downloads go to: another phone's
+    // card has another id.
     // The computer this phone pairs with belongs to this phone alone.
+    // Whether this install has shown how to stop playback from the
+    // floating player card.
     deviceOnlyKeys: {
       ...EngineRefresh.deviceOnlyKeys,
       PhoneSettings.downloadVolumeKey,
       ...pcDeviceOnlyKeys,
+      stopHintShownKey,
     },
   ),
 );
@@ -331,6 +336,9 @@ final playbackPositionsProvider = Provider(
   (ref) => PlaybackPositionStore(
     store: ref.watch(keyValueStoreProvider),
     mutex: ref.watch(prefsMutexProvider),
+    // Stamped as on the computer: "Not finished" puts the clip played last
+    // first, and a backup merged from either device keeps the newer place.
+    clock: DateTime.now,
   ),
 );
 

@@ -13,11 +13,14 @@ import 'package:vh_core/vh_core.dart';
 import 'package:vh_ui/vh_ui.dart';
 
 import '../../di.dart';
+import '../downloads_library/library_providers.dart';
+import '../downloads_library/local_item.dart';
 import '../shared/error_text.dart';
 
 import 'package:vh_media/vh_media.dart' show ClipFields;
 
 import 'clip_length.dart';
+import 'library_copy.dart';
 import 'link_preview_view.dart';
 
 /// Converts the core's platform into its presentation type, since vh_ui
@@ -127,6 +130,12 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
   /// Start was pressed while the length was still read.
   var _waiting = false;
 
+  /// Short links followed, by the link as given, so the library is asked
+  /// about where each one leads rather than about the short form it never
+  /// files a clip under.
+  final _targets = <String, String>{};
+  final _copies = LibraryCopyLookup();
+
   @override
   void initState() {
     super.initState();
@@ -137,12 +146,16 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
 
   /// A shared short link opens the sheet at once and is followed here,
   /// so the preview and the download see where it leads; a link the user
-  /// changed meanwhile is theirs.
-  Future<void> _follow(String asked) async {
+  /// changed meanwhile is theirs. One typed or pasted into the field is
+  /// followed too once it rests, but only to look it up in the library:
+  /// its text is left as the user put it.
+  Future<void> _follow(String asked, {bool shown = true}) async {
     final url = await ref
         .read(shortLinkResolverProvider)
         .resolveForRouting(asked);
-    if (!mounted || url == asked || _controller.text != asked) return;
+    if (!mounted || url == asked) return;
+    setState(() => _targets[asked] = url);
+    if (!shown || _controller.text != asked) return;
     _controller.text = url;
     setState(() => _url = _settled = url);
   }
@@ -150,10 +163,13 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
   void _changed(String value) {
     setState(() => _url = value);
     _settle?.cancel();
-    _settle = Timer(
-      settleTime,
-      () => setState(() => _settled = UrlKit.extractUrl(value)),
-    );
+    _settle = Timer(settleTime, () {
+      final link = UrlKit.extractUrl(value);
+      setState(() => _settled = link);
+      if (UrlKit.needsResolution(link) && !_targets.containsKey(link)) {
+        unawaited(_follow(link, shown: false));
+      }
+    });
   }
 
   Future<void> _lookForPc() async {
@@ -193,6 +209,14 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
     final showPc = pc != null && _pcReachable != null && offerPc(ref, _url);
     final toPc = showPc && _toPc;
     final link = UrlKit.extractUrl(_url);
+    // Only a download to this phone is checked: the computer keeps a
+    // library of its own, which this phone cannot see.
+    final copy = toPc
+        ? null
+        : _copies.find(
+            ref.watch(localMediaProvider).valueOrNull ?? const [],
+            _targets[link] ?? link,
+          );
     // A stretch wanted is read at once: the link is no longer being typed.
     final length =
         !toPc && (link == _settled || _clipOn) && readsLength(link, _clipOn)
@@ -204,7 +228,16 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
       urlHint: l10n.pasteUrlHint,
       controller: _controller,
       onUrlChanged: _changed,
-      preview: linkPreviewFor(ref, _url),
+      preview: copy == null
+          ? linkPreviewFor(ref, _url)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ?linkPreviewFor(ref, _url),
+                const SizedBox(height: VhSpace.md),
+                LibraryCopyNotice(title: copy.title),
+              ],
+            ),
       platform: platformKindOf(platform),
       platformLabel: platform == MediaPlatform.other ? null : platform.label,
       qualities: qualities,
@@ -239,9 +272,28 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
             ),
         ],
       ),
-      startLabel: toPc ? l10n.pcSendToPc : l10n.startDownload,
-      onStart: () => unawaited(_submit(toPc: toPc)),
+      // A clip already here is offered to play first; a second copy stays
+      // one tap away, since downloading again can be meant (another
+      // quality, a file damaged since).
+      startLabel: copy != null
+          ? l10n.play
+          : toPc
+          ? l10n.pcSendToPc
+          : l10n.startDownload,
+      startIcon: copy == null ? VhIcons.download : VhIcons.play,
+      onStart: copy == null
+          ? () => unawaited(_submit(toPc: toPc))
+          : () => _play(copy, link),
+      secondaryLabel: copy == null ? null : l10n.downloadAgain,
+      onSecondary: () => unawaited(_submit()),
     );
+  }
+
+  /// Closes the sheet and plays the library's copy.
+  void _play(LocalItem copy, String link) {
+    final play = playerFor(ref, widget.router, copy, link: link);
+    Navigator.pop(context, true);
+    play();
   }
 
   /// The stretch typed, checked against the length: Start pressed while
@@ -278,6 +330,19 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
       setState(() => _clipErrors = true);
       return;
     }
+    // Everything the download needs is taken now, while the sheet is still
+    // here: a short link (TikTok's vt.tiktok.com) takes seconds to follow,
+    // and by then the sheet is closed and its state can no longer be read,
+    // so the download was dropped without a word.
+    final resolver = ref.read(shortLinkResolverProvider);
+    final engine = ref.read(downloadEngineProvider);
+    final quality = _quality;
+    final router = widget.router;
+    final messenger = widget.messenger;
+    final pcView = ref.read(pcViewProvider.notifier);
+    final pcOutbox = ref.read(pcOutboxProvider.notifier);
+    final pcName = ref.read(pcPairingProvider)?.name ?? '';
+    final pcAway = _pcReachable != true;
     Navigator.pop(context, true);
 
     // **The decision is made on the final URL, not the entered one**:
@@ -286,55 +351,32 @@ class _AddSheetState extends ConsumerState<_AddSheet> {
     // with no selection screen. For links that are not short,
     // `needsResolution` returns false immediately, so there is no delay at
     // all.
-    final url = await ref
-        .read(shortLinkResolverProvider)
-        .resolveForRouting(input);
-    if (!mounted) return;
+    final url = await resolver.resolveForRouting(input);
 
     // A playlist URL opens the batch screen.
     if (PlaylistDetector.isPlaylist(url)) {
-      widget.router.push('/batch', extra: url);
+      router.push('/batch', extra: url);
       return;
     }
     if (toPc) {
-      await _sendToPc(url);
-      return;
-    }
-    final engine = ref.read(downloadEngineProvider);
-    if (engine == null) {
-      showVhSnackOn(
-        widget.messenger,
-        l10n.noServerTitle,
-        type: VhSnackType.error,
+      // Queued on the paired computer rather than on this phone; away, it
+      // waits here for it.
+      final result = await sendLinksToPc(
+        view: pcView,
+        outbox: pcOutbox,
+        urls: [url],
+        quality: quality,
+        away: pcAway,
       );
+      showPcSendResult(messenger, l10n, result, pcName);
       return;
     }
-    engine.submit(url, Quality.fromWire(_quality), clip: clip);
-    showVhSnackOn(
-      widget.messenger,
-      l10n.downloadStarted,
-      type: VhSnackType.success,
-    );
-  }
-}
-
-extension on _AddSheetState {
-  /// Queues [url] on the paired computer rather than on this phone; away,
-  /// it waits here for it.
-  Future<void> _sendToPc(String url) async {
-    final result = await sendLinksToPc(
-      view: ref.read(pcViewProvider.notifier),
-      outbox: ref.read(pcOutboxProvider.notifier),
-      urls: [url],
-      quality: _quality,
-      away: _pcReachable != true,
-    );
-    showPcSendResult(
-      widget.messenger,
-      widget.l10n,
-      result,
-      ref.read(pcPairingProvider)?.name ?? '',
-    );
+    if (engine == null) {
+      showVhSnackOn(messenger, l10n.noServerTitle, type: VhSnackType.error);
+      return;
+    }
+    engine.submit(url, Quality.fromWire(quality), clip: clip);
+    showVhSnackOn(messenger, l10n.downloadStarted, type: VhSnackType.success);
   }
 }
 

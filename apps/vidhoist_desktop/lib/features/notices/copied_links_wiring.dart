@@ -13,7 +13,8 @@ import '../../data/notices.dart';
 /// **Links copied in other programs**, when the user asked to be offered
 /// them: a Windows notice offering to add the link, whose button brings the
 /// window back with the add dialog open on it. A copy made with the window
-/// in front is let be: Ctrl+V adds it there.
+/// in front is let be: Ctrl+V adds it there. Either way the sidebar's add
+/// button turns into "paste" while the link is the latest thing copied.
 class CopiedLinksWiring extends ConsumerStatefulWidget {
   const CopiedLinksWiring({super.key, required this.child});
 
@@ -48,6 +49,12 @@ class _CopiedLinksWiringState extends ConsumerState<CopiedLinksWiring> {
   void _watch(bool on) {
     _watching?.stop();
     _watching = null;
+    // Turned off, nothing watches the clipboard, so the add button has
+    // nothing to offer either. Only when there is one to take back: this
+    // also runs as the app is first built, when no state may change.
+    if (ref.read(copiedLinkProvider) != null) {
+      ref.read(copiedLinkProvider.notifier).state = null;
+    }
     if (!on) return;
     final port = ref.read(clipboardPortProvider)
       ..start((text) => unawaited(_onCopy(text)));
@@ -55,14 +62,20 @@ class _CopiedLinksWiringState extends ConsumerState<CopiedLinksWiring> {
   }
 
   Future<void> _onCopy(String text) async {
-    if (await ref.read(windowInFrontProvider)()) return;
     final items = ref.read(libraryItemsProvider).valueOrNull ?? const [];
-    final link = linkToOffer(
+    final library = [for (final item in items) item.canonicalUrl];
+    // The add button follows the clipboard itself: whatever a paste would
+    // add right now, with the window in front or not, and however often
+    // the link was copied. A copy with no such link takes the offer back.
+    ref.read(copiedLinkProvider.notifier).state = linkToOffer(
       text,
-      offered: _offered,
-      library: [for (final item in items) item.canonicalUrl],
+      offered: const [],
+      library: library,
     );
-    if (link == null || !mounted) return;
+    if (await ref.read(windowInFrontProvider)()) return;
+    if (!mounted) return;
+    final link = linkToOffer(text, offered: _offered, library: library);
+    if (link == null) return;
     _offered.add(link);
     final l = context.vhl;
     void add() {

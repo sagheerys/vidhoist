@@ -53,7 +53,7 @@ class PcListsScreen extends ConsumerWidget {
             l10n.pcListsEmpty,
           ),
           AsyncData(:final value) => ListView(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: EdgeInsets.only(bottom: vhFabClearance(context)),
             children: [
               for (final list in value)
                 VhMediaCard(
@@ -95,7 +95,7 @@ class PcListScreen extends ConsumerWidget {
         onRefresh: () => ref.refresh(pcListProvider(id).future),
         child: switch (list) {
           AsyncData(value: final list?) when list.items.isNotEmpty => ListView(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: EdgeInsets.only(bottom: vhFabClearance(context)),
             children: [
               _Actions(items: list.items),
               for (final item in list.items)

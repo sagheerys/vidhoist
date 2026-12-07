@@ -18,6 +18,16 @@ PlaylistItem _item(String id, {String? localPath, Duration? duration}) =>
       duration: duration,
     );
 
+/// A video, landscape unless [aspectRatio] says otherwise.
+PlaylistItem _video(String id, {Duration? duration, double? aspectRatio}) =>
+    PlaylistItem(
+      canonicalUrl: 'https://x/$id',
+      title: id,
+      serverFilename: '$id.mp4',
+      duration: duration,
+      aspectRatio: aspectRatio,
+    );
+
 String _url(String id) => 'https://srv/download/$id.mp3';
 
 void main() {
@@ -266,6 +276,51 @@ void main() {
         _item('talk', duration: const Duration(minutes: 40)),
       ]);
       expect(port.position, const Duration(minutes: 7));
+    });
+
+    test('a short video resumes where it was left, as on the phone', () async {
+      await positions.save('https://x/clip', const Duration(minutes: 1));
+      await player.playItems([
+        _video('clip', duration: const Duration(minutes: 3)),
+      ]);
+      expect(port.position, const Duration(minutes: 1));
+    });
+
+    test(
+      'a short song still starts from the top; a long one resumes',
+      () async {
+        await positions.save('https://x/song', const Duration(minutes: 1));
+        await positions.save('https://x/mix', const Duration(minutes: 5));
+        await player.playItems([
+          _item('song', duration: const Duration(minutes: 3)),
+        ]);
+        expect(port.position, Duration.zero);
+
+        await player.playItems([
+          _item('mix', duration: const Duration(minutes: 12)),
+        ]);
+        expect(port.position, const Duration(minutes: 5));
+      },
+    );
+
+    test('a video whose length was unknown keeps its place once it loads '
+        'short; a song is taken back to the top', () async {
+      await positions.save('https://x/clip', const Duration(minutes: 1));
+      await positions.save('https://x/song', const Duration(minutes: 1));
+      port.duration = const Duration(minutes: 3);
+      await player.playItems([_video('clip')]);
+      expect(port.position, const Duration(minutes: 1));
+
+      await player.playItems([_item('song')]);
+      expect(port.position, Duration.zero);
+    });
+
+    test('a short loops from the top, whatever place was saved', () async {
+      await positions.save('https://x/reel', const Duration(seconds: 30));
+      await player.playItems([
+        _video('reel', duration: const Duration(minutes: 1), aspectRatio: 0.56),
+      ]);
+      expect(port.position, Duration.zero);
     });
 
     test(

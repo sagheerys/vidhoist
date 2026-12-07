@@ -99,6 +99,7 @@ void main() {
       Locale locale = const Locale('en'),
       Size size = const Size(640, 360),
       double lift = 12,
+      double clearStart = 0,
       bool clearCenter = false,
       bool tapToSwitch = false,
     }) => MaterialApp(
@@ -115,6 +116,7 @@ void main() {
               controller: controller,
               captions: captions,
               lift: lift,
+              clearStart: clearStart,
               clearCenter: clearCenter,
               tapToSwitch: tapToSwitch,
             ),
@@ -193,6 +195,48 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         expect(language.value, isNull);
       });
+    });
+
+    testWidgets('**the guard**: a long sentence keeps clear of a column '
+        'of buttons at the start edge, on the right in Arabic', (tester) async {
+      final captions = VhCaptions(
+        lines: [
+          line(
+            1000,
+            6000,
+            'a sentence long enough to cross the whole width of a phone held '
+            'upright and more',
+          ),
+        ],
+        shown: ValueNotifier(true),
+      );
+      controller.value = controller.value.copyWith(position: ms(2000));
+      const size = Size(411, 731);
+      for (final (locale, rtl) in const [
+        (Locale('en'), false),
+        (Locale('ar'), true),
+      ]) {
+        await tester.pumpWidget(
+          host(captions, locale: locale, size: size, clearStart: 74),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        // The capsule behind the words, not the words alone: its padding
+        // is what would touch the buttons first.
+        final rect = tester.getRect(
+          find.descendant(
+            of: find.byType(VhCaptionsLayer),
+            matching: find.byType(Container),
+          ),
+        );
+        if (rtl) {
+          expect(rect.right, lessThanOrEqualTo(size.width - 74), reason: 'ar');
+          // The far edge gives nothing up: only the buttons' side moves.
+          expect(rect.left, lessThan(74), reason: 'ar');
+        } else {
+          expect(rect.left, greaterThanOrEqualTo(74), reason: 'en');
+          expect(rect.right, greaterThan(size.width - 74), reason: 'en');
+        }
+      }
     });
 
     testWidgets('the spoken word is lit, the rest a step dimmer', (

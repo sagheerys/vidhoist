@@ -343,7 +343,7 @@ python tool/comment-lint.py
 
 ## الرخصة
 
-GPL-3.0. حقوق النشر © 2026 Yasir Sagheer. الإضافات في `third_party/` تحتفظ
+GPL-3.0. حقوق النشر © 2026 مطوّرو VidHoist. الإضافات في `third_party/` تحتفظ
 برخصها.
 
 البرامج التي يحملها كل تطبيق (FFmpeg وPython وyt-dlp وlibmpv وغيرها) ورخصها

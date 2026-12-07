@@ -73,11 +73,13 @@ class VhPalette {
   /// Film grain.
   final double grainOpacity;
 
-  /// Is this a night palette? Only the mini player reads it today.
+  /// Is this a night palette? Read by what differs between day and night
+  /// beyond the colours themselves, such as the floating surfaces' opacity.
   final bool night;
 
-  /// **The mini player is inverted by day and consistent by night**,
-  /// chosen after seeing it on a device.
+  /// **The inverted surface (snack bars, notices, the Windows mini window)
+  /// is inverted by day and consistent by night**, chosen after seeing it on
+  /// a device.
   ///
   /// It used to be inverted in both: an elegant dark bar under a light
   /// interface by day, and a **bright pale bar** under a black screen by

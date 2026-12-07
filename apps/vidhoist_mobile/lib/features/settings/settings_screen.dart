@@ -36,14 +36,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       appBar: AppBar(title: Text(l10n.settings)),
       body: VhReadableWidth(
         child: ListView(
-          // Neither the mini player nor the add button shows on this tab,
-          // so the list ends just past its last card; the system's own bar
-          // is added where no bottom bar takes it (an upright tablet).
+          // No add button shows on this tab, so the list ends a margin
+          // above the floating bar (the player folds into it here), or
+          // above the system's own bar on an upright tablet.
           padding: EdgeInsets.fromLTRB(
             VhSpace.pagePad,
             0,
             VhSpace.pagePad,
-            VhSpace.xl + MediaQuery.paddingOf(context).bottom,
+            vhBarClearance(context),
           ),
           children: [
             const UpdatePendingRow(),

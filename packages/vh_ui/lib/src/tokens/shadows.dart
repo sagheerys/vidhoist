@@ -47,14 +47,4 @@ abstract final class VhShadow {
       spreadRadius: -12,
     ),
   ];
-
-  /// Mini player shadow: 0 18 40 -12 in ink at 50%.
-  static List<BoxShadow> mini(VhPalette p) => [
-    BoxShadow(
-      color: p.ink.withValues(alpha: 0.5),
-      blurRadius: 40,
-      offset: const Offset(0, 18),
-      spreadRadius: -12,
-    ),
-  ];
 }

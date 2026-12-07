@@ -4,6 +4,82 @@ All notable changes to VidHoist. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-08
+
+### Added
+- Android: a floating bar. The tabs sit in a rounded, translucent bar
+  above the screen's edge, the tab you are on named beside its icon; the
+  library tab's icon is the download arrow drawn hollow, filling in when
+  chosen. While something plays the bar grows into one card, the player
+  above the tabs; in Settings the player folds into a round cover with its
+  progress around it, and a tap brings it out for a few seconds to pause
+  or skip. The add button is a round "+" in its old corner; a copied link
+  turns it into "Paste" with a short bubble showing the link, and a tap
+  opens the add sheet with it. Following a channel is a round button with
+  its own glyph, above the bar.
+- Android: the music player comes out of the card. A tap on its cover or
+  title, or dragging the card up, grows the card into the player over
+  about half a second, its corners rounded until the end, the cover
+  flying to its place and the controls rising in from the bottom.
+  Dragging the open player down takes it back into the card under the
+  finger, and Back or the back swipe do the same; it can be caught
+  mid-way. Pulling the card down below its place makes it sink, and
+  letting go past a finger's width stops playback (or press and hold the
+  round cover in Settings); the first time the card appears, a short hint
+  shows how. A title too long for the card passes by once when a track
+  starts, and in the open player it scrolls with a rest at each start.
+- Android tablets: the side rail stays, and the player becomes a floating
+  glass card in the middle of the content, with the round "+" beside it
+  (it no longer moves when playback starts) and the paste bubble in place
+  of the clipboard bar. In Settings the player folds into a round cover
+  at the foot of the rail, and a tap brings the card out for a few
+  seconds. Pull the card down to stop. The tabs scroll rather than run
+  under the cover on a short screen.
+- Both apps: a third list that fills itself, "Not finished": the clips
+  started and left partway, the one played last first, each opening where
+  it was left. It shows only when it holds a clip. A sound under ten
+  minutes, which the players start from the beginning, and a short are
+  left out.
+- Android: a link already in the library, shared, pasted or copied, no
+  longer downloads a second copy without a word. The sheet says it is
+  already there, with Play first and "Download again" beside it; a quick
+  download opens that sheet instead of starting. A clip whose file is gone
+  does not count.
+- Android: "Discover VidHoist", opened from About: everything the app can
+  do, a line each, with a way to the page where it is set up.
+- Windows: "Add clips" on a playlist opens the library to choose clips
+  from, with search and the type; what the playlist holds is marked, the
+  rest is added in the order ticked, with an undo. The phone had it in
+  1.2.0.
+- Windows: with "Offer links I copy" on, the add button turns into "Paste
+  link" while a copied link is waiting, and a click opens the add window
+  with it filled in.
+- Windows: a newer version found while the window is not in front (started
+  into the tray, or behind other windows) is said in a Windows
+  notification, once per version; a click opens Settings › Updates.
+
+### Changed
+- Windows: a video goes on from where it was left whatever its length, as
+  on Android; it used to start again from the beginning when shorter than
+  ten minutes. A sound under ten minutes and a short still start from the
+  beginning.
+- Both apps: About links to the project's discussions on GitHub, for
+  questions and ideas.
+
+### Fixed
+- Android: a short link (TikTok's `vt.tiktok.com`) was not downloaded when
+  Start was pressed before the link had been followed: the sheet closed,
+  and the download was dropped without a word.
+- Android: adding a clip to a playlist while the phone was busy could
+  leave the playlist showing its old contents, with no confirmation.
+- Windows: closing the tags window while a tag was going to many clips
+  left the rest of them without it.
+- Android: a music clip whose site has no wide picture had its cover go
+  blank and load again each time the player opened, the card folded in
+  Settings or peeked; such covers are now remembered for the session.
+- Android: in the shorts player a long subtitle ran under the side
+  buttons; it now keeps clear of them while they show.
+
 ## [1.2.0] - 2026-11-26
 
 ### Added

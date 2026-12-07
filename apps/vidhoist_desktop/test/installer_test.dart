@@ -211,19 +211,20 @@ void main() {
     expect(directive('WizardImageFile'), 'wizard_large_*.bmp');
   });
 
-  test('**the guard**: the welcome page says who makes the app and links '
+  test('**the guard**: the welcome page says what the program is and links '
       'to the project', () {
-    // The name the app's About gives, in both languages.
-    expect(define('Developer'), 'Yasir Sagheer');
-    expect(iss, contains('مفتوح المصدر من ياسر صغير'));
+    expect(define('Developer'), 'VidHoist authors');
+    expect(iss, contains('برنامج حرّ مفتوح المصدر، يُنزّل'));
     expect(define('ProjectPage'), 'https://github.com/sagheerys/vidhoist');
     expect(iss, contains('english.WelcomeLabel2=This will install'));
+    // The welcome says what the program is, not who made it, in every
+    // language.
     expect(
       RegExp(
-        r'^english\.WelcomeLabel2=.*\{#Developer\}',
+        r'^\w+\.WelcomeLabel2=.*\{#Developer\}',
         multiLine: true,
       ).allMatches(iss),
-      hasLength(1),
+      isEmpty,
     );
     expect(iss, contains("CustomMessage('AboutLink')"));
     expect(iss, contains("ShellExecAsOriginalUser('open', '{#ProjectPage}'"));

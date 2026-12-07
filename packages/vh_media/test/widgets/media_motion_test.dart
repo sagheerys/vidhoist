@@ -7,9 +7,8 @@ import 'package:vh_ui/vh_ui.dart';
 
 import '../playback/fake_player_port.dart';
 
-/// **Guard: the players' own motion.** The mini player vanished in a frame
-/// on the settings tab, the play mode's dot jumped on and off, and full
-/// screen slid in as any page did.
+/// **Guard: the players' own motion.** The play mode's dot jumped on and
+/// off, and full screen slid in as any page did.
 void main() {
   late MemoryKeyValueStore store;
   late VhAudioHandler handler;
@@ -40,39 +39,6 @@ void main() {
     supportedLocales: VhLocalizations.supportedLocales,
     home: child,
   );
-
-  testWidgets('the mini player leaves a screen with motion, not in a frame', (
-    tester,
-  ) async {
-    await tester.runAsync(
-      () => handler.playItems([
-        const PlaylistItem(
-          canonicalUrl: 'https://x/a',
-          title: 'مقطع',
-          serverFilename: 'a.mp3',
-          isAudio: true,
-        ),
-      ]),
-    );
-    Widget shell(bool hidden) => host(
-      Scaffold(
-        bottomNavigationBar: VhMiniPlayer(
-          handler: handler,
-          onOpen: () {},
-          hidden: hidden,
-        ),
-      ),
-    );
-    await tester.pumpWidget(shell(false));
-    await tester.pumpAndSettle();
-    expect(find.text('مقطع'), findsOneWidget);
-
-    await tester.pumpWidget(shell(true));
-    await tester.pump(VhMotion.fast ~/ 2);
-    expect(find.text('مقطع'), findsOneWidget);
-    await tester.pumpAndSettle();
-    expect(find.text('مقطع'), findsNothing);
-  });
 
   testWidgets('the play mode dot grows in rather than appearing', (
     tester,

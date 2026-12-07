@@ -22,12 +22,19 @@ void main() {
     expect(field('CompanyName'), isEmpty);
   });
 
-  test("**the guard**: the program's properties name its maker and its "
-      'free license, not the template\'s "all rights reserved"', () {
-    expect(field('LegalCopyright'), contains('Yasir Sagheer'));
-    expect(field('LegalCopyright'), contains('GPL-3.0'));
-    expect(field('LegalCopyright'), isNot(contains('reserved')));
-  });
+  test(
+    "**the guard**: the program's properties carry the project's exact "
+    'copyright and free license, not the template\'s "all rights reserved"',
+    () {
+      // Exact, so nothing but the project can be named there.
+      expect(
+        field('LegalCopyright'),
+        'Copyright (C) 2026 VidHoist authors. GPL-3.0.',
+      );
+      expect(field('LegalCopyright'), contains('GPL-3.0'));
+      expect(field('LegalCopyright'), isNot(contains('reserved')));
+    },
+  );
 
   test('Windows shows the same name for the program and its window', () {
     expect(field('FileDescription'), DesktopIdentity.displayName);
@@ -36,10 +43,10 @@ void main() {
   });
 
   test('one copy per Windows user, through a pipe name that stays whole', () {
-    expect(instancePipeName('Yasir'), 'vidhoist.Yasir');
-    expect(instancePipeName('Yasir'), isNot(instancePipeName('Sara')));
+    expect(instancePipeName('Nora'), 'vidhoist.Nora');
+    expect(instancePipeName('Nora'), isNot(instancePipeName('Sara')));
     // A backslash would end the pipe name; Arabic letters are replaced.
-    expect(instancePipeName(r'DOMAIN\ياسر'), 'vidhoist.DOMAIN_____');
+    expect(instancePipeName(r'DOMAIN\نورة'), 'vidhoist.DOMAIN_____');
     expect(instancePipeName(null), 'vidhoist');
     expect(instancePipeName(''), 'vidhoist');
   });

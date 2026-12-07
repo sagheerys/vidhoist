@@ -119,11 +119,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       appBar: AppBar(title: Text(l10n.backupSettings)),
       body: VhReadableWidth(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             VhSpace.pagePad,
             0,
             VhSpace.pagePad,
-            VhSpace.xxl,
+            vhBarClearance(context),
           ),
           children: [
             // **No section header repeating the screen title** (review

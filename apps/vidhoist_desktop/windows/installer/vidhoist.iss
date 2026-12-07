@@ -35,7 +35,7 @@
 ; (lib/data/firewall_data.dart); the installer adds none, having no
 ; administrator rights.
 #define FirewallRule "VidHoist phone link"
-#define Developer "Yasir Sagheer"
+#define Developer "VidHoist authors"
 #define ProjectPage "https://github.com/sagheerys/vidhoist"
 
 #ifndef BuildDir
@@ -121,13 +121,13 @@ Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"; LicenseFile: "l
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"; LicenseFile: "license_ru.rtf"
 
 [Messages]
-english.WelcomeLabel2=This will install [name/ver] on your computer.%n%n[name] is free, open-source software by {#Developer} that downloads video and audio to this computer with yt-dlp.%n%nIt is recommended that you close all other applications before continuing.
+english.WelcomeLabel2=This will install [name/ver] on your computer.%n%n[name] is free, open-source software that downloads video and audio to this computer with yt-dlp.%n%nIt is recommended that you close all other applications before continuing.
 ; The pages on the way, in plainer Arabic than the stock translation.
 arabic.SelectLanguageTitle=اختر لغة التثبيت
 arabic.SelectLanguageLabel=اختر اللغة التي تريدها أثناء التثبيت.
 arabic.ClickNext=انقر «التالي» للمتابعة، أو «إلغاء الأمر» للخروج من التثبيت.
 arabic.WelcomeLabel1=مرحباً بك في تثبيت [name]
-arabic.WelcomeLabel2=سيُثبَّت [name/ver] على هذا الكمبيوتر.%n%n[name] برنامج حرّ مفتوح المصدر من ياسر صغير، يُنزّل الفيديو والصوت إلى هذا الكمبيوتر بأداة yt-dlp.%n%nيُستحسن أن تغلق البرامج الأخرى قبل المتابعة.
+arabic.WelcomeLabel2=سيُثبَّت [name/ver] على هذا الكمبيوتر.%n%n[name] برنامج حرّ مفتوح المصدر، يُنزّل الفيديو والصوت إلى هذا الكمبيوتر بأداة yt-dlp.%n%nيُستحسن أن تغلق البرامج الأخرى قبل المتابعة.
 arabic.WizardLicense=الشروط والرخصة
 arabic.LicenseLabel=اقرأ المعلومات المهمة التالية قبل المتابعة.
 arabic.LicenseLabel3=اقرأ الشروط والرخصة التالية، فلا بد من قبولها قبل متابعة التثبيت.
@@ -143,12 +143,12 @@ arabic.FinishedLabelNoIcons=ثُبِّت [name] على هذا الكمبيوتر
 arabic.FinishedLabel=ثُبِّت [name] على هذا الكمبيوتر، ويمكنك فتحه من اختصاراته.
 arabic.ClickFinish=انقر «إنهاء» لإغلاق التثبيت.
 ; The welcome names the developer in every language, as in English.
-spanish.WelcomeLabel2=Se instalará [name/ver] en este equipo.%n%n[name] es software libre y de código abierto de {#Developer} que descarga vídeo y audio en este equipo con yt-dlp.%n%nSe recomienda cerrar las demás aplicaciones antes de continuar.
-brazilianportuguese.WelcomeLabel2=O [name/ver] será instalado neste computador.%n%nO [name] é um software livre e de código aberto de {#Developer} que baixa vídeo e áudio neste computador com o yt-dlp.%n%nRecomenda-se fechar os outros aplicativos antes de continuar.
-french.WelcomeLabel2=[name/ver] va être installé sur cet ordinateur.%n%n[name] est un logiciel libre et open source de {#Developer} qui télécharge des vidéos et de l’audio sur cet ordinateur avec yt-dlp.%n%nIl est recommandé de fermer les autres applications avant de continuer.
-german.WelcomeLabel2=[name/ver] wird auf diesem Computer installiert.%n%n[name] ist freie Open-Source-Software von {#Developer}, die Videos und Audio mit yt-dlp auf diesen Computer herunterlädt.%n%nEs wird empfohlen, alle anderen Anwendungen zu schließen, bevor du fortfährst.
-turkish.WelcomeLabel2=[name/ver] bu bilgisayara kurulacak.%n%n[name], {#Developer} tarafından geliştirilen, yt-dlp ile bu bilgisayara video ve ses indiren özgür ve açık kaynaklı bir yazılımdır.%n%nDevam etmeden önce diğer uygulamaları kapatmanız önerilir.
-russian.WelcomeLabel2=На этот компьютер будет установлена программа [name/ver].%n%n[name] — свободная программа с открытым исходным кодом от {#Developer}, которая скачивает видео и аудио на этот компьютер с помощью yt-dlp.%n%nПеред продолжением рекомендуется закрыть все другие приложения.
+spanish.WelcomeLabel2=Se instalará [name/ver] en este equipo.%n%n[name] es software libre y de código abierto que descarga vídeo y audio en este equipo con yt-dlp.%n%nSe recomienda cerrar las demás aplicaciones antes de continuar.
+brazilianportuguese.WelcomeLabel2=O [name/ver] será instalado neste computador.%n%nO [name] é um software livre e de código aberto que baixa vídeo e áudio neste computador com o yt-dlp.%n%nRecomenda-se fechar os outros aplicativos antes de continuar.
+french.WelcomeLabel2=[name/ver] va être installé sur cet ordinateur.%n%n[name] est un logiciel libre et open source qui télécharge des vidéos et de l’audio sur cet ordinateur avec yt-dlp.%n%nIl est recommandé de fermer les autres applications avant de continuer.
+german.WelcomeLabel2=[name/ver] wird auf diesem Computer installiert.%n%n[name] ist freie Open-Source-Software, die Videos und Audio mit yt-dlp auf diesen Computer herunterlädt.%n%nEs wird empfohlen, alle anderen Anwendungen zu schließen, bevor du fortfährst.
+turkish.WelcomeLabel2=[name/ver] bu bilgisayara kurulacak.%n%n[name], yt-dlp ile bu bilgisayara video ve ses indiren özgür ve açık kaynaklı bir yazılımdır.%n%nDevam etmeden önce diğer uygulamaları kapatmanız önerilir.
+russian.WelcomeLabel2=На этот компьютер будет установлена программа [name/ver].%n%n[name] — свободная программа с открытым исходным кодом, которая скачивает видео и аудио на этот компьютер с помощью yt-dlp.%n%nПеред продолжением рекомендуется закрыть все другие приложения.
 
 [CustomMessages]
 english.AboutLink=About the developer and the project: github.com/sagheerys/vidhoist

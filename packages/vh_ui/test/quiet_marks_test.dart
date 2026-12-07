@@ -74,8 +74,6 @@ void main() {
       'SRT',
       'URL',
       'Wi-Fi',
-      'Yasir',
-      'Sagheer',
       'YouTube',
       'A',
       'Z',

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vh_core/vh_core.dart' show SavedPlaylist;
 import 'package:vh_ui/vh_ui.dart';
 
+import '../data/copied_links.dart';
 import '../data/saved_searches.dart';
 import '../data/update_data.dart';
 import '../features/folders/folder_tree.dart';
@@ -116,7 +117,19 @@ class DesktopSidebar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SidebarAddButton(narrow: narrow, label: l.addLinkFab, onTap: onAdd),
+        // "Paste link" while a copied link waits, which only happens when
+        // the user asked to be offered the links they copy.
+        Consumer(
+          builder: (context, ref, _) {
+            final copied = ref.watch(copiedLinkProvider) != null;
+            return SidebarAddButton(
+              narrow: narrow,
+              label: copied ? l.clipboardLinkReady : l.addLinkFab,
+              paste: copied,
+              onTap: onAdd,
+            );
+          },
+        ),
         const SizedBox(height: VhSpace.lg),
         // The places scroll, so pinned lists never push settings off a
         // short window.

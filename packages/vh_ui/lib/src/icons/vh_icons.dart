@@ -226,6 +226,10 @@ abstract final class VhIcons {
     'subscriptions',
     r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8a14.2 14.2 0 0 1 14.2 14.2"/><path d="M5 10.4a8.6 8.6 0 0 1 8.6 8.6"/><circle fill="{ember}" stroke="none" cx="6.2" cy="17.8" r="1.6"/></svg>''',
   );
+  static const subscriptionsAdd = VhIconData(
+    'subscriptions_add',
+    r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 3a12.8 12.8 0 0 1 12.8 12.8"/><path d="M8.2 8.6a7.2 7.2 0 0 1 7.2 7.2"/><path d="M6.6 13.2v9.4"/><path d="M1.9 17.9h9.4"/></svg>''',
+  );
   static const playback = VhIconData(
     'playback',
     r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M10.2 9v6l4.8-3z"/></svg>''',
@@ -237,6 +241,10 @@ abstract final class VhIcons {
   static const downloadOutline = VhIconData(
     'download_outline',
     r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="M7.5 10l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>''',
+  );
+  static const downloadHollow = VhIconData(
+    'download_hollow',
+    r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.80 4.00A0.20 0.20 0 0 1 10.00 3.80L14.00 3.80A0.20 0.20 0 0 1 14.20 4.00L14.20 9.80L16.59 9.80A0.20 0.20 0 0 1 16.73 10.14L12.14 14.73A0.20 0.20 0 0 1 11.86 14.73L7.27 10.14A0.20 0.20 0 0 1 7.41 9.80L9.80 9.80z"/><path d="M5.8 19h12.4"/></svg>''',
   );
   static const queueFill = VhIconData(
     'queue_fill',
@@ -372,13 +380,9 @@ abstract final class VhIcons {
     'mail',
     r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2.4"/><path d="M4.4 7.2l7.6 5.6 7.6-5.6"/></svg>''',
   );
-  static const person = VhIconData(
-    'person',
-    r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.2 19.8a6.8 6.8 0 0 1 13.6 0"/></svg>''',
-  );
-  static const at = VhIconData(
-    'at',
-    r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M15.3 9v4.4a2.3 2.3 0 0 0 4.6 0V12a7.9 7.9 0 1 0-3.2 6.4"/></svg>''',
+  static const discuss = VhIconData(
+    'discuss',
+    r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5h9.8a2 2 0 0 1 2 2v5.2a2 2 0 0 1-2 2H9.2L5.6 17v-2.8h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M18.4 9.6h1a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.6V21l-3.2-2.8h-3.4a2 2 0 0 1-1.6-.8"/></svg>''',
   );
   static const send = VhIconData(
     'send',
@@ -512,9 +516,11 @@ abstract final class VhIcons {
     more,
     cookie,
     subscriptions,
+    subscriptionsAdd,
     playback,
     monitor,
     downloadOutline,
+    downloadHollow,
     queueFill,
     monitorFill,
     settingsFill,
@@ -548,8 +554,7 @@ abstract final class VhIcons {
     clock,
     code,
     mail,
-    person,
-    at,
+    discuss,
     send,
     bug,
     phone,

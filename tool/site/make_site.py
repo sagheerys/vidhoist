@@ -153,7 +153,7 @@ WORDS = {
                     'yt-dlp and FFmpeg, and is not affiliated with them or '
                     'with any site. Download only what you have the right '
                     'to.'),
-        'made': '© 2026 Yasir Sagheer',
+        'made': '© 2026 the VidHoist authors',
     },
     'ar': {
         'dir': 'rtl',
@@ -246,7 +246,7 @@ WORDS = {
         'license': ('برنامج حر برخصة GPL-3.0. يقوم VidHoist على yt-dlp '
                     'وFFmpeg، ولا صلة له بهما ولا بأي موقع. نزّل فقط ما يحق '
                     'لك تنزيله.'),
-        'made': '© 2026 ياسر صغير',
+        'made': '© 2026 مطوّرو VidHoist',
     },
 }
 

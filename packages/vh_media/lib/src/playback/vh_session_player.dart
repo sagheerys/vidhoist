@@ -18,9 +18,10 @@ part 'vh_session_player_flow.dart';
 /// It keeps the phone player's rules (`VhAudioHandler`) one for one, so a
 /// playlist behaves the same on both: the play modes and shuffle, the race
 /// guard, a stream retried before it is skipped, skipping a broken item
-/// and stopping when the fault repeats, resuming only long items, a
-/// restored session that never plays by itself, "previous" restarting the
-/// song first, and the position saved every few seconds.
+/// and stopping when the fault repeats, resuming only long sound (a video
+/// resumes at any length, as the phone's video player does), a restored
+/// session that never plays by itself, "previous" restarting the song
+/// first, and the position saved every few seconds.
 ///
 /// Two phone rules are left out because a computer has no use for them:
 /// the paused auto-stop (it frees an Android wake lock) and handing the
@@ -71,9 +72,21 @@ class VhSessionPlayer implements VhPlayer {
   /// a stream that drops every few seconds runs out of retries.
   static const Duration retryBudgetProgress = Duration(seconds: 30);
 
-  /// Only something this long picks up where it was left: songs start from
-  /// the top, lectures and episodes resume.
+  /// Only sound this long picks up where it was left: songs start from the
+  /// top, lectures and episodes resume. Video has no such floor (see
+  /// [shortestResumed]).
   static const Duration resumeMinimumLength = Duration(minutes: 10);
+
+  /// The shortest clip this player opens at its saved place. A song is
+  /// played again and again, so starting it over is what the listener
+  /// expects; a video is usually watched once, so a three-minute clip left
+  /// halfway should carry on like a long one. A short is the exception
+  /// whatever its length: it loops in its lane from the top.
+  ///
+  /// Shared with the "Not finished" list, so it never offers a clip that
+  /// this player would start over.
+  static Duration shortestResumed({required bool isAudio}) =>
+      isAudio ? resumeMinimumLength : Duration.zero;
 
   /// Past this point "previous" restarts the item; within it, it goes back.
   static const Duration restartThreshold = Duration(seconds: 3);

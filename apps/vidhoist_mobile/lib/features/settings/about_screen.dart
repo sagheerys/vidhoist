@@ -3,8 +3,10 @@ import 'package:vh_ui/vh_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// About: the version, the developer, the project, what it is built on,
-/// and the disclaimer.
+import 'discover_screen.dart';
+
+/// About: the version, the project and where to talk about it, what it is
+/// built on, and the disclaimer.
 ///
 /// **The licence is named here, not only in the repository**: GPL-3.0
 /// expects the user to find the copyright notice and the warranty
@@ -13,11 +15,10 @@ import 'package:url_launcher/url_launcher.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  static const String _github = 'https://github.com/sagheerys';
-  static const String _x = 'https://x.com/Sagheer700';
   static const String _telegram = 'https://t.me/vidhoist';
   static const String _repo = 'https://github.com/sagheerys/vidhoist';
   static const String _issues = '$_repo/issues';
+  static const String _discussions = '$_repo/discussions';
   static const String _ytdlp = 'https://github.com/yt-dlp/yt-dlp';
 
   @override
@@ -30,11 +31,11 @@ class AboutScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l10n.about)),
       body: VhReadableWidth(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             VhSpace.pagePad,
             0,
             VhSpace.pagePad,
-            VhSpace.xxl,
+            vhBarClearance(context),
           ),
           children: [
             const SizedBox(height: VhSpace.lg),
@@ -74,19 +75,33 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: VhSpace.xxl),
-            VhSectionHeader(title: l10n.developer),
+            const SizedBox(height: VhSpace.xl),
+            // What the app can do, before who makes it: the one row here
+            // a newcomer has a use for.
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: VhIcon(VhIcons.sparkle, color: p.ink2),
+              title: Text(l10n.desktopDiscover),
+              subtitle: Text(l10n.mobileDiscoverHint, style: text.bodySmall),
+              trailing: const VhIcon(VhIcons.forward, matchTextDirection: true),
+              onTap: () => DiscoverScreen.open(context),
+            ),
+            const SizedBox(height: VhSpace.lg),
+            // Where to read the code, ask, follow the news and report a
+            // problem: the places a user can act on.
+            VhSectionHeader(title: l10n.aboutProject),
             _LinkTile(
-              icon: VhIcons.person,
-              title: l10n.developerName,
-              subtitle: 'github.com/sagheerys',
-              url: _github,
+              icon: VhIcons.code,
+              title: l10n.aboutOpenSource,
+              subtitle: 'github.com/sagheerys/vidhoist',
+              url: _repo,
             ),
             _LinkTile(
-              icon: VhIcons.at,
-              title: 'X',
-              subtitle: 'x.com/Sagheer700',
-              url: _x,
+              icon: VhIcons.discuss,
+              title: l10n.aboutDiscuss,
+              subtitle: l10n.aboutDiscussHint,
+              url: _discussions,
+              ltrSubtitle: false,
             ),
             _LinkTile(
               icon: VhIcons.send,
@@ -99,14 +114,6 @@ class AboutScreen extends StatelessWidget {
               title: l10n.reportBug,
               subtitle: 'vidhoist/issues',
               url: _issues,
-            ),
-            const SizedBox(height: VhSpace.xl),
-            VhSectionHeader(title: l10n.sourceCode),
-            _LinkTile(
-              icon: VhIcons.code,
-              title: l10n.sourceCode,
-              subtitle: 'sagheerys/vidhoist',
-              url: _repo,
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,

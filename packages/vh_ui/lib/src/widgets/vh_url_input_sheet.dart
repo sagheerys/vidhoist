@@ -6,6 +6,7 @@ import 'vh_platform_chip.dart';
 import 'vh_system_bars.dart';
 
 import '../icons/vh_icon.dart';
+import '../icons/vh_icon_data.dart';
 import '../icons/vh_icons.dart';
 
 /// A quality option shown in the sheet. Values and labels come from the
@@ -36,6 +37,9 @@ class VhUrlInputSheet extends StatelessWidget {
     this.onUrlChanged,
     this.extra,
     this.preview,
+    this.startIcon = VhIcons.download,
+    this.secondaryLabel,
+    this.onSecondary,
   });
 
   final String title;
@@ -56,6 +60,16 @@ class VhUrlInputSheet extends StatelessWidget {
 
   /// What the link is, under the field: usually an [VhLinkPreview].
   final Widget? preview;
+
+  /// The main button's icon: a download unless the main action is
+  /// something else, such as playing a clip the library already has.
+  final VhIconData startIcon;
+
+  /// A quieter second action under the main button, for when the main one
+  /// is not a download but downloading must stay one tap away; null for
+  /// none.
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   @override
   Widget build(BuildContext context) {
@@ -148,9 +162,17 @@ class VhUrlInputSheet extends StatelessWidget {
             const SizedBox(height: VhSpace.xl),
             FilledButton.icon(
               onPressed: onStart,
-              icon: const VhIcon(VhIcons.download, size: 18),
+              icon: VhIcon(startIcon, size: 18),
               label: Text(startLabel),
             ),
+            if (secondaryLabel case final label?) ...[
+              const SizedBox(height: VhSpace.xs),
+              TextButton.icon(
+                onPressed: onSecondary,
+                icon: const VhIcon(VhIcons.download, size: 18),
+                label: Text(label),
+              ),
+            ],
           ],
         ),
       ),

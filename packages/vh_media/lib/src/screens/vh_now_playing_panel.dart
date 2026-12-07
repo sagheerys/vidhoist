@@ -15,7 +15,7 @@ import '../widgets/vh_up_next_list.dart';
 
 /// **The player beside the library** on a tablet held sideways: cover,
 /// controls, and the transcript or the queue underneath, so browsing never
-/// hides what is playing. It takes the mini player's place while it shows.
+/// hides what is playing. It takes the floating card's place while it shows.
 ///
 /// Empty while nothing plays; the shell gives it no room then.
 class VhNowPlayingPanel extends StatelessWidget {
@@ -35,7 +35,7 @@ class VhNowPlayingPanel extends StatelessWidget {
   /// Opens the full audio screen, from a tap on the cover.
   final VoidCallback onOpen;
 
-  /// Folds the panel away; the mini player comes back in its place.
+  /// Folds the panel away; the floating card comes back in its place.
   final VoidCallback onCollapse;
   final VhArtworkBuilder? artwork;
 

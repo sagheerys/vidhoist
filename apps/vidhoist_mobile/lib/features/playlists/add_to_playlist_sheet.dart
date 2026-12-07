@@ -120,23 +120,29 @@ class _AddToPlaylistSheet extends ConsumerWidget {
     SavedPlaylist playlist, {
     bool already = false,
   }) async {
+    // Taken before the sheet closes: once it has, its `ref` throws and its
+    // context is gone, so a write that outlasted the closing animation left
+    // the playlists showing their old contents and said nothing.
+    final store = ref.read(playlistsStoreProvider);
+    final app = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.vhl;
     Navigator.pop(context);
-    await ref.read(playlistsStoreProvider).addItems(playlist.id, [
+    await store.addItems(playlist.id, [
       for (final item in items) toPlaylistEntry(item),
     ]);
-    ref.invalidate(playlistsProvider);
-    ref.invalidate(playlistItemsProvider(playlist.id));
-    if (context.mounted) {
-      showVhSnack(
-        context,
-        already
-            ? context.vhl.alreadyInPlaylist
-            : (items.length == 1
-                  ? context.vhl.videoAdded
-                  : context.vhl.addedToPlaylistCount(items.length)),
-        type: VhSnackType.success,
-      );
-    }
+    app
+      ..invalidate(playlistsProvider)
+      ..invalidate(playlistItemsProvider(playlist.id));
+    showVhSnackOn(
+      messenger,
+      already
+          ? l10n.alreadyInPlaylist
+          : (items.length == 1
+                ? l10n.videoAdded
+                : l10n.addedToPlaylistCount(items.length)),
+      type: VhSnackType.success,
+    );
   }
 
   Future<void> _createAndAdd(BuildContext context, WidgetRef ref) async {

@@ -68,6 +68,10 @@ class _VhPressableState extends State<VhPressable> {
 /// new one grows from [VhMotion.iconSwapScale] to full size. No jump
 /// between play and pause, or between an empty and a filled heart.
 ///
+/// Without [grow] the two only cross-fade, at full size: for two faces of
+/// one shape, an outline and its fill, where the outline is seen to fill
+/// in. Growing from smaller, the fill came in as a second icon arriving.
+///
 /// The icon itself is the key, so nothing animates unless it changes.
 class VhIconSwap extends StatelessWidget {
   const VhIconSwap({
@@ -78,6 +82,7 @@ class VhIconSwap extends StatelessWidget {
     this.semanticLabel,
     this.shadows,
     this.matchTextDirection = false,
+    this.grow = true,
   });
 
   final VhIconData icon;
@@ -86,6 +91,7 @@ class VhIconSwap extends StatelessWidget {
   final String? semanticLabel;
   final List<Shadow>? shadows;
   final bool matchTextDirection;
+  final bool grow;
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
@@ -94,13 +100,15 @@ class VhIconSwap extends StatelessWidget {
     switchOutCurve: VhMotion.exit,
     transitionBuilder: (child, animation) => FadeTransition(
       opacity: animation,
-      child: ScaleTransition(
-        scale: Tween<double>(
-          begin: VhMotion.iconSwapScale,
-          end: 1,
-        ).animate(animation),
-        child: child,
-      ),
+      child: grow
+          ? ScaleTransition(
+              scale: Tween<double>(
+                begin: VhMotion.iconSwapScale,
+                end: 1,
+              ).animate(animation),
+              child: child,
+            )
+          : child,
     ),
     child: VhIcon(
       icon,
@@ -134,8 +142,8 @@ Widget vhCoverPlaceholder(
 
 /// **A "rising sheet" transition**: the screen rises whole from the bottom
 /// while the one beneath it dims slightly. For screens that expand out of a
-/// bottom element, such as the mini player opening the audio screen. Going
-/// back reverses it, so it looks like it returned where it came from.
+/// bottom element, such as a tablet's player card opening the audio page.
+/// Going back reverses it, so it looks like it returned where it came from.
 ///
 /// Used with `CustomTransitionPage` in the route table. It does not replace
 /// the horizontal screen transition used everywhere else.

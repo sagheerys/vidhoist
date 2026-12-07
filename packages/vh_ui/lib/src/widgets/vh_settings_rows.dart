@@ -8,6 +8,7 @@ import 'vh_adaptive.dart';
 import '../icons/vh_icon.dart';
 import '../icons/vh_icon_data.dart';
 import '../icons/vh_icons.dart';
+import 'vh_fab.dart';
 
 /// One group of the settings home: **a card**, its small heading inside
 /// on top, then its rows. The phone draws a hairline between rows; the
@@ -150,12 +151,12 @@ class VhSettingsPage extends StatelessWidget {
     body: VhReadableWidth(
       child: ListView(
         // Room above the first field's floating label, which a page title
-        // sits right on top of, and below for the system bar.
-        padding: const EdgeInsets.fromLTRB(
+        // sits right on top of, and below for the floating bar.
+        padding: EdgeInsets.fromLTRB(
           VhSpace.pagePad,
           VhSpace.md,
           VhSpace.pagePad,
-          120,
+          vhBarClearance(context),
         ),
         children: [child],
       ),

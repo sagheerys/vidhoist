@@ -20,6 +20,18 @@ class VhLocalizationsFa extends VhLocalizations {
       'برنامه‌ای سبک و سریع که با yt-dlp ویدیو و صدا را از سایت‌های بسیاری دانلود می‌کند. پخش‌کننده و پلی‌لیست‌های خودش را دارد.';
 
   @override
+  String get aboutDiscuss => 'پرسش‌ها و ایده‌ها';
+
+  @override
+  String get aboutDiscussHint => 'در گفت‌وگوهای پروژه در GitHub';
+
+  @override
+  String get aboutOpenSource => 'پروژهٔ متن‌باز';
+
+  @override
+  String get aboutProject => 'پروژه';
+
+  @override
   String get accountSignIn => 'ورود';
 
   @override
@@ -352,9 +364,6 @@ class VhLocalizationsFa extends VhLocalizations {
   String get chooseFolder => 'انتخاب پوشه';
 
   @override
-  String get chooseOptions => 'گزینه‌ها';
-
-  @override
   String get clear => 'پاک کردن';
 
   @override
@@ -464,7 +473,7 @@ class VhLocalizationsFa extends VhLocalizations {
   String get copiedToClipboard => 'در کلیپ‌بورد کپی شد';
 
   @override
-  String get copyright => '© 2026 Yasir Sagheer';
+  String get copyright => '© 2026 سازندگان VidHoist';
 
   @override
   String get couldNotLoadPlaylist =>
@@ -1705,12 +1714,6 @@ class VhLocalizationsFa extends VhLocalizations {
   String get details => 'جزئیات';
 
   @override
-  String get developer => 'توسعه‌دهنده';
-
-  @override
-  String get developerName => 'Yasir Sagheer';
-
-  @override
   String get diagnosticLogs => 'گزارش‌های عیب‌یابی';
 
   @override
@@ -1728,10 +1731,23 @@ class VhLocalizationsFa extends VhLocalizations {
   String get dismiss => 'بستن';
 
   @override
+  String get dockShowPlayer => 'نمایش پخش‌کننده';
+
+  @override
+  String get dockStopHint => 'برای توقف پخش، کارت را به پایین بکشید';
+
+  @override
+  String get dockStopHintSpoken =>
+      'برای توقف پخش، «بستن پخش‌کننده» را از کنش‌های کارت پخش‌کننده انتخاب کنید.';
+
+  @override
   String get done => 'انجام شد';
 
   @override
   String get download => 'دانلود';
+
+  @override
+  String get downloadAgain => 'دانلود دوباره';
 
   @override
   String get downloadComplete => 'دانلود کامل شد';
@@ -1747,9 +1763,6 @@ class VhLocalizationsFa extends VhLocalizations {
 
   @override
   String get downloadFailedTitle => 'دانلود ناموفق بود';
-
-  @override
-  String get downloadNow => 'دانلود';
 
   @override
   String get downloadStarted => 'دانلود شروع شد…';
@@ -2084,6 +2097,146 @@ class VhLocalizationsFa extends VhLocalizations {
       'ویدیوهای تازه از کانال‌هایی که دنبال می‌کنید، خودشان دانلود می‌شوند';
 
   @override
+  String get mobileDiscoverAccountsLine =>
+      'در صفحه‌ی خودِ سایت وارد شوید تا آنچه را فقط به اعضایش نشان می‌دهد دانلود کنید. ورود روی همین گوشی می‌ماند.';
+
+  @override
+  String get mobileDiscoverAsAudioLine =>
+      'ویدیو از همان لحظه فقط به‌صورت صدا ادامه می‌یابد.';
+
+  @override
+  String get mobileDiscoverBackupLine =>
+      'هفت نسخه‌ی تاریخ‌دار از پلی‌لیست‌ها، کانال‌ها و تنظیمات شما، کنار دانلودها نگه داشته می‌شود. یک نسخه روی رایانه هم بازیابی می‌شود.';
+
+  @override
+  String get mobileDiscoverBatch => 'یک پلی‌لیست کامل';
+
+  @override
+  String get mobileDiscoverBatchLine =>
+      'لینک آن به‌صورت فهرست باز می‌شود و کلیپ‌هایی را که می‌خواهید علامت می‌زنید.';
+
+  @override
+  String get mobileDiscoverCare => 'نگهداری و حریم خصوصی';
+
+  @override
+  String get mobileDiscoverChannelsLine =>
+      'کانالی را دنبال کنید تا ویدیوهای تازه‌اش خودشان دانلود شوند. گوشی می‌تواند وقتی برنامه بسته است بررسی کند و تازه‌ها را خبر بدهد.';
+
+  @override
+  String get mobileDiscoverChooseLine =>
+      'روی یک کلیپ نگه دارید و سپس روی بقیه بزنید، تا آن‌ها را با هم به پلی‌لیستی بیفزایید، هم‌رسانی یا حذف کنید.';
+
+  @override
+  String get mobileDiscoverCompatLine =>
+      'برای گوشی‌ای که تصویر را به‌هم‌ریخته نشان می‌دهد: از سایت‌ها قالبی را می‌خواهد که هر گوشی پخش می‌کند.';
+
+  @override
+  String get mobileDiscoverEngineLine =>
+      'yt-dlp درون برنامه است و خودش را به‌روز می‌کند. تعمیر، وقتی دانلود از همه‌ی سایت‌ها ناموفق است، نسخه‌ای پاکیزه را برمی‌گرداند.';
+
+  @override
+  String get mobileDiscoverHint =>
+      'هر کاری که برنامه می‌تواند بکند، هر قابلیت در یک خط.';
+
+  @override
+  String get mobileDiscoverKinds => 'ویدیو، صدا و ویدیوهای کوتاه';
+
+  @override
+  String get mobileDiscoverKindsLine =>
+      'هر نوع جداگانه یا همه با هم، به ترتیبی که انتخاب می‌کنید.';
+
+  @override
+  String get mobileDiscoverLanguagesLine =>
+      'دوازده زبان، و ظاهری برای روز و ظاهری برای شب.';
+
+  @override
+  String get mobileDiscoverLogsLine =>
+      'آنچه در برنامه رخ داده، برای خواندن یا هم‌رسانی. لینک‌ها، مسیرها و اطلاعات ورود پیش از آن برداشته می‌شوند.';
+
+  @override
+  String get mobileDiscoverMusic => 'گوش دادن در پس‌زمینه';
+
+  @override
+  String get mobileDiscoverMusicLine =>
+      'صدا با صفحه‌ی خاموش هم ادامه دارد، و کنترل‌هایش در اعلان و روی صفحه‌ی قفل است.';
+
+  @override
+  String get mobileDiscoverPc => 'دانلود روی رایانه';
+
+  @override
+  String get mobileDiscoverPcAway => 'وقتی رایانه در دسترس نیست';
+
+  @override
+  String get mobileDiscoverPcAwayLine =>
+      'لینک‌ها روی گوشی منتظر می‌مانند و با برگشتن رایانه خودشان فرستاده می‌شوند.';
+
+  @override
+  String get mobileDiscoverPcLibraryLine =>
+      'در زبانه‌ی «رایانه»، پس از جفت شدن: کلیپ‌های رایانه را همین‌جا با رونوشتشان پخش کنید، یا یکی را در گوشی کپی کنید.';
+
+  @override
+  String get mobileDiscoverPcLine =>
+      'یک بار با کد QR با VidHoist روی ویندوز جفت کنید، سپس لینکی برایش بفرستید و دانلود شدنش را همان‌جا ببینید.';
+
+  @override
+  String get mobileDiscoverPipLine =>
+      'هنگام پخش ویدیو از برنامه بیرون بروید، و ویدیو در گوشه‌ای از صفحه می‌ماند.';
+
+  @override
+  String get mobileDiscoverPlayerLine =>
+      'کلیپ را از بخش جزئیاتش در پخش‌کننده‌ی دیگری روی گوشی باز کنید.';
+
+  @override
+  String get mobileDiscoverPlaylistsLine =>
+      'فهرست‌های خودتان، و دو فهرست که خودشان پر می‌شوند: علاقه‌مندی‌ها و تازه‌ترین افزوده‌ها.';
+
+  @override
+  String get mobileDiscoverPrivate => 'خصوصی از پایه';
+
+  @override
+  String get mobileDiscoverPrivateLine =>
+      'بدون حساب، بدون تبلیغ، بدون ردیابی. برنامه فقط با سایت‌هایی که از آن‌ها دانلود می‌کنید، با GitHub برای به‌روزرسانی، و با رایانه‌ی خودتان ارتباط می‌گیرد.';
+
+  @override
+  String get mobileDiscoverQuickLine =>
+      'لینکی که هم‌رسانی یا جای‌گذاری می‌کنید، بی‌درنگ با کیفیت همیشگی‌تان شروع می‌شود، بدون برگه‌ی گزینه‌ها.';
+
+  @override
+  String get mobileDiscoverShare => 'لینکی را با VidHoist هم‌رسانی کنید';
+
+  @override
+  String get mobileDiscoverShareLine =>
+      'از یوتیوب، تیک‌تاک یا هر برنامه‌ای: هم‌رسانی، سپس VidHoist. چند لینک که با هم فرستاده شوند یکجا پیشنهاد می‌شوند.';
+
+  @override
+  String get mobileDiscoverShortsLine =>
+      'کلیپ‌های کوتاه عمودی تمام صفحه را می‌گیرند. برای بعدی به بالا بکشید، و برای افزودن به علاقه‌مندی‌ها دو بار بزنید.';
+
+  @override
+  String get mobileDiscoverStorageLine =>
+      'حافظه‌ی گوشی یا کارت حافظه، هر کدام که بخواهید.';
+
+  @override
+  String get mobileDiscoverSubtitleFilesLine =>
+      'به زبان‌هایی که انتخاب می‌کنید، کنار هر کلیپ ذخیره می‌شوند، برای پخش‌کننده و رونوشت.';
+
+  @override
+  String get mobileDiscoverSubtitlesLine =>
+      'روی تصویر، با واژه‌ی گفته‌شده که روشن می‌شود، با اندازه و پس‌زمینه‌ای که انتخاب می‌کنید.';
+
+  @override
+  String get mobileDiscoverTranscriptLine =>
+      'هر آنچه در کلیپ گفته می‌شود، با خطِ در حال گفته‌شدن که روشن است. برای پخش از یک خط روی آن بزنید، یا در آن جست‌وجو کنید.';
+
+  @override
+  String get mobileDiscoverUpdatesLine =>
+      'برنامه بررسی می‌کند که نسخه‌ی تازه‌ای آمده یا نه، و پیشنهاد می‌کند همان‌جا نصبش کند.';
+
+  @override
+  String get mobileDiscoverWifiLine =>
+      'هیچ چیز داده‌ی همراه مصرف نمی‌کند: دانلود منتظر Wi-Fi می‌ماند و بعد خودش ادامه می‌یابد.';
+
+  @override
   String get mobileEngineIpv4 => 'اتصال از طریق IPv4';
 
   @override
@@ -2204,10 +2357,19 @@ class VhLocalizationsFa extends VhLocalizations {
   String get navMyDownloads => 'دانلودهای من';
 
   @override
+  String get navMyDownloadsShort => 'دانلودهای من';
+
+  @override
   String get navPlaylists => 'پلی‌لیست‌ها';
 
   @override
+  String get navPlaylistsShort => 'پلی‌لیست‌ها';
+
+  @override
   String get navSettings => 'تنظیمات';
+
+  @override
+  String get navSettingsShort => 'تنظیمات';
 
   @override
   String get needsAttention => 'به توجه شما نیاز دارد';
@@ -2299,6 +2461,9 @@ class VhLocalizationsFa extends VhLocalizations {
   @override
   String get notAffiliated =>
       'وابسته به yt-dlp یا هیچ سایتی نیست و مورد تأیید آن‌ها نیست.';
+
+  @override
+  String get notFinished => 'ناتمام';
 
   @override
   String get nothingHereYet => 'هنوز اینجا چیزی نیست';
@@ -3198,9 +3363,6 @@ class VhLocalizationsFa extends VhLocalizations {
 
   @override
   String get source => 'منبع';
-
-  @override
-  String get sourceCode => 'کد منبع';
 
   @override
   String get starAskBody =>
