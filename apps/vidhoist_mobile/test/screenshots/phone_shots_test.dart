@@ -23,6 +23,7 @@ import 'package:vidhoist_mobile/features/settings/auto_backup.dart';
 import 'package:vidhoist_mobile/features/settings/language_screen.dart';
 import 'package:vidhoist_mobile/features/settings/settings_state.dart';
 import 'package:vidhoist_mobile/features/shell/shell_tabs.dart';
+import 'package:vidhoist_mobile/features/shell/stop_hint.dart';
 
 import '../fake_audio_port.dart';
 import 'shot_kit.dart';
@@ -70,10 +71,13 @@ void main() {
     return c;
   }
 
-  /// The library in the app's own frame: its bar, its add button.
+  /// The library in the app's own frame: its bar, its add button. The
+  /// one-time hint on how to stop the player is marked as shown, as it is
+  /// on any phone after its first song, so it stays out of the pictures.
   Future<ProviderContainer> library(bool arabic) async {
     final store = MemoryKeyValueStore();
     await store.setString('library_view_mode', LibraryViewMode.grid.name);
+    await store.setBool(stopHintShownKey, true);
     return container(store: store, [
       mediaAccessGateProvider.overrideWithValue(
         MediaAccessGate(
@@ -86,38 +90,96 @@ void main() {
     ]);
   }
 
-  /// [playing] puts the "now playing" panel beside it, where there is room.
-  Widget libraryFrame({VhAudioHandler? playing}) => Consumer(
-    builder: (context, ref, _) => VhAdaptiveScaffold(
-      items: shellNavItems(context.vhl, shellTabs(paired: false)),
-      selectedIndex: 0,
-      onSelected: (_) {},
-      body: const LibraryScreen(),
-      endPane: playing == null
-          ? null
-          : VhNowPlayingPanel(
-              handler: playing,
-              artwork: artworkBuilderFor(ref),
-              cover: coverBuilderFor(ref),
-              showSourceChip: false,
-              onOpen: () {},
-              onCollapse: () {},
-            ),
-      // The phone's floating bar and the round button, as the shell draws
-      // them; a tablet has its rail and the same round button.
-      dock: VhFloatingBar(
-        items: shellNavItems(context.vhl, shellTabs(paired: false)),
+  /// The sample song from the library, loaded into a player over [port]:
+  /// playing, so the card shows its pause button, or [paused].
+  Future<VhAudioHandler> song(
+    WidgetTester tester,
+    FakeAudioPort port,
+    bool arabic, {
+    bool paused = false,
+  }) async {
+    final handler = fakeAudioHandler(port);
+    final song = shotLibrary(arabic)[4];
+    await tester.runAsync(() async {
+      await handler.playItems([
+        PlaylistItem(
+          canonicalUrl: song.key,
+          title: song.title,
+          uploader: (arabic ? shotArabicChannels : shotEnglishChannels)[2],
+          artworkUrl: song.thumbnail,
+          localPath: song.path,
+          isAudio: true,
+          duration: song.duration,
+        ),
+      ], startIndex: 0);
+      if (paused) await handler.pause();
+    });
+    return handler;
+  }
+
+  /// Settles the screen with the song a quarter of the way in, so the
+  /// card's progress line shows, then saves it and lets the player go.
+  Future<void> saveWithSong(
+    WidgetTester tester,
+    FakeAudioPort port,
+    VhAudioHandler handler,
+    String name,
+  ) async {
+    await settleShot(tester);
+    port.emit(const Duration(seconds: 71));
+    await tester.pumpAndSettle();
+    await saveShot(tester, name);
+    await tester.runAsync(handler.dispose);
+  }
+
+  /// The library as the shell frames it while [handler] plays: on a phone
+  /// the floating bar grown into the card with the player above the tabs;
+  /// on a tablet the rail and the floating card in the content, the round
+  /// button beside it. [panel] puts the "now playing" panel beside the
+  /// library instead, where there is room, and the card gives way to it.
+  Widget libraryFrame(VhAudioHandler handler, {bool panel = false}) => Consumer(
+    builder: (context, ref, _) {
+      final l10n = context.vhl;
+      final items = shellNavItems(l10n, shellTabs(paired: false));
+      return VhAdaptiveScaffold(
+        items: items,
         selectedIndex: 0,
         onSelected: (_) {},
-      ),
-      railDock: const VhRailPlayer(),
-      floatingActionButton: VhAddButton(
-        label: context.vhl.addLinkFab,
-        pasteLabel: context.vhl.clipboardLinkReady,
-        bubbleTitle: context.vhl.clipboardFound,
-        onPressed: () {},
-      ),
-    ),
+        body: const LibraryScreen(),
+        endPane: panel
+            ? VhNowPlayingPanel(
+                handler: handler,
+                artwork: artworkBuilderFor(ref),
+                cover: coverBuilderFor(ref),
+                showSourceChip: false,
+                onOpen: () {},
+                onCollapse: () {},
+              )
+            : null,
+        dock: VhPlayerDock(
+          handler: handler,
+          items: items,
+          selectedIndex: 0,
+          onSelected: (_) {},
+          stopHint: stopHintFor(ref, l10n),
+          artwork: coverBuilderFor(ref),
+          onOpen: () {},
+        ),
+        railDock: VhRailPlayerDock(
+          handler: handler,
+          hidden: panel,
+          stopHint: stopHintFor(ref, l10n),
+          artwork: coverBuilderFor(ref),
+          onOpen: () {},
+        ),
+        floatingActionButton: VhAddButton(
+          label: l10n.addLinkFab,
+          pasteLabel: l10n.clipboardLinkReady,
+          bubbleTitle: l10n.clipboardFound,
+          onPressed: () {},
+        ),
+      );
+    },
   );
 
   for (final lang in ['ar', 'en']) {
@@ -128,11 +190,12 @@ void main() {
       testWidgets('library $tag', skip: !shotsEnabled, (tester) async {
         useShotDevice(tester);
         final c = await tester.runAsync(() => library(arabic));
+        final port = FakeAudioPort();
+        final handler = await song(tester, port, arabic);
         await tester.pumpWidget(
-          framed(c!, Locale(lang), brightness, libraryFrame()),
+          framed(c!, Locale(lang), brightness, libraryFrame(handler)),
         );
-        await settleShot(tester);
-        await saveShot(tester, 'phone-library-$tag');
+        await saveWithSong(tester, port, handler, 'phone-library-$tag');
       });
 
       testWidgets('channels $tag', skip: !shotsEnabled, (tester) async {
@@ -206,39 +269,20 @@ void main() {
         testWidgets('tablet $shape $tag', skip: !shotsEnabled, (tester) async {
           useShotDevice(tester, size: size);
           final c = await tester.runAsync(() => library(arabic));
-          // Sideways, a song plays in the panel beside the library.
+          // The song plays in the floating card upright; sideways it rests
+          // paused in the panel beside the library.
+          final wide = shape == 'wide';
           final port = FakeAudioPort();
-          final handler = fakeAudioHandler(port);
-          final song = shotLibrary(arabic)[4];
-          await tester.runAsync(() async {
-            await handler.playItems([
-              PlaylistItem(
-                canonicalUrl: song.key,
-                title: song.title,
-                uploader: (arabic
-                    ? shotArabicChannels
-                    : shotEnglishChannels)[2],
-                artworkUrl: song.thumbnail,
-                localPath: song.path,
-                isAudio: true,
-                duration: song.duration,
-              ),
-            ], startIndex: 0);
-            await handler.pause();
-          });
+          final handler = await song(tester, port, arabic, paused: wide);
           await tester.pumpWidget(
             framed(
               c!,
               Locale(lang),
               brightness,
-              libraryFrame(playing: shape == 'wide' ? handler : null),
+              libraryFrame(handler, panel: wide),
             ),
           );
-          await settleShot(tester);
-          port.emit(const Duration(seconds: 71));
-          await tester.pumpAndSettle();
-          await saveShot(tester, 'tablet-$shape-$tag');
-          await tester.runAsync(handler.dispose);
+          await saveWithSong(tester, port, handler, 'tablet-$shape-$tag');
         });
       }
     }
