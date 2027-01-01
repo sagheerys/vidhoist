@@ -223,6 +223,16 @@ yt-dlp داخل التطبيق.** الصق الرابط أو شاركه، واخ
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sagheerys/vidhoist"><img src="docs/badges/obtainium.png" width="200" alt="احصل عليه عبر Obtainium"></a>
 
+وعلى ويندوز يثبّته [winget](https://learn.microsoft.com/windows/package-manager/winget/) بسطر واحد في Terminal:
+
+</div>
+
+```
+winget install VidHoist.VidHoist
+```
+
+<div dir="rtl">
+
 يفحص التطبيقان الإصدار الجديد ويعرضانه في مكانهما، فلا تحتاج شيئاً آخر
 لتبقى محدَّثاً. ملفات APK موقّعة بمفتاح VidHoist الخاص، وبصمة شهادته
 SHA-256 هي:
